@@ -119,7 +119,7 @@ body:not([data-mode=lab]) nav.pg{padding-bottom:max(8px,env(safe-area-inset-bott
 body:not([data-mode=lab]) nav.pg button{flex:1;min-height:52px}
 /* 그림, 표, 누르는 방법 배지 */
 .fig{margin:0;display:grid;gap:4px}.fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
-.fig.lcdf svg{max-width:400px}.fig.wide svg{max-width:760px}
+.fig.lcdf svg{max-width:400px}.fig.vt{margin:10px 0}.fig.vt svg{max-width:560px}.fig.vt.wide svg{max-width:760px}.how ol,.how ul{margin:8px 0}.fig.wide svg{max-width:760px}
 figcaption{font-size:13px;color:var(--dim);text-align:center}
 .tbl{width:100%;border-collapse:collapse;font-size:.92em;overflow-wrap:anywhere}
 .tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
