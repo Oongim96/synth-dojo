@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="신디사이저 기초를 한 장씩 넘기며 배우는 한국어 실습 앱. 화면 건반으로 연습용 신스를 치면서 파형, 필터, 엔벨로프, LFO, 이펙트를 직접 움직이고 들어봅니다.">
+<meta name="theme-color" content="#5a3fd0">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>신스 배우기 실습장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><h1>신스 배우기</h1><div id="chips"></div><button id="snd">소리 켜기</button></header>
+<div id="bar"><i></i></div>
+<main><article id="art"></article></main>
+<nav class="pg"><button id="prev">← 이전</button><span id="pos"></span><button id="next" class="pri">다음 →</button></nav>
+<div id="kb" aria-label="건반"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

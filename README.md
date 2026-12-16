@@ -1,0 +1,22 @@
+# Synth Dojo · 신스 배우기 실습장
+
+신디사이저 기초를 한 장씩 넘기며 배우는 웹앱입니다. 화면 건반(또는 PC 키보드 A~K, Z/X 옥타브)으로 연습용 신스를 치면서 파형, 필터, 엔벨로프, LFO, 이펙트를 직접 움직이고 파형과 스펙트럼을 봅니다.
+
+- 사이트: https://oongim96.github.io/synth-dojo/
+- 휴대폰에서는 브라우저 메뉴의 "홈 화면에 추가"로 앱처럼 설치할 수 있습니다(PWA, 오프라인 동작).
+
+## 로컬에서 실행
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/synth-dojo/
+npm run build    # dist/ 에 배포용 파일 생성
+```
+
+## 구조
+
+- `index.html` 화면 뼈대
+- `src/main.js` 연습용 신스(Web Audio), 강의 내용(CH), 화면·건반·그림
+- `src/style.css` 스타일
+- `vite.config.js` Vite + PWA 설정 (`base: '/synth-dojo/'`)
+- `.github/workflows/deploy.yml` main에 push하면 GitHub Pages로 자동 배포
