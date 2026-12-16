@@ -13,11 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header><h1>신스 배우기</h1><div id="chips"></div><button id="snd">소리 켜기</button></header>
+<header><h1>신스 배우기</h1><div id="chips"></div><button id="mode" title="모드 바꾸기">실습 모드</button><button id="snd">소리 켜기</button></header>
 <div id="bar"><i></i></div>
 <main><article id="art"></article></main>
-<nav class="pg"><button id="prev">← 이전</button><span id="pos"></span><button id="next" class="pri">다음 →</button></nav>
+<nav class="pg"><button id="prev">← 이전</button><div id="tools"><button id="octd" aria-label="옥타브 내리기">−</button><span id="octv">옥타브 4</span><button id="octu" aria-label="옥타브 올리기">+</button><button id="hold" aria-pressed="false" title="건반에서 손을 떼도 소리가 계속 나요">음 유지</button></div><button id="next" class="pri">다음 →</button></nav>
 <div id="kb" aria-label="건반"></div>
+<div id="start" hidden></div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
