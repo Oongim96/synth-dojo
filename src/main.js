@@ -1,5 +1,5 @@
 import "./style.css";
-import {MM,panel,lcd,waves,figSup,figWT,figFM} from "./mm2.js";
+import {MMH,MME,panel,lcd,waves,figSup,figWT,figFM} from "./mm2.js";
 
 {
 const $=s=>document.querySelector(s);
@@ -162,7 +162,7 @@ const CH_MAIN=[
   m:`${panel({OSC:'',FILTER:'',ENV:'',FX:''})}<ul><li>섹션 버튼 순서가 신호 순서와 거의 같아요: OSC(길게 누르면 MIXER) → FILTER → ENV → … → FX.</li><li>화면은 2줄 16글자예요. 위 줄에 이름 4개, 아래 줄에 값 4개가 나오고 <b>엔코더 1~4</b>가 왼쪽부터 그 값을 바꿔요.</li></ul>`,
   v:`<ul><li>화면 왼쪽 위가 오실레이터(OSC 1~3), 왼쪽 아래가 필터, 오른쪽이 엔벨로프(ENV)와 LFO예요.</li><li>이펙트는 위쪽 EFFECTS 탭에 따로 있어요.</li></ul>`},
  {t:'MM2 본체 기본 조작',h:`<p>MM2는 화면이 작아서, 처음에 <b>불러오기·저장·초기화·내장 키보드</b> 네 가지만 손에 익히면 나머지가 쉬워요.</p>`,
-  m:`${panel({A:'',YES:'',NO:'',FX:''})}<ul><li><b>소리 내기:</b> A+B/Yes를 탭하면 OSC~FX 버튼 7개가 건반이 돼요. 엔코더 1~4로 루트 음·스케일·코드·옥타브를 바꿔요. Alt/No를 탭하면 편집 화면을 그대로 둔 채 건반이 돼요.</li><li><b>프리셋 불러오기:</b> A를 <span class="ges d">두 번 탭</span> → 엔코더 4로 한 칸씩(엔코더 3은 10칸씩, 엔코더 1은 분류) → Yes 확정, No 되돌리기.</li><li><b>초기화:</b> FX를 <span class="ges h">길게</span> → UTILITY의 U01 → Yes를 <span class="ges h">길게</span>. 저장 안 한 편집은 사라져요.</li><li><b>저장:</b> A를 <span class="ges h">길게</span> → 엔코더 1 글자 위치, 2 글자, 3 무작위 이름, 4 저장할 칸 → Yes. 고른 칸은 덮어써져요.</li><li><b>섹션 버튼:</b> 탭 = 흰 글씨 화면(다시 탭하면 다음 쪽), 길게 = 주황 글씨 메뉴.</li><li><b>주황 메뉴:</b> OSC → MIXER, ENV → VOICE, LFO → PROGRAM, MATRIX → COMBI, ARP → SYSTEM, FX → UTILITY</li></ul><p class="note">공식 매뉴얼 v3.1(펌웨어 3.1.0) 기준이에요. 조작법만 그림으로 따로 배우려면 위쪽 버튼으로 시작 메뉴에 가서 <b>MM2 사용법</b>을 고르세요.</p>`,
+  m:`${panel({A:'',YES:'',NO:'',FX:''})}<ul><li><b>소리 내기:</b> A+B/Yes를 탭하면 OSC~FX 버튼 7개가 건반이 돼요. 엔코더 1~4로 루트 음·스케일·코드·옥타브를 바꿔요. Alt/No를 탭하면 편집 화면을 그대로 둔 채 건반이 돼요.</li><li><b>프리셋 불러오기:</b> A를 <span class="ges d">두 번 탭</span> → 엔코더 4로 한 칸씩(엔코더 3은 10칸씩, 엔코더 1은 분류) → Yes 확정, No 되돌리기.</li><li><b>초기화:</b> FX를 <span class="ges h">길게</span> → UTILITY의 U01 → Yes를 <span class="ges h">길게</span>. 저장 안 한 편집은 사라져요.</li><li><b>저장:</b> A를 <span class="ges h">길게</span> → 엔코더 1 글자 위치, 2 글자, 3 무작위 이름, 4 저장할 칸 → Yes. 고른 칸은 덮어써져요.</li><li><b>섹션 버튼:</b> 탭 = 흰 글씨 화면(다시 탭하면 다음 쪽), 길게 = 주황 글씨 메뉴.</li><li><b>주황 메뉴:</b> OSC → MIXER, ENV → VOICE, LFO → PROGRAM, MATRIX → COMBI, ARP → SYSTEM, FX → UTILITY</li></ul><p class="note">공식 매뉴얼 v3.1(펌웨어 3.1.0) 기준이에요. 조작법만 그림으로 따로 배우려면 위쪽 버튼으로 시작 메뉴에 가서 <b>MM2 본체 조작</b>이나 <b>MonstaGuru 에디터</b>를 고르세요.</p>`,
   c:['내장 키보드로 소리를 냈다','프리셋을 불러오고 Yes/No로 골라봤다','초기화하고 빈 칸에 저장해봤다']}
 ]},
 {n:'소리와 파형',f:['osc'],s:[
@@ -263,16 +263,17 @@ const CH_MAIN=[
 let CH=CH_MAIN,ci=0,si=0,tab='m',qa=null,streak=0,ST={},mode='lab',usedAns=false;
 try{ST=JSON.parse(localStorage.getItem('synthlab'))||{};ci=ST.ci||0;si=ST.si||0;tab=ST.tab||'m'}catch(e){}
 ST.ck=ST.ck||{};if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
-const PX=()=>mode==='mm2'?'m':'';
-const save=()=>{if(mode==='mm2'){ST.mci=ci;ST.msi=si}else{ST.ci=ci;ST.si=si}ST.tab=tab;try{localStorage.setItem('synthlab',JSON.stringify(ST))}catch(e){}};
+const GUIDE={mm2:['h',MMH],mg:['g',MME]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
+const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
+const save=()=>{const x=PX();ST[x+'ci']=ci;ST[x+'si']=si;ST.tab=tab;try{localStorage.setItem('synthlab',JSON.stringify(ST))}catch(e){}};
 const chDone=i=>CH[i].s.every((s,j)=>(s.c||[]).every((_,k)=>ST.ck[PX()+i+'.'+j+'.'+k]));
 const SOUND_ONLY={quiz:1,match:1,fx:1}; // 소리가 있어야 의미가 있는 실습
 const FL=[['osc','오실레이터'],['filt','필터'],['amp','앰프'],['fx','이펙트'],['env','엔벨로프'],['lfo','LFO']];
 const mini=f=>f?`<div class="mini" aria-label="지금 배우는 칸">${FL.map((x,i)=>`${i===4?'<i>+</i>':i?'<i>'+(i<4?'→':'·')+'</i>':''}<span class="${f.includes(x[0])?'on':''}">${x[1]}</span>`).join('')}</div>`:'';
 function render(fresh){
- const ch=CH[ci],st=ch.s[si],read=mode==='read',mm=mode==='mm2';
+ const ch=CH[ci],st=ch.s[si],read=mode==='read',mm=!!GUIDE[mode];
  if(fresh){allOff();kbT=null;usedAns=false;qa=null;streak=0;CAPS.tg=CAPS.me=null;Object.assign(P,D,st.p||{});apply()}
- $('#chips').innerHTML=CH.map((c,i)=>`<button data-ch="${i}" class="${i===ci?'on':''} ${chDone(i)?'dn':''}">${mm?(c.g==='본체만으로'?'본체 ':'에디터 ')+(i+1):i} ${c.n}</button>`).join('');
+ $('#chips').innerHTML=CH.map((c,i)=>`<button data-ch="${i}" class="${i===ci?'on':''} ${chDone(i)?'dn':''}">${mm?i+1:i} ${c.n}</button>`).join('');
  const how=(st.m||st.v)?`<section class="how"><div class="row">${st.m?`<button data-tab="m" class="${tab==='m'||!st.v?'on':''}">MM2 본체에서는</button>`:''}${st.v?`<button data-tab="v" class="${tab==='v'||!st.m?'on':''}">Vital에서는</button>`:''}</div>${(tab==='v'&&st.v)||!st.m?st.v:st.m}</section>`:'';
  const ck=st.c&&!read?`<section class="chk"><h3>확인</h3>${st.c.map((x,k)=>`<label><input type="checkbox" id="ck${k}" data-ck="${PX()}${ci}.${si}.${k}" ${ST.ck[PX()+ci+'.'+si+'.'+k]?'checked':''}><span>${x}</span></label>`).join('')}</section>`:'';
  let lab='';
@@ -301,8 +302,8 @@ const check=k=>{const key=PX()+ci+'.'+si+'.'+k;if(ST.ck[key])return;ST.ck[key]=t
 // 시작 메뉴: 실습 모드 / 읽기 모드
 function setMode(m){
  save();mode=m;allOff();document.body.dataset.mode=m;$('#start').hidden=true;
- CH=m==='mm2'?MM:CH_MAIN;ci=(m==='mm2'?ST.mci:ST.ci)||0;si=(m==='mm2'?ST.msi:ST.si)||0;if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
- $('#mode').textContent={lab:'실습 모드',read:'읽기 모드',mm2:'MM2 사용법'}[m];
+ CH=GUIDE[m]?GUIDE[m][1]:CH_MAIN;ci=ST[PX()+'ci']||0;si=ST[PX()+'si']||0;if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
+ $('#mode').textContent={lab:'실습 모드',read:'읽기 모드',mm2:'MM2 본체 조작',mg:'MonstaGuru 에디터'}[m];
  if(m!=='lab'){if(ac&&ac.state==='running')ac.suspend();$('#snd').hidden=true}else if(ac)ac.resume();else $('#snd').hidden=false;
  buildKb();render(true);
 }
@@ -311,7 +312,8 @@ function menu(){
  $('#start').innerHTML=`<div class="sheet"><h2>신스 배우기</h2><p>어떻게 공부할까요? 위쪽 버튼으로 언제든 바꿀 수 있어요.</p>
  <button data-mode="lab"><b>실습 모드</b><span>소리를 내면서 건반과 슬라이더를 직접 만져요. 집이나 이어폰이 있을 때.</span></button>
  <button data-mode="read"><b>읽기 모드</b><span>소리 없이 글과 그림으로 이론만 읽어요. 지하철이나 야외에서. 글자가 크고 건반이 없어요. 장 끝에 요약 카드와 복습 문제가 있어요.</span></button>
- <button data-mode="mm2"><b>MM2 사용법</b><span>MicroMonsta 2 조작법만 그림으로 배워요. 본체만으로 하는 법과 에디터를 같이 쓰는 법. 공식 매뉴얼 v3.1 기준.</span></button>${resume}</div>`;
+ <button data-mode="mm2"><b>MM2 본체 조작</b><span>컴퓨터 없이 MicroMonsta 2 본체의 버튼과 노브만으로 하는 법. 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.</span></button>
+ <button data-mode="mg"><b>MonstaGuru 에디터</b><span>컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 MM2를 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 따로 한 단계씩.</span></button>${resume}</div>`;
  $('#start').hidden=false;
 }
 $('#start').onclick=e=>{const b=e.target.closest('button[data-mode]');if(b){setMode(b.dataset.mode);if(b.dataset.mode==='lab')boot()}};

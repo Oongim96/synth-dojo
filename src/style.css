@@ -72,9 +72,9 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 .key b{color:var(--ok);margin-right:6px}
 .note.box{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
 /* 시작 메뉴 */
-#start{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#start{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
 #start[hidden]{display:none}
-.sheet{width:min(560px,100%);display:grid;gap:12px}
+.sheet{width:min(560px,100%);display:grid;gap:12px;margin:auto}
 .sheet h2{font-size:26px}.sheet p{margin:0}
 .sheet button{display:grid;gap:4px;text-align:left;padding:16px 18px;background:var(--card);border-radius:14px}
 .sheet button b{font-size:19px;color:var(--acc)}
@@ -88,9 +88,9 @@ body:not([data-mode=lab]) nav.pg{padding-bottom:max(8px,env(safe-area-inset-bott
 body:not([data-mode=lab]) nav.pg button{flex:1;min-height:52px}
 /* 그림, 표, 누르는 방법 배지 */
 .fig{margin:0;display:grid;gap:4px}.fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
-.fig.lcdf svg{max-width:400px}
+.fig.lcdf svg{max-width:400px}.fig.wide svg{max-width:760px}
 figcaption{font-size:13px;color:var(--dim);text-align:center}
-.tbl{width:100%;border-collapse:collapse;font-size:.92em}
+.tbl{width:100%;border-collapse:collapse;font-size:.92em;overflow-wrap:anywhere}
 .tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .tbl th{background:var(--soft);font-weight:600}.tbl td:first-child{font-weight:700;white-space:nowrap}
 .ges{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:0 9px;font-size:.82em;font-weight:700;white-space:nowrap}
@@ -115,6 +115,7 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
 }
 /* 좁은 화면 (폴드 8 커버 화면, 일반 폰) */
 @media (max-width:560px){
+ .tbl:has(th:nth-child(4)) td:first-child{white-space:normal;word-break:keep-all}.tbl th,.tbl td{padding:5px 6px}
  header{gap:6px;padding:6px 8px}header h1{display:none}
  #snd{padding:4px 10px;min-height:38px;font-size:14px}
  main{padding:8px 8px 16px}article{padding:16px 14px 20px;border-radius:12px}
@@ -127,6 +128,7 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
 @media (max-width:400px){#octv{display:none}.grid2{grid-template-columns:1fr}}
 /* 세로가 짧은 화면: 폴드 8 커버 화면은 10:16이라 일반 폰보다 세로가 짧아요. 건반과 위아래 줄을 줄여 본문 자리를 확보해요 */
 @media (max-height:760px){
+ .sheet{gap:8px}.sheet h2{font-size:22px}.sheet button{padding:10px 14px}.sheet button b{font-size:17px}.sheet button span{font-size:14px;line-height:1.4}
  header{padding:4px 8px}#chips button,#mode,#snd{min-height:34px}
  nav.pg{padding:4px 8px}nav.pg>button,#tools button{min-height:38px}
  #kb{height:84px}canvas{height:88px}
