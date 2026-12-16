@@ -1,6 +1,7 @@
 import "./style.css";
 import {MMH,MME,panel,lcd,waves,figSup,figWT,figFM} from "./mm2.js";
 import {VT} from "./vital.js";
+import {GL,figCent,figBeat} from "./glossary.js";
 
 {
 const $=s=>document.querySelector(s);
@@ -167,8 +168,8 @@ const CH_MAIN=[
   c:['내장 키보드로 소리를 냈다','프리셋을 불러오고 Yes/No로 골라봤다','초기화하고 빈 칸에 저장해봤다']}
 ]},
 {n:'소리와 파형',f:['osc'],s:[
- {t:'음높이는 진동수예요',k:'빨리 떨리면 높은 음이에요. 한 옥타브 위는 진동수 2배.',h:`<p>소리는 공기의 떨림이에요. 1초에 몇 번 떨리는지가 <b>음높이</b>(Hz), 얼마나 크게 떨리는지가 <b>음량</b>이에요. 한 옥타브 올라가면 진동수가 정확히 2배가 돼요.</p><p>낮은 음과 높은 음을 번갈아 쳐보세요. 높은 음일수록 파형이 촘촘해지고, 스펙트럼의 봉우리가 오른쪽으로 옮겨가요.</p>`,lab:'scope',p:{w1:'sine'},c:['한 옥타브 위를 치면 파형 간격이 절반이 되는 걸 봤다']},
- {t:'파형이 음색을 정해요',k:'음높이가 같아도 파형이 다르면 음색이 달라요. 톱니가 가장 밝아요.',h:`<p>같은 음이어도 파형이 다르면 다른 악기처럼 들려요. 네 가지를 바꿔가며 같은 음을 쳐보세요.</p>${waves}<ul><li><b>사인:</b> 맑고 순함. 휘파람</li><li><b>삼각:</b> 부드럽고 살짝 피리 같음</li><li><b>사각:</b> 속이 빈 듯함. 레트로 게임</li><li><b>톱니:</b> 가장 밝고 거침. 신스 리드와 패드의 기본 재료</li></ul>`,lab:'wave',
+ {t:'음높이는 진동수예요',k:'빨리 떨리면 높은 음이에요. 한 옥타브 위는 진동수 2배.',h:`<p>소리는 공기의 떨림이에요. 1초에 몇 번 떨리는지(<b>진동수</b>)가 <b>음높이</b>를 정하고, 얼마나 크게 떨리는지가 <b>음량</b>을 정해요. 진동수의 단위는 <b>Hz</b>(헤르츠)예요. 440Hz는 1초에 440번 떨린다는 뜻이에요.</p><p><b>옥타브</b>는 "도"에서 다음 높은 "도"까지의 거리예요. 한 옥타브 올라가면 진동수가 정확히 2배가 돼요.</p><p>아래 그림 두 개 중 위쪽은 <b>파형</b>(공기가 떨리는 모양)이고, 아래쪽은 <b>스펙트럼</b>(어떤 높이의 소리가 얼마나 들어 있는지 보여주는 그림. 오른쪽일수록 높은 소리)이에요.</p><p>낮은 음과 높은 음을 번갈아 쳐보세요. 높은 음일수록 파형이 촘촘해지고, 스펙트럼의 봉우리가 오른쪽으로 옮겨가요.</p><details class="tmi"><summary>TMI 팁 · 옥타브는 왜 하필 2배일까?</summary><p>순서가 반대예요. "2배 관계인 두 음"이 워낙 특별하게 들려서, 그 거리에 옥타브라는 이름을 붙인 거예요.</p><ul><li>악기 소리에는 기본 음 위에 2배, 3배, 4배… 높이의 <b>배음</b>이 같이 들어 있어요(이 장 세 번째 쪽에서 배워요). 200Hz 음의 배음은 400, 600, 800…이고 400Hz 음의 배음은 400, 800, 1200…이에요. 위 음의 성분이 <b>전부 아래 음 안에 이미 들어 있어요.</b> 그래서 둘을 같이 쳐도 거의 한 음처럼 섞이고, "같은 음인데 높이만 다르다"고 느껴요.</li><li>이 2:1 관계는 사람 귀에 가장 잘 어울리게 들려서, 세계 거의 모든 음악 문화가 기준으로 써요.</li><li>요즘 건반은 이 2배 구간을 <b>똑같은 비율 12칸</b>(반음)으로 나눠요. 한 칸 올라갈 때마다 진동수가 약 1.0595배(2의 12제곱근)가 되고, 12칸을 올라가면 정확히 2배가 돼요. 이 방식을 12평균율이라고 해요.</li></ul></details>`,lab:'scope',p:{w1:'sine'},c:['한 옥타브 위를 치면 파형 간격이 절반이 되는 걸 봤다']},
+ {t:'파형이 음색을 정해요',k:'음높이가 같아도 파형이 다르면 음색이 달라요. 톱니가 가장 밝아요.',h:`<p>같은 음이어도 파형이 다르면 다른 악기처럼 들려요. 네 가지를 바꿔가며 같은 음을 쳐보세요.</p>${waves}<ul><li><b>사인:</b> 맑고 순함. 휘파람</li><li><b>삼각:</b> 부드럽고 살짝 피리 같음</li><li><b>사각:</b> 속이 빈 듯함. 레트로 게임</li><li><b>톱니:</b> 가장 밝고 거침. 신스 리드(멜로디를 치는 음색)와 패드(길게 깔아 주는 음색)의 기본 재료</li></ul>`,lab:'wave',
   m:`${lcd('OSC1 shp coa fin','Saw   52  +0  -5',['알고리즘','shp 모양','coa 반음','fin 센트'])}<ol><li>초기화(FX 길게 → U01 → Yes 길게) 후 <b>OSC</b>를 탭해 OSC1 화면을 열어요.</li><li>엔코더 1로 알고리즘을 Sine → TrSw(shp 0이면 삼각) → Squr → Saw로 바꿔요.</li><li>줄임말: Squr 사각, Saw 톱니, Sup1·2 슈퍼소, SwHs·SqHs 싱크, fmSi·fmTr·fmSw·fmSq FM(OSC1만), WT01~WT48 웨이브테이블(OSC2·3만)</li></ol>`,
   v:VT[1],
   c:['눈 감고 들어도 사인과 톱니를 구분할 수 있다']},
@@ -177,7 +178,10 @@ const CH_MAIN=[
  {t:'1장 복습',h:`<p>이 장에서 배운 것을 카드로 훑어보고, 문제로 확인해요. 소리 없이 풀 수 있어요.</p>`,sum:1,rq:[{q:'한 옥타브 위의 음은 진동수가 어떻게 되나요?',o:['2배','1.5배','10배'],a:0,w:'옥타브는 진동수 2배예요. 5도 위가 약 1.5배예요.'},{q:'배음이 가장 많아서 필터로 깎을 재료가 많은 파형은?',o:['사인','삼각','톱니'],a:2,w:'톱니는 모든 배음이 다 있어요. 사인은 배음이 없어요.'},{q:'사각파가 속이 빈 듯 들리는 이유는?',o:['음량이 작아서','홀수 배음만 있어서','진동수가 낮아서'],a:1,w:'사각파는 짝수 배음이 빠져 있어요.'}],c:['복습 문제를 모두 맞혔다']}
 ]},
 {n:'오실레이터',f:['osc'],s:[
- {t:'두 개를 살짝 어긋나게: 디튠',k:'같은 파형 두 개를 몇 센트만 어긋나게 하면 소리가 두꺼워져요.',h:`<p>OSC 2 음량을 올려도 처음엔 그냥 커진 톱니로 들려요. 이제 <b>미세 조율을 +5 → +15</b>로 올려보세요. "우웅" 하고 출렁이는 두꺼운 소리가 돼요.</p><p>합창단이 완벽하게 같은 음을 못 내서 풍성하게 들리는 것과 같은 원리예요. 신스 리드가 두껍게 들리는 가장 흔한 비결이에요.</p>`,lab:'osc',p:{o2:.7},
+ {t:'오실레이터: 소리가 처음 만들어지는 곳',k:'오실레이터(OSC)는 파형을 만들어내는 부품이에요. 여러 개를 겹쳐 쓰고, 음높이는 반음과 센트로 맞춰요.',h:`<p><b>오실레이터</b>(oscillator, 줄여서 <b>OSC</b>)는 1장에서 본 파형을 실제로 만들어내는 부품이에요. 신스 소리는 전부 여기서 출발해요.</p><ul><li>신스에는 오실레이터가 보통 2~3개 있고 <b>OSC 1, OSC 2</b>처럼 번호로 불러요. MM2와 Vital은 3개, 이 앱의 연습용 신스는 2개예요.</li><li>각 오실레이터는 <b>파형</b>, <b>음량</b>(얼마나 섞을지), <b>음높이</b>(건반 음에서 얼마나 옮길지)를 따로 정해요.</li><li>지금까지는 OSC 1만 울렸어요. 이 장에서는 OSC 2를 같이 울려서 소리를 두껍게 만들어요.</li></ul><p>오실레이터의 음높이를 옮길 때 쓰는 단위가 두 가지 있어요.</p>${figCent}<ul><li><b>반음</b>: 건반에서 바로 옆 건반(검은 건반 포함)까지의 거리예요. 12칸이면 한 옥타브예요. "+12"는 한 옥타브 위, "+7"은 5도 위라는 뜻이에요.</li><li><b>센트</b>: 반음 한 칸을 100으로 나눈 아주 작은 단위예요. "+10센트"는 옆 건반 쪽으로 10분의 1만큼만 높인다는 뜻이에요. 따로 들으면 같은 음으로 들릴 만큼 작아요.</li><li>센트 단위로 조금만 바꾸는 조절을 <b>미세 조율</b>(fine tune)이라고 해요. MM2 화면의 <b>fin</b>, Vital의 PITCH 오른쪽 숫자가 이거예요. 반음 단위 조절은 MM2의 <b>coa</b>, Vital의 PITCH 왼쪽 숫자예요.</li></ul><p><b>해보기:</b> 건반을 누른 채 아래 "OSC 2 음량"을 0에서 올렸다 내렸다 해보세요. 같은 톱니가 하나 더 겹쳐서 그냥 커지기만 해요. 두꺼워지지는 않아요. 다음 쪽에서 그 이유와 해결법을 배워요.</p>`,lab:'osc',p:{o2:0,fine:0},
+  m:`<ul><li><b>OSC</b> 버튼을 탭할 때마다 OSC1 → OSC2 → OSC3 화면으로 넘어가요. 화면 왼쪽 위에 지금 어느 오실레이터인지 나와요.</li><li>화면의 네 칸은 알고리즘(파형 종류), shp(모양), <b>coa</b>(반음), <b>fin</b>(센트)예요.</li><li>각 오실레이터의 음량은 OSC를 <span class="ges h">길게</span> 눌러 나오는 MIXER에서 정해요.</li></ul>`,
+  c:['오실레이터, 반음, 센트가 무엇인지 말할 수 있다']},
+ {t:'두 개를 살짝 어긋나게: 디튠',k:'디튠은 같은 음 두 개 중 하나를 몇 센트만 어긋나게 하는 거예요. 같이 울리면 출렁이면서 두꺼워져요.',h:`<p><b>디튠</b>(detune)은 "조율(tune)을 일부러 어긋나게(de) 한다"는 뜻이에요. 같은 음을 내는 오실레이터 두 개 중 하나의 음높이를 <b>몇 센트만</b> 높이거나 낮추는 거예요. 센트는 앞 쪽에서 본 것처럼 반음의 100분의 1이에요.</p><p>+10센트 어긋난 소리는 혼자 들으면 원래 음과 구별이 안 돼요. 그런데 <b>둘을 같이 울리면</b> 이야기가 달라져요.</p>${figBeat}<p>조금 높은 쪽은 파형이 조금 더 촘촘해요. 그래서 두 파형은 딱 맞았다가, 서서히 엇갈렸다가, 다시 맞기를 되풀이해요. 맞을 때는 소리가 커지고 엇갈릴 때는 작아져서 "우웅 우웅" 하고 출렁여요. 이 출렁임을 <b>맥놀이</b>라고 해요. 귀는 이걸 "여러 악기가 같이 연주하는 두꺼운 소리"로 느껴요. 합창단이 완벽하게 같은 음을 못 내서 오히려 풍성하게 들리는 것과 같은 원리예요.</p><ul><li>조금 어긋나면(+5센트) 느리게 출렁여요.</li><li>많이 어긋나면(+15센트) 빠르게 출렁이고 더 두꺼워져요.</li><li>너무 많이(+30센트 이상) 어긋나면 음이 틀린 것처럼 들려요.</li></ul><p><b>해보기:</b></p><ol><li>아래 "OSC 2 음량"이 올라가 있는지 봐요. 두 개가 같이 울려야 해요.</li><li>"OSC 2 미세 조율 (디튠)"을 <b>0</b>에 두고 건반을 길게 눌러요. 그냥 커진 톱니예요.</li><li><b>+5</b>로 올려요. 느리게 "우우웅" 출렁여요.</li><li><b>+15</b>로 올려요. 출렁임이 빨라지고 두꺼워져요. 신스 리드가 두껍게 들리는 가장 흔한 비결이에요.</li></ol>`,lab:'osc',p:{o2:.7},
   m:`<ol><li><b>OSC</b>를 다시 탭해 OSC2 화면으로 가서 Saw를 골라요.</li><li><b>OSC를 <span class="ges h">길게</span></b> 눌러 MIXER를 열고 mx2(OSC2 음량)를 올려요. 0이면 소리가 안 나요.</li><li>OSC2 화면의 <b>fin</b>(엔코더 4)을 +5 ~ +15로 올려요.</li></ol>${lcd('MIX1 mx2 mx3 nze',' 84   65   0   0',['OSC1 음량','OSC2 음량','OSC3 음량','노이즈'])}`,
   v:VT[2],
   c:['디튠을 올릴수록 출렁임이 빨라지는 걸 들었다']},
@@ -190,7 +194,7 @@ const CH_MAIN=[
  {t:'귀로 맞혀보기: 두께',h:`<p>오실레이터가 한 개인지, 두 개가 겹쳤는지, 디튠이 있는지, 옥타브가 겹쳤는지 소리로 맞혀보세요. 출렁임이 들리면 디튠이에요. 세 번 연속 맞히면 아래 확인 칸이 자동으로 체크돼요.</p>`,lab:'quiz',qz:'det',c:['세 번 연속 맞혔다']},
  {t:'MM2만의 재료 1 · 슈퍼소',k:'Sup1·Sup2는 디튠된 톱니 여러 개를 오실레이터 하나로 내요.',h:`${figSup}<p>앞에서 톱니 두 개를 어긋나게 해서 두께를 만들었죠. MM2의 <b>Sup1, Sup2</b> 알고리즘은 그 일을 오실레이터 하나가 해줘요. 오실레이터 세 개에 모두 슈퍼소를 걸면 아주 넓고 두꺼운 리드와 패드가 돼요.</p><p>이 앱의 연습용 신스에는 슈퍼소가 없어요. 톱니 2개 + 디튠으로 원리만 익히고, 소리는 MM2에서 확인하세요.</p>`,m:`<ul><li>OSC 화면에서 엔코더 1로 <b>Sup1</b> 또는 <b>Sup2</b>를 골라요.</li><li><b>shp</b>(엔코더 2)를 돌리면서 두께가 어떻게 변하는지 들어보세요.</li><li>더 넓히려면 VOICE(ENV 길게) V01의 유니즌, V03의 디튠도 써볼 수 있어요. 유니즌을 올리면 동시에 낼 수 있는 음 수가 줄어요.</li></ul><p class="note">shp가 슈퍼소에서 정확히 무엇을 바꾸는지는 매뉴얼에 설명이 없어서 귀로 확인해야 해요.</p>`,v:VT[5],c:['MM2에서 Saw와 Sup1을 번갈아 들어봤다']},
  {t:'MM2만의 재료 2 · 웨이브테이블',k:'웨이브테이블은 파형 조각 묶음이고, shp가 읽는 위치예요.',h:`${figWT}<p>기본 파형은 모양이 고정돼 있지만, <b>웨이브테이블</b>은 서로 다른 파형 조각이 줄지어 있는 묶음이에요. 읽는 위치를 옮기면 음색이 연속으로 변해요. 위치를 LFO나 엔벨로프로 움직이면 필터 없이도 살아 움직이는 소리가 돼요.</p>`,m:`<ul><li><b>OSC2와 OSC3에서만</b> 고를 수 있어요. 엔코더 1로 <b>WT01~WT48</b>을 골라요. 고르는 순간 화면에 이름이 잠깐 보여요.</li><li><b>shp</b>가 읽는 위치예요. 건반을 누른 채 천천히 돌려보세요.</li><li>움직이게 하려면 매트릭스에서 lfo1 → <b>shp2</b>(OSC2의 shp)로 연결해요.</li><li>MIXER에서 mx2를 올리고 MIX1을 내리면 웨이브테이블만 들을 수 있어요.</li></ul>`,v:VT[6],c:['웨이브테이블 하나를 골라 shp를 돌려봤다']},
- {t:'MM2만의 재료 3 · FM',k:'FM은 OSC3가 OSC1의 음높이를 아주 빠르게 흔들어 금속성 배음을 만들어요.',h:`${figFM}<p>LFO로 음높이를 느리게 흔들면 비브라토였죠. 그 흔드는 속도가 귀에 들리는 음높이만큼 빨라지면, 떨림이 아니라 <b>새로운 배음</b>으로 들려요. 종소리, 일렉트릭 피아노, 금속성 베이스가 이렇게 만들어져요.</p><p>필터가 배음을 깎는 방법이라면, FM은 배음을 <b>더하는</b> 방법이에요.</p>`,m:`<ul><li><b>OSC1에서만</b> fmSi, fmTr, fmSw, fmSq를 고를 수 있어요.</li><li>이때 OSC1의 <b>shp</b>가 OSC3에서 오는 FM 양이에요. 0에서 천천히 올려보세요.</li><li>OSC3의 <b>coa</b>를 +12, +19, +24로 바꾸면 배음 구성이 달라져요.</li><li>OSC3 소리 자체는 MIXER에서 mx3을 0으로 두면 안 들려요. 흔드는 역할만 해요.</li><li>칠 때마다 같은 소리가 나게 하려면 VOICE V07의 Phase Reset을 켜요.</li></ul>`,v:VT[7],c:['fmSi에서 shp를 올리며 소리가 금속성으로 변하는 걸 들었다']},
+ {t:'MM2만의 재료 3 · FM',k:'FM은 OSC3가 OSC1의 음높이를 아주 빠르게 흔들어 금속성 배음을 만들어요.',h:`${figFM}<p>음높이를 느리게 흔들면 가늘게 떨리는 소리(비브라토)가 돼요. 5장 LFO에서 직접 해봐요. 그 흔드는 속도가 귀에 들리는 음높이만큼 빨라지면, 떨림이 아니라 <b>새로운 배음</b>으로 들려요. 종소리, 일렉트릭 피아노, 금속성 베이스가 이렇게 만들어져요.</p><p>필터가 배음을 깎는 방법이라면, FM은 배음을 <b>더하는</b> 방법이에요.</p>`,m:`<ul><li><b>OSC1에서만</b> fmSi, fmTr, fmSw, fmSq를 고를 수 있어요.</li><li>이때 OSC1의 <b>shp</b>가 OSC3에서 오는 FM 양이에요. 0에서 천천히 올려보세요.</li><li>OSC3의 <b>coa</b>를 +12, +19, +24로 바꾸면 배음 구성이 달라져요.</li><li>OSC3 소리 자체는 MIXER에서 mx3을 0으로 두면 안 들려요. 흔드는 역할만 해요.</li><li>칠 때마다 같은 소리가 나게 하려면 VOICE V07의 Phase Reset을 켜요.</li></ul>`,v:VT[7],c:['fmSi에서 shp를 올리며 소리가 금속성으로 변하는 걸 들었다']},
  {t:'2장 복습',h:`<p>이 장에서 배운 것을 카드로 훑어보고, 문제로 확인해요. 소리 없이 풀 수 있어요.</p>`,sum:1,rq:[{q:'톱니 두 개를 몇 센트 어긋나게 하면 생기는 것은?',o:['소리가 작아진다','출렁이며 두꺼워진다','한 옥타브 올라간다'],a:1,w:'미세한 음정 차이가 출렁임(맥놀이)을 만들고, 그게 두께로 들려요.'},{q:'OSC 2를 +12로 올리면?',o:['5도 위가 겹친다','한 옥타브 위가 겹친다','디튠이 커진다'],a:1,w:'+12 반음이 한 옥타브예요. +7이 5도예요.'},{q:'MM2에서 웨이브테이블을 고를 수 있는 오실레이터는?',o:['OSC1만','OSC2와 OSC3','셋 다'],a:1,w:'웨이브테이블은 OSC2·3 전용, FM 알고리즘은 OSC1 전용이에요.'}],c:['복습 문제를 모두 맞혔다']}
 ]},
 {n:'필터',f:['filt'],s:[
@@ -227,7 +231,7 @@ const CH_MAIN=[
  {t:'컷오프로 연결하면 와우',k:'같은 LFO도 어디에 연결하느냐에 따라 다른 효과가 돼요.',h:`<p>이번엔 <b>컷오프로</b> 연결해요. 3장에서 손으로 하던 "와우"를 LFO가 대신 해줘요. 레조넌스를 올리면 더 진해져요.</p><p>LFO 모양을 사각으로 바꾸면 뚝뚝 끊기는 움직임, 톱니로 바꾸면 한쪽으로 쓸어내리는 움직임이 돼요.</p>`,lab:'lfo',p:{o2:.7,fine:9,lfoT:'cut',lfoA:.5,lfoR:2,cut:.5,res:6},
   m:`<ul><li>매트릭스 M02 줄: lfo2 → cuto, 양 +40.</li><li>LFO의 spd를 127 위로 넘기면 /4, /8 같은 <b>템포 싱크</b> 값이 나와요.</li><li>모드: vce 음마다 따로, one 한 번만, key 칠 때마다 처음부터, fre 계속 돎</li></ul>`,
   v:VT[15],c:['LFO 와우를 만들었다']},
- {t:'소스 → 목적지 × 양',k:'모듈레이션은 언제나 "무엇이 무엇을 얼마나"예요.',h:`<p>모든 모듈레이션은 이 한 문장이에요. <b>무엇이(소스) 무엇을(목적지) 얼마나(양) 움직이는가.</b></p><ul><li>비브라토 = LFO → 음높이 × 조금</li><li>와우 = LFO → 컷오프 × 중간</li><li>트레몰로 = LFO → 음량</li><li>세게 치면 밝게 = 벨로시티 → 컷오프</li><li>모드휠 비브라토 = LFO×모드휠 → 음높이</li></ul><p>4장의 필터 엔벨로프도 사실 "ENV → 컷오프 × 양"이었어요.</p>`,
+ {t:'소스 → 목적지 × 양',k:'모듈레이션은 언제나 "무엇이 무엇을 얼마나"예요.',h:`<p>모든 모듈레이션은 이 한 문장이에요. <b>무엇이(소스) 무엇을(목적지) 얼마나(양) 움직이는가.</b></p><ul><li>비브라토 = LFO → 음높이 × 조금</li><li>와우 = LFO → 컷오프 × 중간</li><li>트레몰로(음량이 떨림) = LFO → 음량</li><li>세게 치면 밝게 = 벨로시티(건반을 친 세기) → 컷오프</li><li>모드휠 비브라토 = LFO×모드휠(건반 왼쪽의 바퀴) → 음높이. 바퀴를 올릴 때만 떨려요.</li></ul><p>4장의 필터 엔벨로프도 사실 "ENV → 컷오프 × 양"이었어요.</p>`,
   m:`<ul><li>매트릭스는 12줄(M01~M12)이에요. 소스에는 lfo1~3, env1~3, velocity, modwheel, aftertch, note 등이 있어요.</li><li>lfo1*whl처럼 *가 붙은 소스는 두 개를 곱한 거예요.</li><li>MATRIX를 두 번 더 탭하면 모드 노브 화면이 나와요. 노브 M을 소스 "mod knob"으로 써요.</li><li>과제: 비브라토 + 와우 리드를 W5LEAD로 저장.</li></ul>`,
   v:VT[16],c:['비브라토·와우·트레몰로를 "소스 → 목적지"로 말할 수 있다']},
  {t:'귀로 맞혀보기: 움직임',h:`<p>한 음 안에서 무엇이 움직이는지 맞혀보세요. 음높이가 떨리는지, 밝기가 주기적으로 변하는지, 칠 때 한 번만 변하는지. 세 번 연속 맞히면 아래 확인 칸이 자동으로 체크돼요.</p>`,lab:'quiz',qz:'mod',c:['세 번 연속 맞혔다']},
@@ -237,7 +241,7 @@ const CH_MAIN=[
  {t:'딜레이와 리버브',k:'딜레이는 메아리, 리버브는 울림. 합주에서는 적게 걸어요.',h:`<p><b>딜레이</b>는 메아리예요. 음량을 올리고 짧게 끊어 쳐보세요. 시간은 메아리 간격, 피드백은 반복 횟수예요.</p><p><b>리버브</b>는 방의 울림이에요. 많이 걸면 멋있지만, 합주에서는 소리가 뒤로 밀려서 잘 안 들려요. 합주용 리드는 생각보다 적게 걸어요.</p>`,lab:'fx',p:{o2:.7,fine:9,cut:.8,r:.15},
   m:`${lcd('DLAY tim fbk lvl','dig   64  40  30',['종류','tim 시간','fbk 피드백','lvl 음량'],'값은 예시')}<ul><li><b>FX</b> 탭 → 딜레이(종류 dig·lpf1·lpf2·mod1·mod2·pp1·pp2), 다시 탭 → 리버브(dcy, mod, lvl).</li><li>딜레이 tim을 127 위로 넘기면 /16, /8t, /8, /4t, /8., /4 싱크가 돼요.</li><li>FX에서 <span class="ges a">Alt 누른 채</span> 코러스와 EQ(P04)가 보여요.</li></ul>`,
   v:VT[17],c:['딜레이 시간과 피드백의 차이를 안다']},
- {t:'모노와 글라이드',k:'모노는 한 번에 한 음, 글라이드는 음 사이를 미끄러지게 해요.',h:`<p>보이스를 <b>모노</b>로 바꾸면 한 번에 한 음만 나요. 앞 음을 누른 채 다음 음을 누르면 음이 이어져요. 글라이드를 올리면 음과 음 사이가 미끄러지듯 이동해요. 신스 리드의 대표적인 표정이에요.</p>`,lab:'fx',p:{o2:.7,fine:9,cut:.8,mono:1,glide:.15},
+ {t:'모노와 글라이드',k:'모노는 한 번에 한 음, 글라이드는 음 사이를 미끄러지게 해요.',h:`<p><b>보이스</b>는 신스가 동시에 낼 수 있는 음 하나하나예요. 보통은 여러 음이 같이 나는 폴리 방식이에요. 이걸 <b>모노</b>로 바꾸면 한 번에 한 음만 나요. 앞 음을 누른 채 다음 음을 누르면 음이 이어져요. 글라이드를 올리면 음과 음 사이가 미끄러지듯 이동해요. 신스 리드의 대표적인 표정이에요.</p>`,lab:'fx',p:{o2:.7,fine:9,cut:.8,mono:1,glide:.15},
   m:`<ul><li>ENV를 <span class="ges h">길게</span> 눌러 VOICE → V01: 모드(Modern·Vintage = 폴리, Mono, Legato)와 유니즌(1·2·3·6).</li><li>엔코더 1로 쪽을 넘겨요. V02 글라이드(gld), V03 디튠, V04 벤드 범위.</li><li>과제: 합주용 리드 W6LEAD, 넓은 패드 W6PAD 저장.</li></ul>`,
   v:VT[18],c:['모노 + 글라이드 리드를 쳐봤다']},
  {t:'6장 복습',h:`<p>이 장에서 배운 것을 카드로 훑어보고, 문제로 확인해요. 소리 없이 풀 수 있어요.</p>`,sum:1,rq:[{q:'딜레이의 피드백을 올리면?',o:['메아리 간격이 길어진다','메아리가 더 여러 번 반복된다','울림이 어두워진다'],a:1,w:'간격은 시간, 반복 횟수는 피드백이에요.'},{q:'합주에서 리드가 묻힐 때 먼저 할 일은?',o:['리버브를 늘린다','리버브를 줄인다','서스테인을 내린다'],a:1,w:'리버브가 많으면 소리가 뒤로 밀려요.'},{q:'모노에서 음과 음 사이를 미끄러지게 하는 것은?',o:['글라이드','디튠','레조넌스'],a:0,w:'글라이드(포르타멘토)예요.'}],c:['복습 문제를 모두 맞혔다']}
@@ -263,7 +267,9 @@ const CH_MAIN=[
 // ---------- 화면 ----------
 let CH=CH_MAIN,ci=0,si=0,tab='m',qa=null,streak=0,ST={},mode='lab',usedAns=false;
 try{ST=JSON.parse(localStorage.getItem('synthlab'))||{};ci=ST.ci||0;si=ST.si||0;tab=ST.tab||'m'}catch(e){}
-ST.ck=ST.ck||{};if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
+ST.ck=ST.ck||{};
+if(!ST.ver){const n={};for(const k in ST.ck){const m=k.match(/^2\.(\d+)\.(\d+)$/);n[m?'2.'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.ci===2&&ST.si!=null){ST.si++;si=ST.si}ST.ver=2}
+if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
 const GUIDE={mm2:['h',MMH],mg:['g',MME]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
 const save=()=>{const x=PX();ST[x+'ci']=ci;ST[x+'si']=si;ST.tab=tab;try{localStorage.setItem('synthlab',JSON.stringify(ST))}catch(e){}};
@@ -291,8 +297,19 @@ function render(fresh){
  let n=0,tot=0;CH.forEach((c,i)=>c.s.forEach((s,j)=>{tot++;if(i<ci||(i===ci&&j<=si))n++}));
  $('#bar i').style.width=n/tot*100+'%';
  $('#prev').disabled=ci===0&&si===0;$('#next').textContent=si<ch.s.length-1?'다음 →':ci<CH.length-1?'다음 장 →':'끝';$('#next').disabled=ci===CH.length-1&&si===ch.s.length-1;
- sync();save();if(fresh){$('main').scrollTop=0;const b=$('#chips .on');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'})}
+ annotate($('#art'));$('#gtip').hidden=true;sync();save();if(fresh){$('main').scrollTop=0;const b=$('#chips .on');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'})}
 }
+const GLX=GL.map(g=>[g[0],new RegExp(g[3]||g[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))]),GLM=Object.fromEntries(GL.map(g=>[g[0],g]));
+function annotate(root){
+ const seen=new Set(),skip=n=>{for(let e=n.parentElement;e&&e!==root;e=e.parentElement){if(/^(svg|BUTTON|H2|H3|FIGCAPTION|SUMMARY|SELECT|LABEL|TH|A)$/i.test(e.tagName)||e.classList.contains('gl')||e.classList.contains('crumb')||e.classList.contains('mini')||e.classList.contains('lab'))return true}return false};
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(let node of nodes){if(skip(node))continue;
+  for(;;){let best=null;const t=node.nodeValue;
+   for(const [k,re] of GLX){if(seen.has(k))continue;const m=re.exec(t);if(m&&(!best||m.index<best[1].index||(m.index===best[1].index&&m[0].length>best[1][0].length)))best=[k,m]}
+   if(!best)break;const [k,m]=best;seen.add(k);const after=node.splitText(m.index);node=after.splitText(m[0].length);
+   const b=document.createElement('span');b.className='gl';b.dataset.g=k;b.tabIndex=0;b.setAttribute('role','button');b.textContent=m[0];after.replaceWith(b)}}
+}
+function tip(k,el){const g=GLM[k];if(!g)return;$('#gtip').innerHTML=`<b>${g[1]}</b><p>${g[2]}</p><div class="row"><button data-gall="${k}">용어 사전 전체 보기</button><button data-gx class="pri">닫기</button></div>`;$('#gtip').hidden=false}
 function sync(){
  document.querySelectorAll('input[data-k]').forEach(i=>{const k=i.dataset.k;i.value=P[k];$('#v_'+k).textContent=C[k][4](+P[k])});
  document.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',String(P[b.dataset.k])===b.dataset.v));
@@ -328,18 +345,21 @@ function menu(view){
  ${card('data-mode="lab"','실습 모드','소리를 내면서 건반과 슬라이더를 직접 만져요. 집이나 이어폰이 있을 때.','lab')}
  ${card('data-mode="read"','읽기 모드','소리 없이 글과 그림으로 이론만 읽어요. 지하철이나 야외에서. 글자가 크고 건반이 없어요. 장 끝에 요약 카드와 복습 문제가 있어요.','read')}
  <button data-menu="mods"${inMod(ST.last)?' class="last"':''}><b>모듈별 조작법${inMod(ST.last)?'<i>마지막으로 본 곳</i>':''}</b><span>갖고 있는 신스 모듈의 조작법을 그림으로 한 단계씩 배워요. 지금은 ${MODULES.map(x=>x.n).join(', ')}.</span></button>
- <a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>MM2 음색을 그래프로 보면서 고치는 직접 만든 에디터를 열어요. PC Chrome에서 MM2를 USB로 연결했을 때 쓰세요. 휴대폰에서는 MIDI 연결이 안 될 수 있어요.</span></a>`)+`</div>`;
+ <a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>MM2 음색을 그래프로 보면서 고치는 직접 만든 에디터를 열어요. PC Chrome에서 MM2를 USB로 연결했을 때 쓰세요. 휴대폰에서는 MIDI 연결이 안 될 수 있어요.</span></a>
+ <button data-gloss><b>용어 사전</b><span>센트, 디튠, 배음처럼 모르는 말을 찾아봐요. 강의 글에서 점선 밑줄이 있는 말을 눌러도 풀이가 떠요.</span></button>`)+`</div>`;
  $('#start').hidden=false;$('#start').scrollTop=0;const f=$('#start .last')||$('#start .sheet>button');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true});
 }
 // 화면 상태 하나를 보여줘요: {v:'top'|'mods'|모듈 id} 는 메뉴, {v:'app',m:모드} 는 공부 화면
 const depth=s=>!s?0:s.v==='app'?(GUIDE[s.m]?3:1):s.v==='top'?0:s.v==='mods'?1:2;
-function show(s){closeQ();if(s&&s.v==='app'&&(MNAME[s.m])){if(!($('#start').hidden&&mode===s.m))setMode(s.m);if(s.q)openQ()}else menu(s&&s.v!=='top'?s.v:undefined)}
+function show(s){closeQ();if(s&&s.v==='app'&&(MNAME[s.m])){if(!($('#start').hidden&&mode===s.m))setMode(s.m);if(s.q)openQ()}else menu(s&&s.v!=='top'?s.v:undefined);if(s&&s.g)openG(s.gk)}
 const nav=s=>{history.pushState(s,'');show(s)};
 // 위로 n단계. 기록이 모자라면(새로고침 직후 등) 그 자리에서 바꿔요
 function goUp(n,to){const d=depth(history.state);if(history.length>1&&d>=n&&(history.state||{}).k)history.go(-n);else{history.replaceState(to,'');show(to)}}
 const parentOf=s=>{if(!s||s.v==='top')return {v:'top'};if(s.v==='app'){const M=MODULES.find(x=>x.g.some(y=>y[0]===s.m));return M?{v:M.id}:{v:'top'}}return s.v==='mods'?{v:'top'}:{v:'mods'}};
 // 바로 이동 창: ☰ 메뉴를 누르면 지금 화면 위에 전체 목록이 뜨고, 고르면 한 번에 그곳으로 가요
-document.body.insertAdjacentHTML('beforeend','<div id="quick" hidden></div>');
+document.body.insertAdjacentHTML('beforeend','<div id="quick" hidden></div><div id="gtip" hidden role="status"></div>');
+document.addEventListener('click',e=>{const g=e.target.closest('.gl');if(g){e.preventDefault();return tip(g.dataset.g,g)}const a=e.target.closest('[data-gall]');if(a){$('#gtip').hidden=true;return goG(a.dataset.gall)}if(e.target.closest('[data-gx]')||!e.target.closest('#gtip'))$('#gtip').hidden=true});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gl')){e.preventDefault();tip(e.target.dataset.g,e.target)}});
 let pend=null; // 창을 닫는 기록 이동이 끝난 뒤에 갈 곳
 function openQ(){
  const it=(m,t)=>`<button data-go="${m}"${m===mode?' class="cur" aria-current="page"':''}><b>${t}${m===mode?'<i>지금 여기</i>':''}</b>${m===mode?'':where(m)}</button>`;
@@ -347,11 +367,19 @@ function openQ(){
  ${it('lab','실습 모드')}${it('read','읽기 모드')}
  <p class="qg">모듈별 조작법</p>${MODULES.map(M=>M.g.map(x=>it(x[0],M.n+' · '+x[1])).join('')).join('')}
  <p class="qg">도구</p><a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>PC Chrome + MM2 USB</span></a>
+ <button data-gloss><b>용어 사전</b><span>센트, 디튠, 배음처럼 모르는 말 찾기</span></button>
  <button data-go="top" class="home">처음 화면으로</button></div>`;
  $('#quick').hidden=false;
 }
+function openG(focus){
+ $('#quick').innerHTML=`<div class="qp gls" role="dialog" aria-modal="true" aria-label="용어 사전"><div class="qh"><b>용어 사전</b><button data-qclose aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+ <input id="gq" type="search" placeholder="찾을 말을 적어요 (예: 센트)" aria-label="용어 찾기"><dl>${GL.map(g=>`<div data-t="${g[1]} ${g[2]}" id="g_${g[0]}"><dt>${g[1]}</dt><dd>${g[2]}</dd></div>`).join('')}</dl></div>`;
+ $('#quick').hidden=false;$('#gq').oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.gls dl>div').forEach(d=>d.hidden=!!q&&!d.dataset.t.toLowerCase().includes(q))};
+ const f=focus&&$('#g_'+focus);if(f){f.classList.add('cur');f.scrollIntoView({block:'center'})}
+}
+const goG=k=>{const c=history.state||{v:'top'};history.pushState({...c,q:0,g:1,gk:k||'',k:1},'');openG(k)};
 function closeQ(){$('#quick').hidden=true;$('#quick').innerHTML=''}
-$('#quick').onclick=e=>{const g=e.target.closest('[data-go]');
+$('#quick').onclick=e=>{if(e.target.closest('[data-gloss]')){const c=history.state;history.replaceState({...c,q:0,g:1,gk:''},'');return openG()}const g=e.target.closest('[data-go]');
  if(g){if(g.dataset.go===mode)return history.back();pend=g.dataset.go;return history.back()}
  if(e.target.closest('[data-qclose]')||e.target===$('#quick'))history.back()};
 addEventListener('popstate',e=>{
@@ -359,6 +387,7 @@ addEventListener('popstate',e=>{
   const s={v:'app',m,k:1};history.replaceState(s,'');show(s);if(m==='lab')boot();return}
  show(e.state||{v:'top'})});
 $('#start').onclick=e=>{const t=e.target,cur=history.state||{v:'top'};
+ if(t.closest('[data-gloss]'))return goG();
  if(t.closest('[data-back]'))return goUp(1,parentOf(cur));
  const u=t.closest('[data-up]');if(u){const n=+u.dataset.up;return goUp(n,n>1||cur.v==='mods'?{v:'top'}:{v:'mods'})}
  const n=t.closest('button[data-menu]');if(n)return nav({v:n.dataset.menu,k:1});
