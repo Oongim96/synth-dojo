@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MM2 비주얼 에디터</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17191c;--pn:#24282d;--pn2:#1c1f23;--ln:#33383f;--ink:#e6e9ec;--dim:#8d959e;--osc:#a78bfa;--flt:#f5a142;--mod:#4fd1c5;--hot:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,select,input[type=text]{font:inherit;color:var(--ink);background:#2e3339;border:1px solid var(--ln);border-radius:7px;min-height:34px;padding:4px 10px}
+button{cursor:pointer}button:hover{border-color:#4b525b}
+button.on{background:var(--mod);color:#08201e;border-color:var(--mod);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,.knob:focus-visible{outline:2px solid var(--mod);outline-offset:2px}
+select{padding-right:4px}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#101214;border-bottom:1px solid var(--ln)}
+.top h1{font-size:18px;margin:0 10px 0 0}
+.top .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top label{color:var(--dim);font-size:12px}
+#stat{font-size:12px;color:var(--dim);padding:6px 14px;background:#101214;border-bottom:1px solid var(--ln)}
+#stat b{color:var(--ink)}
+#name{width:9.5ch;text-transform:uppercase;letter-spacing:.06em}
+</style>
+<div class="top">
+ <a href="../" style="color:var(--dim);text-decoration:none;border:1px solid var(--ln);border-radius:7px;padding:6px 10px">← 신스 배우기</a>
+ <h1>MM2 비주얼 에디터</h1>
+ <div class="grp"><button id="conn">MIDI 연결</button>
+  <label>MM2</label><select id="outSel"><option value="">출력 없음</option></select>
+  <label>건반</label><select id="kbdSel"><option value="">건반 없음</option></select>
+  <label>채널</label><select id="chSel"></select>
+  <button id="layA" class="on">레이어 A</button><button id="layB">B</button></div>
+ <div class="grp"><button id="fetch">MM2에서 불러오기</button><button id="push">전체 보내기</button><button id="init">초기화</button></div>
+ <div class="grp"><label>이름</label><input type="text" id="name" maxlength="8" value="INIT"><select id="slotSel"></select><button id="slotSave">슬롯 저장</button><button id="slotLoad">불러오기</button><button id="exp">.syx 저장</button><button id="imp">.syx 열기</button><input type="file" id="impF" accept=".syx" hidden></div>
+</div>
+<div id="stat">PC Chrome에서 열고 <b>MIDI 연결</b>을 누르세요. MM2를 USB로 연결하고, 처음엔 <b>MM2에서 불러오기</b>로 지금 음색을 가져오면 화면과 기기가 맞춰집니다. 그래프는 설정값으로 그린 근사 모양이에요.</div>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;padding:8px}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:8px;align-content:start}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px;position:relative}
+.card h2{margin:0 0 8px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card h2 .t{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c,#888)}
+.row{display:flex;gap:10px;align-items:stretch}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-start}
+canvas{display:block;width:100%;background:var(--pn2);border-radius:8px}
+.osc{--c:var(--osc)}.flt{--c:var(--flt)}.md{--c:var(--mod)}
+.oscgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center}
+.oscgrid canvas{height:110px}
+.tabs{display:flex;gap:4px}
+.tabs button{min-height:28px;padding:2px 10px;font-size:12px}
+.knob{width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:ns-resize;touch-action:none;border-radius:8px;padding:2px 0}
+.knob svg{width:44px;height:44px}
+.knob .l{font-size:11px;color:var(--dim);text-align:center;line-height:1.15}
+.knob .v{font-size:11px;font-variant-numeric:tabular-nums}
+.sm{font-size:12px;color:var(--dim)}
+</style>
+<style>
+nav.tb{display:flex;gap:4px;padding:8px 10px 0;background:#101214;border-bottom:1px solid var(--ln);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav.tb button{border:0;border-radius:9px 9px 0 0;background:transparent;color:var(--dim);min-height:42px;padding:6px 16px;display:flex;gap:8px;align-items:center;white-space:nowrap;font-weight:600}
+nav.tb button .dot{width:9px;height:9px}
+nav.tb button.on{background:var(--pn);color:var(--ink);box-shadow:inset 0 3px 0 var(--c)}
+nav.tb kbd{font:11px sans-serif;color:#5d656e;border:1px solid #3a4048;border-radius:4px;padding:0 4px}
+.panel{display:none;padding:10px;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding-bottom:120px}
+.panel.on{display:grid}
+.panel.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel .oscgrid canvas{height:130px}
+.panel #cvE{height:240px!important}.panel #cvL{height:180px!important}.panel #cvF{height:200px!important}
+.kbar{position:fixed;left:0;right:0;bottom:0;background:#101214;border-top:1px solid var(--ln);padding:6px 12px;display:flex;gap:10px;align-items:center;z-index:6}
+.kbar #cvK{height:64px!important;margin:0!important;flex:1}
+.kbar .kl{display:grid;gap:4px;font-size:11px;color:var(--dim);width:150px}
+.kbar .kl div{display:flex;gap:4px}.kbar .kl button{min-height:28px;padding:0 8px}
+@media(max-width:700px){.kbar .kl{display:none}}
+</style>
+<main>
+<div class="col">
+ <section class="card osc" id="oscs"></section>
+ <section class="card flt"><h2><span class="t"><span class="dot"></span>FILTER</span><span class="t"><select id="s_falg"></select><select id="s_fchr"></select></span></h2>
+  <canvas id="cvF" style="height:150px"></canvas>
+  <div class="knobs" id="kF" style="margin-top:8px"></div></section>
+ <section class="card"><h2><span class="t"><span class="dot" style="--c:#c9d1d9"></span>VOICE · 이펙트</span></h2>
+  <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:6px"><label class="sm">모드</label><select id="s_vmode"></select><label class="sm">유니즌</label><select id="s_uni"></select><label class="sm">코러스</label><select id="s_cho"></select><label class="sm">딜레이</label><select id="s_dtyp"></select></div>
+  <div class="knobs" id="kV"></div></section>
+ <section class="card"><h2><span class="t"><span class="dot" style="--c:#f472b6"></span>KEYBOARD · 스케일 · 코드</span><span class="t"><button id="kmi" title="외부 건반 입력에도 스케일·코드를 적용">외부 MIDI 적용</button><button id="kexp" title="켜면 음(도수)마다 다른 코드">음별 코드</button></span></h2>
+  <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><label class="sm">키</label><select id="s_kkey"></select><label class="sm">스케일</label><select id="s_kscl" style="flex:1"></select><div class="knobs" id="kK"></div></div>
+  <canvas id="cvS" style="height:60px;margin:6px 0"></canvas>
+  <div id="chords"></div>
+  <div class="sm" style="margin-top:4px">MM2 내장 키보드(A+B/Yes)의 7개 버튼과 "외부 MIDI 적용" 시 외부 건반에 쓰이는 설정이에요. 코드 0(off) = 단음.</div></section>
+ <section class="card"><h2><span class="t"><span class="dot" style="--c:#c9d1d9"></span>프로그램 설정 · 노브 할당</span></h2>
+  <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><label class="sm">카테고리</label><select id="s_cat"></select><label class="sm">팬 모드</label><select id="s_panm"></select><button id="phr">OSC 위상 리셋</button></div>
+  <div class="knobs" id="kP"></div>
+  <div id="asg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px"></div>
+  <div class="sm" style="margin-top:4px">POT 1~3 · ENC 1~4가 이 음색에서 무엇을 조절할지 정해요. SYS = 시스템 설정을 따름.</div></section>
+</div>
+<div class="col">
+ <section class="card md"><h2><span class="t"><span class="dot"></span>ENVELOPE</span><span class="tabs" id="envTabs"></span></h2>
+  <canvas id="cvE" style="height:170px;cursor:grab;touch-action:none"></canvas>
+  <div class="sm" style="margin:4px 0">점을 드래그: ● 어택 · ● 디케이/서스테인 · ● 릴리즈 · ENV1=음량, ENV2=필터</div>
+  <div class="knobs" id="kE"></div></section>
+ <section class="card md"><h2><span class="t"><span class="dot"></span>LFO</span><span class="tabs" id="lfoTabs"></span></h2>
+  <div class="row" style="gap:6px;margin-bottom:6px;flex-wrap:wrap"><select id="lfoWave"></select><select id="lfoMode"></select><button id="lfoSync">싱크</button><select id="lfoSyncSel" hidden></select></div>
+  <canvas id="cvL" style="height:120px"></canvas>
+  <div class="knobs" id="kL" style="margin-top:6px"></div></section>
+ <section class="card md"><h2><span class="t"><span class="dot"></span>MOD MATRIX</span><span class="sm">켜진 줄만 밝게</span></h2>
+  <div id="mtx"></div>
+  <div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px;display:grid;gap:6px">
+   <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><b class="sm" style="width:52px">MULT 1</b><select id="s_mA1"></select><span class="sm">×</span><select id="s_mB1"></select><span class="sm">→ 소스 "mult1"</span></div>
+   <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><b class="sm" style="width:52px">MULT 2</b><select id="s_mA2"></select><span class="sm">×</span><select id="s_mB2"></select><span class="sm">→ 소스 "mult2"</span></div>
+   <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><b class="sm" style="width:52px">LAG</b><select id="s_lags"></select><div class="knobs" id="kLag"></div><span class="sm">→ 소스 "lag" (부드럽게 따라감)</span></div>
+  </div></section>
+ <section class="card"><h2><span class="t"><span class="dot" style="--c:#c9d1d9"></span>아르페지에이터</span><span class="t"><button id="arpOn">ARP</button><button id="arpL">LATCH</button></span></h2>
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:6px"><select id="s_arpT"></select><select id="s_arpS"></select><label class="sm">스텝 모듈레이션</label><select id="s_arpD"></select><select id="s_arpP"></select></div>
+  <div class="knobs" id="kA"></div>
+  <div class="sm" style="margin:6px 0 4px">스텝 패턴 · 위 칸 클릭 = 노트 종류(Shift+클릭 거꾸로), 아래 막대 클릭 = 모듈레이션 값 (소스 "arp"로 매트릭스에 연결)</div>
+  <div id="steps"></div>
+  <canvas id="cvK" style="height:70px;margin-top:6px;cursor:pointer;touch-action:none"></canvas>
+  <div class="sm" style="margin-top:4px">PC 키보드 A W S E D F T G Y H U J K = 한 옥타브 · Z/X 옥타브 이동</div></section>
+</div>
+</main>
+<style>
+.mrow{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) 38px;gap:6px;align-items:center;padding:3px 0;opacity:.45}
+.mrow.act{opacity:1}
+.mrow span{font-size:12px;color:var(--dim)}
+.mrow select{min-height:28px;font-size:12px;padding:2px 4px}
+.mrow input{width:100%;accent-color:var(--mod)}
+.mrow b{font-size:12px;text-align:end;font-variant-numeric:tabular-nums}
+.stp{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.stp button{min-height:30px;padding:0;font-size:12px;font-weight:700}
+.stp .off{opacity:.3}
+.stp .mb{height:34px;background:var(--pn2);border:1px solid var(--ln);border-radius:5px;position:relative;cursor:pointer;padding:0}
+.stp .mb i{position:absolute;left:2px;right:2px;bottom:2px;background:var(--mod);border-radius:3px}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.chg label{display:grid;gap:2px;font-size:11px;color:var(--dim)}
+.chg select,#asg select{min-height:30px;font-size:12px;padding:2px 4px}
+#asg label{display:grid;gap:2px;font-size:11px;color:var(--dim)}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- 파라미터 표 (Audiothingies V3 SysEx/NRPN 문서 순서) ----------
+const PL=[];const p=(k,b,mn,mx,d)=>PL.push({k,b,mn,mx,d});
+for(let i=0;i<8;i++)p('n'+i,1,32,122,'INIT    '.charCodeAt(i));
+p('cat',1,0,15,1);['pot1','pot2','pot3','enc1','enc2','enc3','enc4'].forEach(k=>p(k,1,0,59,0));
+p('vol',1,40,88,64);p('tempo',2,0,255,80);p('vdet',1,0,127,0);p('odet',1,0,127,0);p('pan',1,0,127,0);p('glide',1,0,127,0);p('bdn',1,52,64,62);p('bup',1,0,12,2);p('vel1',1,0,127,64);p('vel2',1,0,127,64);
+for(let o=1;o<=3;o++){p('o'+o+'a',1,0,o==1?15:19,6);p('o'+o+'s',1,0,127,0);p('o'+o+'t',1,40,88,64);p('o'+o+'f',1,39,89,64)}
+p('m1',1,0,127,127);p('m2',1,0,127,0);p('m3',1,0,127,0);p('mn',1,0,127,0);
+p('cut',2,0,255,255);p('res',1,0,127,0);p('fenv',2,29,227,128);p('ftrk',1,0,100,50);p('ffm',1,0,127,0);p('rs1',1,0,0,0);p('rs2',1,0,0,0);p('drv',1,0,127,0);
+const ED=[[0,64,127,20],[0,64,64,20],[0,64,64,20]];for(let e=1;e<=3;e++)'adsr'.split('').forEach((c,i)=>p('e'+e+c,1,0,127,ED[e-1][i]));
+for(let l=1;l<=3;l++){p('l'+l+'w',1,0,18,0);p('l'+l+'m',1,0,3,0);p('l'+l+'s',2,0,157,64)}
+for(let m=1;m<=12;m++){p('ms'+m,1,0,44,0);p('md'+m,1,0,44,0)}
+for(let m=1;m<=12;m++)p('ma'+m,2,29,227,128);
+['mA1','mB1','mA2','mB2','lags'].forEach(k=>p(k,1,0,40,0));p('laga',1,0,127,0);p('morph',1,0,127,0);
+p('dfb',1,0,127,40);p('dlv',1,0,127,0);p('rdc',1,0,127,64);p('rmd',1,0,127,32);p('rlv',1,0,127,0);p('eq',2,29,227,128);p('dtm',2,0,133,64);
+p('arpT',1,0,6,0);p('arpS',1,0,9,7);p('arpD',1,0,1,0);p('arpP',1,0,1,0);p('arpG',1,0,127,64);
+p('vmode',1,0,3,0);p('uni',1,0,3,0);p('panm',1,0,1,0);p('er1',1,0,1,0);p('er2',1,0,1,0);p('er3',1,0,1,0);p('rs3',1,0,0,0);p('phr',1,0,1,0);
+p('falg',1,0,7,1);p('fchr',1,0,1,0);p('cho',1,0,3,0);p('dtyp',1,0,4,0);p('rs4',1,0,0,0);
+p('arpOn',1,0,1,0);p('arpL',1,0,1,0);p('arpO',1,0,3,0);p('arpLen',1,0,15,7);
+for(let i=1;i<=16;i++)p('st'+i,1,0,11,0);for(let i=1;i<=16;i++)p('sm'+i,1,0,3,1);
+p('kmi',1,0,1,0);p('kkey',1,0,11,0);p('kexp',1,0,1,0);p('koct',1,61,67,64);p('kscl',1,0,20,0);
+for(let i=1;i<=7;i++)p('ch'+i,1,0,63,i==1?1:0);
+const P={};let off=8;PL.forEach((q,i)=>{q.n=i+1;q.o=off;off+=q.b;P[q.k]=q});
+const S={};const init=()=>PL.forEach(q=>S[q.k]=q.d);init();
+
+// ---------- 선택지 이름 ----------
+const ALG=['Sine','Sine 전파정류','Sine 반파정류','Tri→Pulse','Tri→Saw','Tri→Square','Saw','Supersaw 1','Supersaw 2','Sync Saw','Square','Sync Square'];
+const A1=ALG.concat(['FM Sine','FM Tri','FM Saw','FM Square']),A23=ALG.concat([1,2,3,4,5,6,7,8].map(i=>'Wavetable 0'+i));
+const FLT=['LP 1-pole','LP 2-pole','LP 3-pole','LP 4-pole','HP 2-pole','BP 2-pole','Notch','Phase'];
+const LW=['bi Sine','bi Tri','bi Saw','bi Square','bi S&H','bi Random','uni Attack A','uni Attack B','uni Attack C','uni Decay A','uni Decay B','uni Decay C','uni AD A','uni AD B','uni AD C','uni Sq 높음먼저','uni Sq 낮음먼저','uni S&H','uni Random'];
+const LM=['보이스','원샷','키 리트리거','프리런'];
+const LSY='32/,24/,16/,12/,8/,6/,4/,3/,2/,3/2,/1,2d,1t,/2,4d,2t,/4,8d,4t,/8,16d,8t,/16,32d,16t,/32,64d,32t,/64,64t'.split(',');
+const DSY=['/16','/8t','/8','/4t','/8.','/4'];
+const SRC='off,note,note+bend,velocity,aftertouch,modwheel,mod knob,pitchbend,random1,rnd1×whl,random2,rnd2×knb,env1,env1×vel,env2,env2×vel,env3,env3×vel,lfo1,lfo1×vel,lfo1×aft,lfo1×whl,lfo1×knb,lfo1×env1,lfo2,lfo2×vel,lfo2×aft,lfo2×whl,lfo2×knb,lfo2×env2,lfo3,lfo3×vel,lfo3×aft,lfo3×whl,lfo3×knb,lfo3×env3,arp,arp×vel,arp×aft,arp×whl,arp×knb,lag,mult1,mult2,offset'.split(',');
+const DST='off,pitch,osc1 tune,osc2 tune,osc3 tune,osc1 shape,osc2 shape,osc3 shape,all shapes,osc1 mix,osc2 mix,osc3 mix,noise mix,cutoff,resonance,filter FM,drive,glide,VCA,pan,env1 atk,env2 atk,env3 atk,all atk,env1 dcy,env2 dcy,env3 dcy,all dcy,env1 sus,env2 sus,env3 sus,all sus,env1 rel,env2 rel,env3 rel,all rel,lfo1 rate,lfo2 rate,lfo3 rate,all lfo rate,delay time,delay fb,delay level,reverb level,arp gate'.split(',');
+
+// ---------- MIDI ----------
+let MA=null,OUT=null,INM=null,INK=null,CH=0,LAY=0,sysOK=false;const pend=new Map();
+const chan=()=>(CH+LAY)&15;
+const stat=t=>$('stat').innerHTML=t;
+function queue(k){if(OUT&&P[k].mx>P[k].mn)pend.set(k,S[k])}
+function flush(){if(!OUT)return pend.clear();const c=0xB0|chan();for(const [k,v] of pend){const q=P[k];OUT.send([c,99,q.n>>7,c,98,q.n&127]);if(q.b==2)OUT.send([c,6,v>>7,c,38,v&127]);else OUT.send([c,6,v])}pend.clear()}
+function dump(cmd){const m=[0xF0,0,0x21,0x22,0x4D,2,cmd,0x30];PL.forEach(q=>{const v=Math.max(q.mn,Math.min(q.mx,S[q.k]|0));q.b==2?m.push(v>>7,v&127):m.push(v)});m.push(0xF7);return m}
+function parse(d){if(d.length!==216||d[0]!==0xF0||d[4]!==0x4D||d[5]!==2)return false;PL.forEach(q=>S[q.k]=q.b==2?d[q.o]*128+d[q.o+1]:d[q.o]);return true}
+async function connect(){
+ if(!navigator.requestMIDIAccess)return stat('이 브라우저는 Web MIDI를 지원하지 않아요. PC Chrome으로 여세요.');
+ try{MA=await navigator.requestMIDIAccess({sysex:true});sysOK=true}catch(e){try{MA=await navigator.requestMIDIAccess();sysOK=false}catch(e2){return stat('MIDI 권한이 거부됐어요: '+e2.message)}}
+ MA.onstatechange=fillPorts;fillPorts();
+ stat('MIDI 연결됨'+(sysOK?'':' · SysEx 권한이 없어 불러오기/전체 보내기는 안 돼요 (값 하나씩 보내기는 됨)'));
+}
+function fillPorts(){
+ const outs=[...MA.outputs.values()],ins=[...MA.inputs.values()];const o=$('outSel'),k=$('kbdSel');const ov=o.value,kv=k.value;
+ o.innerHTML='<option value="">출력 없음</option>'+outs.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ k.innerHTML='<option value="">건반 없음</option>'+ins.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ const auto=outs.find(x=>/monsta|mm2/i.test(x.name));o.value=ov||(auto?auto.id:'');k.value=kv;setOut();setKbd();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setOut(){
+ OUT=MA&&MA.outputs.get($('outSel').value)||null;if(INM)INM.onmidimessage=null;
+ INM=OUT?[...MA.inputs.values()].find(i=>i.name===OUT.name)||null:null;
+ if(INM)INM.onmidimessage=onMM;
+}
+function setKbd(){if(INK&&INK!==INM)INK.onmidimessage=null;INK=MA&&MA.inputs.get($('kbdSel').value)||null;if(INK&&INK!==INM)INK.onmidimessage=fwd}
+function fwd(e){const d=e.data,s=d[0];if(s>=0x80&&s<0xF0&&OUT){const m=Array.from(d);m[0]=(s&0xF0)|chan();OUT.send(m)}}
+const CCMAP={5:'glide',25:'eq',26:'dtm',27:'dfb',28:'dlv',29:'rdc',30:'rmd',31:'rlv',33:'vdet',34:'odet',35:'pan',36:'vel1',37:'vel2',39:'o1s',40:'o1t',41:'o1f',42:'o2s',43:'o2t',44:'o2f',45:'o3s',46:'o3t',47:'o3f',48:'m1',49:'m2',50:'m3',51:'mn',65:'laga',70:'morph',71:'res',72:'e1r',73:'e1a',74:'cut',75:'e1d',79:'e1s',80:'e2a',81:'e2d',82:'e2s',83:'e2r',84:'e3a',85:'e3d',86:'e3s',87:'e3r',88:'fenv',89:'ftrk',90:'ffm',91:'drv'};
+for(let i=0;i<12;i++)CCMAP[52+i]='ma'+(i+1);
+function onMM(e){
+ const d=e.data;
+ if(d[0]===0xF0){if(parse(d)){refresh();stat('MM2에서 음색을 불러왔어요: <b>'+esc(nameStr())+'</b>')}return}
+ if((d[0]&0xF0)===0xB0&&(d[0]&15)===chan()&&CCMAP[d[1]]&&d[1]!==26){const k=CCMAP[d[1]],q=P[k];S[k]=k==='ftrk'?Math.min(100,d[2]):Math.round(q.mn+d[2]/127*(q.mx-q.mn));upd(k)}
+}
+$('conn').onclick=connect;$('outSel').onchange=setOut;$('kbdSel').onchange=setKbd;
+$('chSel').innerHTML=[...Array(16)].map((_,i)=>`<option value="${i}">${i+1}</option>`).join('');$('chSel').onchange=e=>CH=+e.target.value;
+$('layA').onclick=()=>{LAY=0;$('layA').classList.add('on');$('layB').classList.remove('on')};
+$('layB').onclick=()=>{LAY=1;$('layB').classList.add('on');$('layA').classList.remove('on')};
+$('fetch').onclick=()=>{if(!OUT)return stat('먼저 MIDI 연결 후 MM2 출력을 고르세요.');if(!sysOK)return stat('SysEx 권한이 필요해요. 페이지를 새로 열고 MIDI 권한을 허용하세요.');if(!INM)return stat('MM2 입력 포트를 못 찾았어요.');OUT.send([0xF0,0,0x21,0x22,0x4D,2,0x41+LAY,0xF7]);stat('MM2에 음색을 요청했어요…')};
+$('push').onclick=()=>{if(!OUT)return stat('먼저 MIDI 연결 후 MM2 출력을 고르세요.');if(sysOK){OUT.send(dump(1+LAY));stat('화면의 음색 전체를 MM2 레이어 '+'AB'[LAY]+'에 보냈어요. 보관하려면 MM2에서 저장하세요.')}else{PL.forEach(q=>queue(q.k));stat('SysEx 권한이 없어 값을 하나씩 보내는 중이에요.')}};
+$('init').onclick=()=>{init();refresh();PL.forEach(q=>queue(q.k));stat('초기 음색(이 에디터 기본값)으로 바꿨어요.')};
+
+// ---------- 이름 / 슬롯 / 파일 ----------
+const nameStr=()=>[...Array(8)].map((_,i)=>String.fromCharCode(S['n'+i])).join('').trimEnd();
+$('name').oninput=e=>{const s=(e.target.value.toUpperCase().replace(/[^\x20-\x7A]/g,'')+'        ').slice(0,8);for(let i=0;i<8;i++){S['n'+i]=s.charCodeAt(i);queue('n'+i)}};
+const LS='mm2vis-slots';let slots=[];try{slots=JSON.parse(localStorage.getItem(LS))||[]}catch(e){}
+const fillSlots=()=>$('slotSel').innerHTML=[...Array(8)].map((_,i)=>`<option value="${i}">슬롯 ${i+1}${slots[i]?' · '+esc(slots[i].name):''}</option>`).join('');fillSlots();
+$('slotSave').onclick=()=>{const i=+$('slotSel').value;slots[i]={name:nameStr(),d:dump(3)};try{localStorage.setItem(LS,JSON.stringify(slots))}catch(e){}fillSlots();$('slotSel').value=i;stat('슬롯 '+(i+1)+'에 저장했어요 (이 브라우저에만 보관).')};
+$('slotLoad').onclick=()=>{const s=slots[+$('slotSel').value];if(!s)return stat('빈 슬롯이에요.');parse(s.d);refresh();if(OUT&&sysOK)OUT.send(dump(1+LAY));stat('슬롯을 불러왔어요'+(OUT&&sysOK?' · MM2에도 보냈어요.':'.'))};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([new Uint8Array(dump(3))],{type:'application/octet-stream'}));a.download=(nameStr()||'MM2')+'.syx';a.click()};
+$('imp').onclick=()=>$('impF').click();
+$('impF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=new Uint8Array(await f.arrayBuffer());let i=b.indexOf(0xF0),ok=false;while(i>=0){const j=b.indexOf(0xF7,i);if(j<0)break;if(parse(b.slice(i,j+1))){ok=true;break}i=b.indexOf(0xF0,j)}if(!ok)return stat('V3 형식(216바이트) 음색을 못 찾았어요. V2 파일은 MonstaGuru로 변환하세요.');refresh();if(OUT&&sysOK)OUT.send(dump(1+LAY));stat('파일을 불러왔어요: <b>'+esc(nameStr())+'</b>');e.target.value=''};
+
+// ---------- 컨트롤 ----------
+const CT={};
+const F={r:v=>v,s64:v=>(v>64?'+':'')+(v-64),s128:v=>(v>128?'+':'')+(v-128)};
+function knob(host,k,label,fmt='r',col){
+ const q=P[k],el=document.createElement('div');el.className='knob';el.tabIndex=0;el.title='드래그·휠로 조절, 더블클릭 초기화, Shift=미세';
+ el.innerHTML=`<svg viewBox="0 0 44 44"><path d="M9.3 34.7A18 18 0 1 1 34.7 34.7" fill="none" stroke="#3a4048" stroke-width="4" stroke-linecap="round"/><path class="a" fill="none" stroke="${col||'var(--c,#c9d1d9)'}" stroke-width="4" stroke-linecap="round"/><line class="n" x1="22" y1="22" x2="22" y2="9" stroke="#e6e9ec" stroke-width="2.5" stroke-linecap="round"/></svg><span class="v"></span><span class="l">${label}</span>`;
+ host.appendChild(el);const a=el.querySelector('.a'),n=el.querySelector('.n'),vv=el.querySelector('.v');
+ const set=v=>{v=Math.max(q.mn,Math.min(q.mx,Math.round(v)));if(v!==S[k]){S[k]=v;queue(k);upd(k)}};
+ const up=()=>{const t=(S[k]-q.mn)/(q.mx-q.mn),ang=-135+t*270,r=ang*Math.PI/180;const ex=22+18*Math.sin(r),ey=22-18*Math.cos(r);a.setAttribute('d',t<.004?'':`M9.3 34.7A18 18 0 ${t>2/3?1:0} 1 ${ex.toFixed(2)} ${ey.toFixed(2)}`);n.setAttribute('transform',`rotate(${ang} 22 22)`);vv.textContent=(typeof fmt==='function'?fmt:F[fmt])(S[k])};
+ let sy=0,sv=0;el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);sy=e.clientY;sv=S[k]};
+ el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;set(sv+(sy-e.clientY)*(q.mx-q.mn)/(e.shiftKey?900:180))};
+ el.ondblclick=()=>set(q.d);el.onwheel=e=>{e.preventDefault();set(S[k]+(e.deltaY<0?1:-1)*(e.shiftKey?1:Math.max(1,(q.mx-q.mn)/64)))};
+ el.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){set(S[k]+1);e.preventDefault()}if(e.key==='ArrowDown'||e.key==='ArrowLeft'){set(S[k]-1);e.preventDefault()}};
+ (CT[k]=CT[k]||[]).push(up);up();
+}
+function sel(id,k,names){const el=$(id);el.innerHTML=names.map((t,i)=>`<option value="${i}">${t}</option>`).join('');el.onchange=()=>{S[k]=+el.value;queue(k);upd(k)};(CT[k]=CT[k]||[]).push(()=>el.value=S[k])}
+function tog(id,k){const el=$(id);el.onclick=()=>{S[k]=S[k]?0:1;queue(k);upd(k)};(CT[k]=CT[k]||[]).push(()=>el.classList.toggle('on',!!S[k]))}
+let dirty=true;function upd(k){(CT[k]||[]).forEach(f=>f());dirty=true}
+function refresh(){for(const k in CT)CT[k].forEach(f=>f());$('name').value=nameStr();dirty=true}
+
+// 오실레이터 카드
+const OC=[];
+$('oscs').innerHTML='<h2><span class="t"><span class="dot"></span>OSCILLATORS</span><span class="sm">파형은 근사 모양</span></h2>'+[1,2,3].map(o=>`<div class="oscgrid" style="margin-bottom:8px"><div><div class="row" style="gap:6px;margin-bottom:4px;align-items:center"><b style="width:44px">OSC ${o}</b><select id="s_o${o}a" style="flex:1"></select></div><canvas id="cvO${o}"></canvas></div><div class="knobs" id="kO${o}"></div></div>`).join('')+'<div class="knobs" id="kN"></div>';
+for(let o=1;o<=3;o++){sel('s_o'+o+'a','o'+o+'a',o==1?A1:A23);const h=$('kO'+o);knob(h,'o'+o+'s','SHAPE');knob(h,'o'+o+'t','TUNE','s64');knob(h,'o'+o+'f','FINE','s64');knob(h,'m'+o,'LEVEL');OC.push($('cvO'+o))}
+knob($('kN'),'mn','NOISE');knob($('kN'),'odet','OSC DETUNE');knob($('kN'),'vdet','VOICE DETUNE');knob($('kN'),'drv','DRIVE',v=>v?v:'off');
+// 필터
+sel('s_falg','falg',FLT);sel('s_fchr','fchr',['MM2 캐릭터','Vintage']);
+[['cut','CUTOFF'],['res','RESO'],['fenv','ENV2 양','s128'],['ftrk','KEY TRK'],['ffm','FILTER FM'],['vel2','ENV2 VEL']].forEach(a=>knob($('kF'),a[0],a[1],a[2]));
+// 보이스/이펙트
+sel('s_vmode','vmode',['Modern','Vintage','Mono','Legato']);sel('s_uni','uni',['1','2','3','6']);sel('s_cho','cho',['코러스 끔','코러스 1','코러스 2','코러스 1+2']);sel('s_dtyp','dtyp',['Digital','LPF 1','LPF 2','Mod 1','Mod 2']);
+knob($('kV'),'glide','GLIDE');knob($('kV'),'pan','PAN SPREAD');knob($('kV'),'vel1','AMP VEL');knob($('kV'),'eq','EQ','s128');
+knob($('kV'),'dtm','DLY TIME',v=>v>=128?DSY[v-128]:v);knob($('kV'),'dfb','DLY FB');knob($('kV'),'dlv','DLY LEVEL');knob($('kV'),'rdc','REV DECAY');knob($('kV'),'rmd','REV MOD');knob($('kV'),'rlv','REV LEVEL');knob($('kV'),'vol','VOLUME','s64');knob($('kV'),'morph','MOD KNOB');
+// 엔벨로프 탭
+let EN=1;const EH=$('kE');
+function envTabs(){$('envTabs').innerHTML=[1,2,3].map(e=>`<button data-e="${e}" class="${e==EN?'on':''}">ENV ${e}</button>`).join('');
+ EH.innerHTML='';'adsr'.split('').forEach((c,i)=>{delete CT['e'+EN+c]});['ATTACK','DECAY','SUSTAIN','RELEASE'].forEach((t,i)=>knob(EH,'e'+EN+'adsr'[i],t));const rb=document.createElement('button');rb.title='노트를 칠 때마다 엔벨로프를 0에서 다시 시작';rb.style.alignSelf='center';const ru=()=>{rb.textContent='RESET '+(S['er'+EN]?'ON':'OFF');rb.classList.toggle('on',!!S['er'+EN])};const ek='er'+EN;rb.onclick=()=>{S[ek]=S[ek]?0:1;queue(ek);ru()};CT[ek]=[ru];ru();EH.appendChild(rb);dirty=true}
+$('envTabs').onclick=e=>{const b=e.target.closest('button');if(b){EN=+b.dataset.e;envTabs()}};
+// LFO 탭
+let LF=1;
+function lfoTabs(){$('lfoTabs').innerHTML=[1,2,3].map(l=>`<button data-l="${l}" class="${l==LF?'on':''}">LFO ${l}</button>`).join('');
+ $('lfoWave').innerHTML=LW.map((t,i)=>`<option value="${i}">${t}</option>`).join('');$('lfoMode').innerHTML=LM.map((t,i)=>`<option value="${i}">${t}</option>`).join('');$('lfoSyncSel').innerHTML=LSY.map((t,i)=>`<option value="${128+i}">${t}</option>`).join('');
+ $('kL').innerHTML='';delete CT['l'+LF+'s'];knob($('kL'),'l'+LF+'s','SPEED',v=>v>=128?LSY[v-128]:v);lfoSync();dirty=true}
+function lfoSync(){const k='l'+LF+'s',s=S[k]>=128;$('lfoWave').value=S['l'+LF+'w'];$('lfoMode').value=S['l'+LF+'m'];$('lfoSync').classList.toggle('on',s);$('lfoSyncSel').hidden=!s;$('kL').style.display=s?'none':'';if(s)$('lfoSyncSel').value=S[k]}
+$('lfoTabs').onclick=e=>{const b=e.target.closest('button');if(b){LF=+b.dataset.l;lfoTabs()}};
+$('lfoWave').onchange=e=>{S['l'+LF+'w']=+e.target.value;queue('l'+LF+'w');dirty=true};
+$('lfoMode').onchange=e=>{S['l'+LF+'m']=+e.target.value;queue('l'+LF+'m')};
+$('lfoSync').onclick=()=>{const k='l'+LF+'s';S[k]=S[k]>=128?64:144;queue(k);upd(k);lfoSync()};
+$('lfoSyncSel').onchange=e=>{const k='l'+LF+'s';S[k]=+e.target.value;queue(k);upd(k)};
+for(let l=1;l<=3;l++){['w','m','s'].forEach(c=>(CT['l'+l+c+'_x']=[()=>{if(l===LF)lfoSync()}]))}
+// 매트릭스
+$('mtx').innerHTML=[...Array(12)].map((_,i)=>`<div class="mrow" id="mr${i+1}"><span>${i+1}</span><select id="msS${i+1}"></select><select id="mdS${i+1}"></select><input type="range" min="29" max="227" id="maR${i+1}" aria-label="양 ${i+1}"><b id="maV${i+1}"></b></div>`).join('');
+for(let m=1;m<=12;m++){sel('msS'+m,'ms'+m,SRC);sel('mdS'+m,'md'+m,DST);const r=$('maR'+m);r.oninput=()=>{S['ma'+m]=+r.value;queue('ma'+m);upd('ma'+m)};r.ondblclick=()=>{S['ma'+m]=128;queue('ma'+m);upd('ma'+m)};
+ const row=()=>{r.value=S['ma'+m];$('maV'+m).textContent=F.s128(S['ma'+m]);$('mr'+m).classList.toggle('act',S['ms'+m]>0&&S['md'+m]>0&&S['ma'+m]!==128)};['ms','md','ma'].forEach(c=>(CT[c+m]=CT[c+m]||[]).push(row))}
+// 아르페지에이터
+tog('arpOn','arpOn');tog('arpL','arpL');sel('s_arpT','arpT',['Up','3 Up','Down','3 Down','Up/Down','Random','As played']);sel('s_arpS','arpS',['1/1','1/2','1/3','1/4','1/6','1/8','1/12','1/16','1/24','1/32']);
+knob($('kA'),'arpG','GATE');knob($('kA'),'arpO','OCTAVE');knob($('kA'),'bup','BEND +');knob($('kA'),'bdn','BEND −','s64');
+
+// ---- 엔벨로프 리셋 버튼
+// ---- 키보드·스케일·코드
+const SCL=[['Ionian (메이저)',[0,2,4,5,7,9,11]],['Dorian',[0,2,3,5,7,9,10]],['Phrygian',[0,1,3,5,7,8,10]],['Lydian',[0,2,4,6,7,9,11]],['Mixolydian',[0,2,4,5,7,9,10]],['Aeolian (마이너)',[0,2,3,5,7,8,10]],['Locrian',[0,1,3,5,6,8,10]],['Melodic minor',[0,2,3,5,7,9,11]],['Dorian b2',[0,1,3,5,7,9,10]],['Lydian aug',[0,2,4,6,8,9,11]],['Lydian dom',[0,2,4,6,7,9,10]],['Mixolydian b6',[0,2,4,5,7,8,10]],['Locrian #2',[0,2,3,5,6,8,10]],['Altered',[0,1,3,4,6,8,10]],['Harmonic minor',[0,2,3,5,7,8,11]],['Locrian n6',[0,1,3,5,6,9,10]],['Ionian #5',[0,2,4,5,8,9,11]],['Dorian #4',[0,2,3,6,7,9,10]],['Phrygian dom',[0,1,4,5,7,8,10]],['Lydian #2',[0,3,4,6,7,9,11]],['Super Locrian',[0,1,3,4,6,8,9]]];
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const CHD='off|단음;TRIAD|1 3 5;TRI1I|3 5 1⁺;TRI2I|5 1⁺ 3⁺;OP153|1 5 3⁺;OP315|3⁻ 1 5;OP531|5⁻ 3 1⁺;TRI8|1 3 5 1⁺;OC158|1 5 1⁺;PWR|5⁻ 1 5;PWR+|1 5 1⁺ 5⁺;OC138|1 3 1⁺;OCT+3|1⁻ 1 3;SUS2|1 2 5;OSUS2|1 5 2⁺;SUS4|1 4 5;OSUS4|1 5 4⁺;SUS27|1 2 5 7;SUS79|1 5 7 2⁺;SUS47|1 4 5 7;SUS11|1 5 7 4⁺;6TH|1 3 5 6;6TH1I|3 5 6 1⁺;6NO5|1 3 6;OP163|1 6 3⁺;6NO3|1 5 6;SHL69|1 6 2⁺;69NO5|1 3 6 2⁺;7TH|1 3 5 7;7TH1I|3 5 7 1⁺;7TH2I|5 7 1⁺ 3⁺;7TH3I|7 1⁺ 3⁺ 5⁺;SHL37|1 3 7;OP317|3⁻ 1 7;SHL57|1 5 7;OP157|1 5 7 3⁺;OP137|1 3 7 5⁺;DRP2|1 5 3⁺ 7⁺;DRP3|1 7 3⁺ 5⁺;OP371|3⁻ 7⁻ 1 5;A9NO5|1 3 2⁺;ADD9|1 3 5 2⁺;9NO5|1 3 7 2⁺;OP9|1 7 2⁺ 3⁺;SHL79|1 7 2⁺;ADD11|1 3 5 4⁺;11SHL|1 3 7 4⁺;13SHL|1 3 7 6⁺;13NO3|1 5 7 6⁺;R9A|3 5 7 2⁺;R9B|7⁻ 2 3 5;R13A|3 6 7 2⁺;R13B|7⁻ 2 3 6;QTAL|1 4 7;QTAL+|1 4 7 3⁺;QTAL9|1 4 7 2⁺;QNTL4|1 5 2⁺ 6⁺;CL123|1 2 3;CLSTR|1 2 3 4;CL235|1 2 3 5;CL24|1 2 4;CL245|1 2 4 5;CL246|1 2 4 6;OP314|3⁻ 1 4'.split(';').map(x=>{const [a,b]=x.split('|');return a+' ('+b+')'});
+tog('kmi','kmi');tog('kexp','kexp');sel('s_kkey','kkey',NN);sel('s_kscl','kscl',SCL.map(x=>x[0]));knob($('kK'),'koct','OCTAVE','s64');
+$('chords').innerHTML='<div class="chg">'+[1,2,3,4,5,6,7].map(i=>`<label><span id="chL${i}">${i}도</span><select id="s_ch${i}"></select></label>`).join('')+'</div>';
+for(let i=1;i<=7;i++){sel('s_ch'+i,'ch'+i,CHD);CT['ch'+i].push(()=>{const on=i==1||S.kexp;$('s_ch'+i).disabled=!on;$('s_ch'+i).style.opacity=on?1:.4})}
+const chordLbl=()=>{const sc=SCL[S.kscl][1];for(let i=1;i<=7;i++)$('chL'+i).textContent=i+'도 · '+NN[(S.kkey+sc[i-1])%12]+(i==1&&!S.kexp?' (모든 음에 적용)':'')};
+['kkey','kscl','kexp'].forEach(k=>CT[k].push(chordLbl,()=>{for(let i=1;i<=7;i++)CT['ch'+i].forEach(f=>f())}));
+function drawS(){const [c,w,h,d]=cx($('cvS'));const sc=SCL[S.kscl][1].map(x=>(x+S.kkey)%12),n=14,ww=w/n,wk=[0,2,4,5,7,9,11];
+ for(let i=0;i<n;i++){const nn=wk[i%7];const on=sc.includes(nn);c.fillStyle=on?(nn===S.kkey?'#f472b6':'#f9c4de'):'#d9dde2';c.fillRect(i*ww+1,0,ww-2,h);c.fillStyle='#333';c.font=10*d+'px sans-serif';c.fillText(NN[nn],i*ww+4*d,h-5*d)}
+ for(let i=0;i<n;i++){if([0,1,3,4,5].includes(i%7)){const nn=wk[i%7]+1,on=sc.includes(nn);c.fillStyle=on?(nn===S.kkey?'#f472b6':'#b04a83'):'#22262b';c.fillRect(i*ww+ww*.65,0,ww*.7,h*.58)}}}
+// ---- 프로그램 설정 · 할당
+sel('s_cat','cat',['Bass','Lead','Pad','Keys','Organ','Strings','Brass','Perc','Drone','Noise','SFX','Arp','Misc','User 1','User 2','User 3']);
+sel('s_panm','panm',['Diffusion','Balance']);tog('phr','phr');
+knob($('kP'),'tempo','TEMPO',v=>v+40+' BPM');
+const ASG=['SYS (시스템)','mod knob','tempo','volume','pan spread','glide','osc1 shape','osc1 tune','osc2 shape','osc2 tune','osc3 shape','osc3 tune','osc1 mix','osc2 mix','osc3 mix','noise','cutoff','resonance','filter env','filter FM','drive','env1 atk','env1 dcy','env1 sus','env1 rel','env2 atk','env2 dcy','env2 sus','env2 rel','env3 atk','env3 dcy','env3 sus','env3 rel','lfo1 speed','lfo2 speed','lfo3 speed'].concat([...Array(12)].map((_,i)=>'matrix '+(i+1)+' 양'),['lag 양','delay time','delay fb','delay level','reverb decay','reverb mod','reverb level','arp on/off','arp latch','arp gate','arp octave','arp speed']);
+$('asg').innerHTML=[['pot1','POT 1'],['pot2','POT 2'],['pot3','POT 3'],['enc1','ENC 1'],['enc2','ENC 2'],['enc3','ENC 3'],['enc4','ENC 4']].map(a=>`<label>${a[1]}<select id="s_${a[0]}"></select></label>`).join('');
+['pot1','pot2','pot3','enc1','enc2','enc3','enc4'].forEach(k=>sel('s_'+k,k,ASG));
+// ---- 멀티플라이어 · Lag
+const SRC40=SRC.slice(0,41);['mA1','mB1','mA2','mB2','lags'].forEach(k=>sel('s_'+k,k,SRC40));knob($('kLag'),'laga','LAG 양');
+// ---- ARP 스텝
+sel('s_arpD','arpD',['프로그램 전체','보이스별']);sel('s_arpP','arpP',['단극(uni)','양극(bi)']);knob($('kA'),'arpLen','STEPS',v=>v+1);
+const STL=['a','쉼','이음','최저','1','2','3','4','5','6','최고','코드'],STT=['방향대로 다음 음','쉼표','앞 음 이어서','가장 낮은 음','1번째 음','2번째 음','3번째 음','4번째 음','5번째 음','6번째 음','가장 높은 음','코드 전체'],MH=[.15,.5,.92,.6],MT=['낮음','중간','높음','랜덤'];
+$('steps').innerHTML='<div class="stp">'+[...Array(16)].map((_,i)=>`<button id="stB${i+1}"></button>`).join('')+[...Array(16)].map((_,i)=>`<div class="mb" id="smB${i+1}" role="button" tabindex="0"><i></i></div>`).join('')+'</div>';
+for(let i=1;i<=16;i++){const b=$('stB'+i),m=$('smB'+i);
+ b.onclick=e=>{S['st'+i]=(S['st'+i]+(e.shiftKey?11:1))%12;queue('st'+i);upd('st'+i)};
+ m.onclick=e=>{S['sm'+i]=(S['sm'+i]+(e.shiftKey?3:1))%4;queue('sm'+i);upd('sm'+i)};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}};
+ const up=()=>{const off=i>S.arpLen+1;b.textContent=STL[S['st'+i]];b.title=i+'번 스텝: '+STT[S['st'+i]];b.classList.toggle('off',off);m.classList.toggle('off',off);const v=S['sm'+i];m.querySelector('i').style.height=MH[v]*30+'px';m.querySelector('i').style.background=v==3?'repeating-linear-gradient(45deg,#4fd1c5 0 4px,#2a7f78 4px 8px)':'';m.title=i+'번 모듈레이션: '+MT[v]};
+ (CT['st'+i]=CT['st'+i]||[]).push(up);(CT['sm'+i]=CT['sm'+i]||[]).push(up);CT.arpLen.push(up)}
+envTabs();lfoTabs();refresh();
+
+// ---------- 그리기 ----------
+function cx(cv){const d=devicePixelRatio||1,w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);return [c,w,h,d]}
+const fr=x=>x-Math.floor(x),TAU=Math.PI*2;
+const tri=x=>{x=fr(x);return x<.5?4*x-1:3-4*x},saw=x=>2*fr(x+.5)-1,sq=(x,pw=.5)=>fr(x)<pw?1:-1;
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return fr(s)}
+function wave(a,s,x,o){ // a 알고리즘, s 0~1
+ switch(a){
+ case 0:{const ph=fr(x),k=.5*(1-s*.8);return ph<k?Math.sin(Math.PI*ph/k):-Math.sin(Math.PI*(ph-k)/(1-k))}
+ case 1:return Math.abs(Math.sin(Math.PI*x*(1+s)))*2-1;
+ case 2:return Math.max(0,Math.sin(TAU*x))*(2+s)-1;
+ case 3:return tri(x)*(1-s)+sq(x,.5-s*.42)*s;
+ case 4:return tri(x)*(1-s)+saw(x)*s;
+ case 5:return tri(x)*(1-s)+sq(x)*s;
+ case 6:return saw(x)*(1-s*.5)+saw(2*x)*s*.5;
+ case 7:case 8:{let y=0;for(let i=-2;i<=2;i++)y+=saw(x*(1+i*s*.03*(a==8?2:1))+i*.13);return y/3.2}
+ case 9:return saw(fr(x)*(1+s*7));
+ case 10:return sq(x,.5-s*.46);
+ case 11:return sq(fr(x)*(1+s*7));
+ }
+ if(o==1&&a>=12){const m=[Math.sin(TAU*2*x),tri(2*x),saw(2*x),sq(2*x)][a-12];return Math.sin(TAU*x+s*5*m)}
+ const t=a-11;let y=0;for(let h=1;h<=10;h++){const amp=rnd(t*31+h)*(1-s)+rnd(t*57+h*3)*s;y+=amp/h*Math.sin(TAU*h*x+rnd(t+h)*6)}return y*.9;
+}
+function drawOsc(o){const [c,w,h,d]=cx(OC[o-1]);const a=S['o'+o+'a'],s=S['o'+o+'s']/127,lv=S['m'+o]/127;
+ c.strokeStyle='#2c3138';c.lineWidth=d;c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
+ const pts=[];for(let i=0;i<=w;i+=2){pts.push([i,h/2-wave(a,s,i/w*2,o)*h*.4*Math.max(.15,lv)])}
+ c.globalAlpha=lv?1:.35;c.beginPath();c.moveTo(0,h/2);pts.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(w,h/2);c.closePath();c.fillStyle='rgba(167,139,250,.28)';c.fill();
+ c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle='#a78bfa';c.lineWidth=2*d;c.stroke();c.globalAlpha=1;
+ c.fillStyle='#8d959e';c.font=11*d+'px "IBM Plex Sans KR",sans-serif';c.fillText((o==1?A1:A23)[a],6*d,14*d);if(!lv)c.fillText('LEVEL 0 · 소리 안 남',6*d,h-6*d)}
+const fc=v=>20*Math.pow(1000,v/255);
+function fmag(t,f,f0,Q){const x=f/f0,a=1-x*x,b=x/Q,den=Math.sqrt(a*a+b*b),l1=1/Math.sqrt(1+x*x);
+ return [l1,1/den,l1/den,1/(den*den),x*x/den,b/den,Math.abs(a)/den,1][t]}
+function drawF(){const [c,w,h,d]=cx($('cvF'));const t=S.falg,f0=fc(S.cut),Q=.55+Math.pow(S.res/127,2)*14,y=db=>h*.12+(18-db)/60*h*.8,xf=f=>Math.log(f/20)/Math.log(1000)*w;
+ c.strokeStyle='#2c3138';c.lineWidth=d;c.fillStyle='#6b737c';c.font=10*d+'px sans-serif';[100,1000,10000].forEach(f=>{c.beginPath();c.moveTo(xf(f),0);c.lineTo(xf(f),h);c.stroke();c.fillText(f>=1000?f/1000+'k':f,xf(f)+3*d,h-4*d)});
+ c.beginPath();c.moveTo(0,y(0));c.lineTo(w,y(0));c.stroke();
+ c.beginPath();for(let i=0;i<=w;i+=2){const f=20*Math.pow(1000,i/w);let m=fmag(t,f,f0,t==2||t==0?Q:Q);const db=Math.max(-42,Math.min(24,20*Math.log10(m||1e-6)));i?c.lineTo(i,y(db)):c.moveTo(i,y(db))}
+ c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fillStyle='rgba(245,161,66,.32)';c.fill();
+ c.beginPath();for(let i=0;i<=w;i+=2){const f=20*Math.pow(1000,i/w);const db=Math.max(-42,Math.min(24,20*Math.log10(fmag(t,f,f0,Q)||1e-6)));i?c.lineTo(i,y(db)):c.moveTo(i,y(db))}c.strokeStyle='#f5a142';c.lineWidth=2*d;c.stroke();
+ const ev=S.fenv-128;if(ev){c.setLineDash([4*d,4*d]);c.strokeStyle='rgba(79,209,197,.8)';c.beginPath();const x2=xf(fc(Math.max(0,Math.min(255,S.cut+ev*1.3))));c.moveTo(x2,0);c.lineTo(x2,h);c.stroke();c.setLineDash([]);c.fillStyle='#4fd1c5';c.fillText('ENV2 도달',x2+3*d,12*d)}
+ c.fillStyle='#e6e9ec';c.font=11*d+'px sans-serif';c.fillText(FLT[t]+' · 컷오프 약 '+(f0>=1000?(f0/1000).toFixed(1)+'kHz':Math.round(f0)+'Hz')+' (근사)',6*d,14*d)}
+const seg=v=>.015+Math.pow(v/127,2)*.27;let EP=[];
+function drawE(){const [c,w,h,d]=cx($('cvE'));const e=EN,A=S['e'+e+'a'],D=S['e'+e+'d'],Su=S['e'+e+'s']/127,R=S['e'+e+'r'];const pad=10*d,W=w-2*pad,top=pad+4*d,bot=h-pad;
+ const x0=pad,xa=x0+seg(A)*W,xd=xa+seg(D)*W,xs=xd+.16*W,xr=xs+seg(R)*W,yS=bot-(bot-top)*Su;
+ c.strokeStyle='#2c3138';c.lineWidth=d;for(let i=1;i<8;i++){c.beginPath();c.moveTo(pad+i*W/8,top);c.lineTo(pad+i*W/8,bot);c.stroke()}
+ const path=()=>{c.beginPath();c.moveTo(x0,bot);c.quadraticCurveTo(x0+(xa-x0)*.35,top,xa,top);c.bezierCurveTo(xa+(xd-xa)*.25,yS+(top-yS)*.05,xa+(xd-xa)*.5,yS,xd,yS);c.lineTo(xs,yS);c.bezierCurveTo(xs+(xr-xs)*.25,bot-(bot-yS)*.05,xs+(xr-xs)*.5,bot,xr,bot)};
+ path();c.lineTo(x0,bot);c.fillStyle='rgba(79,209,197,.25)';c.fill();path();c.strokeStyle='#4fd1c5';c.lineWidth=2*d;c.stroke();
+ EP=[[xa,top,'a'],[xd,yS,'d'],[xr,bot,'r']];EP.forEach(p=>{c.beginPath();c.arc(p[0],p[1],6*d,0,TAU);c.fillStyle='#17191c';c.fill();c.strokeStyle='#4fd1c5';c.lineWidth=2*d;c.stroke()});
+ c.fillStyle='#8d959e';c.font=11*d+'px sans-serif';c.textAlign='right';c.fillText('ENV '+e+(e==1?' · 음량':e==2?' · 필터':' · 모듈레이션용'),w-pad,top+10*d);c.textAlign='left';c.fillText('▲ 노트 뗌',xs+4*d,top+10*d);c.setLineDash([3*d,3*d]);c.strokeStyle='#4b525b';c.lineWidth=d;c.beginPath();c.moveTo(xs,top);c.lineTo(xs,bot);c.stroke();c.setLineDash([])}
+(()=>{const cv=$('cvE');let drag=null,sx,sy,sv;
+ cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;let best=null,bd=1e9;EP.forEach(p=>{const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<bd){bd=dd;best=p[2]}});if(bd<40*d){drag=best;sx=e.clientX;sy=e.clientY;sv=[S['e'+EN+best],S['e'+EN+'s']];cv.setPointerCapture(e.pointerId)}};
+ cv.onpointermove=e=>{if(!drag)return;const W=cv.clientWidth,H=cv.clientHeight,k='e'+EN+drag;const nv=Math.max(0,Math.min(127,Math.round(sv[0]+(e.clientX-sx)/W*300)));if(nv!==S[k]){S[k]=nv;queue(k);upd(k)}
+  if(drag==='d'){const ns=Math.max(0,Math.min(127,Math.round(sv[1]-(e.clientY-sy)/H*150))),ks='e'+EN+'s';if(ns!==S[ks]){S[ks]=ns;queue(ks);upd(ks)}}};
+ cv.onpointerup=()=>drag=null})();
+function lv(w,x,i){x=fr(x);switch(w){case 0:return Math.sin(TAU*x);case 1:return tri(x);case 2:return saw(x);case 3:return sq(x);case 4:case 17:{const v=rnd(i*3+Math.floor(x*4));return w==4?v*2-1:v}case 5:case 18:{const k=x*4,a=rnd(Math.floor(k)),b=rnd(Math.floor(k)+1),t=fr(k),s=a+(b-a)*(t*t*(3-2*t));return w==5?s*2-1:s}
+ case 6:return x;case 7:return Math.sqrt(x);case 8:return x*x;case 9:return 1-x;case 10:return Math.pow(1-x,2);case 11:return 1-x*x;case 12:return x<.5?2*x:2-2*x;case 13:return x<.15?x/.15:Math.pow(1-(x-.15)/.85,2);case 14:return x<.6?Math.pow(x/.6,2):1-(x-.6)/.4;case 15:return x<.5?1:0;case 16:return x<.5?0:1}return 0}
+function drawL(){const [c,w,h,d]=cx($('cvL'));const wv=S['l'+LF+'w'],bi=wv<6,sp=S['l'+LF+'s'];const cyc=sp>=128?2:1+Math.round(sp/127*5);const pad=8*d,top=pad,bot=h-pad,y=v=>bi?(top+bot)/2-v*(bot-top)/2*.92:bot-v*(bot-top)*.92;
+ c.strokeStyle='#2c3138';c.lineWidth=d;c.beginPath();c.moveTo(0,y(0));c.lineTo(w,y(0));c.stroke();
+ const pts=[];for(let i=0;i<=w;i+=2){const t=i/w*cyc;pts.push([i,y(lv(wv,t,Math.floor(t)))])}
+ c.beginPath();c.moveTo(0,y(0));pts.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(w,y(0));c.closePath();c.fillStyle='rgba(79,209,197,.22)';c.fill();
+ c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle='#4fd1c5';c.lineWidth=2*d;c.stroke();
+ c.fillStyle='#8d959e';c.font=11*d+'px sans-serif';c.fillText(LW[wv]+' · '+LM[S['l'+LF+'m']]+' · '+(sp>=128?'싱크 '+LSY[sp-128]:'속도 '+sp),pad,top+10*d);
+ const used=[...Array(12)].map((_,i)=>i+1).filter(m=>S['ma'+m]!==128&&S['md'+m]&&[18,24,30][LF-1]<=S['ms'+m]&&S['ms'+m]<=[23,29,35][LF-1]).map(m=>DST[S['md'+m]]);
+ c.fillText(used.length?'→ '+used.join(', '):'→ 매트릭스에 연결 안 됨',pad,bot-2*d)}
+// 테스트 건반
+let OCT=4;const held=new Set();
+function note(n,on){if(!OUT)return;OUT.send([(on?0x90:0x80)|chan(),n,on?100:0]);on?held.add(n):held.delete(n);dirty=true}
+function drawK(){const [c,w,h,d]=cx($('cvK'));const base=OCT*12+12,wk=[0,2,4,5,7,9,11],n=14,ww=w/n;
+ for(let i=0;i<n;i++){const nn=base+Math.floor(i/7)*12+wk[i%7];c.fillStyle=held.has(nn)?'#a78bfa':'#d9dde2';c.fillRect(i*ww+1,0,ww-2,h)}
+ for(let i=0;i<n;i++){if([0,1,3,4,5].includes(i%7)){const nn=base+Math.floor(i/7)*12+wk[i%7]+1;c.fillStyle=held.has(nn)?'#a78bfa':'#22262b';c.fillRect(i*ww+ww*.65,0,ww*.7,h*.6)}}
+ c.fillStyle='#555';c.font=10*d+'px sans-serif';c.fillText('C'+OCT,4*d,h-5*d)}
+(()=>{const cv=$('cvK');let cur=null;const hit=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,i=Math.floor(x*14),f=fr(x*14),base=OCT*12+12,wk=[0,2,4,5,7,9,11];
+ if(y<.6){if(f>.65&&[0,1,3,4,5].includes(i%7))return base+Math.floor(i/7)*12+wk[i%7]+1;if(f<.35&&i>0&&[0,1,3,4,5].includes((i-1)%7))return base+Math.floor((i-1)/7)*12+wk[(i-1)%7]+1}return base+Math.floor(i/7)*12+wk[i%7]};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur=hit(e);note(cur,1)};cv.onpointermove=e=>{if(cur==null)return;const n=hit(e);if(n!==cur){note(cur,0);cur=n;note(cur,1)}};cv.onpointerup=cv.onpointercancel=()=>{if(cur!=null)note(cur,0);cur=null}})();
+const KM={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12};const kd=new Map();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.repeat)return;const k=e.key.toLowerCase();if(k==='z'){OCT=Math.max(0,OCT-1);dirty=true}if(k==='x'){OCT=Math.min(8,OCT+1);dirty=true}if(k in KM){const n=OCT*12+12+KM[k];kd.set(k,n);note(n,1)}});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(kd.has(k)){note(kd.get(k),0);kd.delete(k)}});
+
+// ---------- 탭으로 재배치 ----------
+{const sec=id=>$(id).closest('section');
+ const T=[['osc','오실레이터 · 필터','var(--osc)',[sec('oscs'),sec('cvF')]],
+  ['env','엔벨로프 · LFO','var(--mod)',[sec('cvE'),sec('cvL')]],
+  ['mod','모듈레이션','var(--mod)',[sec('mtx')],1],
+  ['fx','보이스 · 이펙트','#c9d1d9',[sec('kV')],1],
+  ['arp','아르페지에이터 · 코드','#f472b6',[sec('steps'),sec('cvS')]],
+  ['set','설정 · 노브 할당','#c9d1d9',[sec('asg')],1]];
+ const kb=$('cvK'),hint=kb.nextElementSibling;
+ const bar=document.createElement('div');bar.className='kbar';bar.innerHTML='<div class="kl"><b style="color:var(--ink)">테스트 건반</b><div><button id="oD">옥타브 −</button><button id="oU">+</button></div><span>PC 키 A~K · Z/X</span></div>';bar.appendChild(kb);hint.remove();
+ const nav=document.createElement('nav');nav.className='tb';nav.setAttribute('role','tablist');
+ const host=document.createElement('div');
+ T.forEach((t,i)=>{const b=document.createElement('button');b.style.setProperty('--c',t[2]);b.innerHTML=`<span class="dot" style="--c:${t[2]}"></span>${t[1]}<kbd>${i+1}</kbd>`;b.dataset.t=t[0];b.setAttribute('role','tab');nav.appendChild(b);
+  const pn=document.createElement('div');pn.className='panel'+(t[4]?' one':'');pn.id='p_'+t[0];t[3].forEach(x=>pn.appendChild(x));host.appendChild(pn)});
+ const m=document.querySelector('main');m.replaceWith(nav,host);document.body.appendChild(bar);
+ const show=k=>{nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.t===k);b.setAttribute('aria-selected',b.dataset.t===k)});host.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));try{localStorage.setItem('mm2vis-tab',k)}catch(e){}dirty=true};
+ nav.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+ let st='osc';try{st=localStorage.getItem('mm2vis-tab')||'osc'}catch(e){}show(T.some(t=>t[0]===st)?st:'osc');
+ addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const n=+e.key;if(n>=1&&n<=T.length)show(T[n-1][0])});
+ {const ks=$('kA').querySelectorAll('.knob');$('kV').append(ks[2],ks[3])}
+ $('oD').onclick=()=>{OCT=Math.max(0,OCT-1);dirty=true};$('oU').onclick=()=>{OCT=Math.min(8,OCT+1);dirty=true};}
+// 루프
+const ro=new ResizeObserver(()=>dirty=true);document.querySelectorAll('canvas').forEach(c=>ro.observe(c));
+function loop(){requestAnimationFrame(loop);flush();if(!dirty)return;dirty=false;[1,2,3].forEach(drawOsc);drawF();drawE();drawL();drawK();drawS()}
+loop();
+}
+</script>
+</body>
+</html>

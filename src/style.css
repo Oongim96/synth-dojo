@@ -76,9 +76,11 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 #start[hidden]{display:none}
 .sheet{width:min(560px,100%);display:grid;gap:12px;margin:auto}
 .sheet h2{font-size:26px}.sheet p{margin:0}
-.sheet button{display:grid;gap:4px;text-align:left;padding:16px 18px;background:var(--card);border-radius:14px}
-.sheet button b{font-size:19px;color:var(--acc)}
-.sheet button span{color:var(--dim);font-size:15px;line-height:1.5}
+.sheet button,.sheet a.go{display:grid;gap:4px;text-align:left;padding:16px 18px;background:var(--card);border-radius:14px}
+.sheet button b,.sheet a.go b{font-size:19px;color:var(--acc)}
+.sheet a.go{text-decoration:none;border:1px solid var(--line);color:inherit}
+.sheet button.back{display:block;justify-self:start;padding:10px 16px;background:none;color:var(--dim);font-size:15px}
+.sheet button span,.sheet a.go span{color:var(--dim);font-size:15px;line-height:1.5}
 /* 읽기 모드: 소리·건반 없이 큰 글자로 */
 body:not([data-mode=lab]) #kb,body:not([data-mode=lab]) #tools,body:not([data-mode=lab]) #snd{display:none}
 body:not([data-mode=lab]){font-size:18px;line-height:1.8}
@@ -128,7 +130,7 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
 @media (max-width:400px){#octv{display:none}.grid2{grid-template-columns:1fr}}
 /* 세로가 짧은 화면: 폴드 8 커버 화면은 10:16이라 일반 폰보다 세로가 짧아요. 건반과 위아래 줄을 줄여 본문 자리를 확보해요 */
 @media (max-height:760px){
- .sheet{gap:8px}.sheet h2{font-size:22px}.sheet button{padding:10px 14px}.sheet button b{font-size:17px}.sheet button span{font-size:14px;line-height:1.4}
+ .sheet{gap:8px}.sheet h2{font-size:22px}.sheet button,.sheet a.go{padding:10px 14px}.sheet button b,.sheet a.go b{font-size:17px}.sheet button span,.sheet a.go span{font-size:14px;line-height:1.4}
  header{padding:4px 8px}#chips button,#mode,#snd{min-height:34px}
  nav.pg{padding:4px 8px}nav.pg>button,#tools button{min-height:38px}
  #kb{height:84px}canvas{height:88px}

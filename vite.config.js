@@ -24,6 +24,8 @@ export default defineConfig({
         ]
       },
       workbox: {
+        // 커스텀 비주얼 MM2 에디터는 따로 떨어진 페이지라서 앱 화면으로 바꿔치지 않아요
+        navigateFallbackDenylist: [/\/mm2-editor\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
