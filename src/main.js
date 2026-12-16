@@ -257,7 +257,9 @@ function render(fresh){
   if(read&&SOUND_ONLY[st.lab])lab='<p class="note box">이 부분은 소리를 들어야 하는 실습이에요. 실습 모드에서 해보세요.</p>';
   else lab=`<section class="lab"><h3>${read?'그림으로 보기 — 소리 없이 움직여볼 수 있어요':'해보기 — 건반을 치거나 "음 유지"를 켜고 움직여보세요'}</h3>${LAB[st.lab](st)}<div class="row"><button class="ghost" data-reset>처음 ${read?'그림으':'소리'}로 되돌리기</button></div></section>`}
  const key=st.k?`<p class="key"><b>핵심</b> ${st.k}</p>`:'';
- $('#art').innerHTML=`<p class="crumb">${ci}장 · ${ch.n} · ${si+1}/${ch.s.length}</p>${mini(st.f||ch.f)}<h2>${st.t}</h2>${st.h||''}${key}${lab}${how}${ck}`;
+ // 글 / 실습 / 기기 안내 세 덩어리. 넓은 화면(폴드 펼침, PC)에서는 글 옆에 실습이 나란히 놓여요
+ $('#art').className=lab.startsWith('<section')?'two':'';
+ $('#art').innerHTML=`<div class="txt"><p class="crumb">${ci}장 · ${ch.n} · ${si+1}/${ch.s.length}</p>${mini(st.f||ch.f)}<h2>${st.t}</h2>${st.h||''}${key}${lab.startsWith('<section')?'':lab}</div>${lab.startsWith('<section')?lab:''}${how||ck?`<div class="aft">${how}${ck}</div>`:''}`;
  let n=0,tot=0;CH.forEach((c,i)=>c.s.forEach((s,j)=>{tot++;if(i<ci||(i===ci&&j<=si))n++}));
  $('#bar i').style.width=n/tot*100+'%';
  $('#prev').disabled=ci===0&&si===0;$('#next').textContent=si<ch.s.length-1?'다음 →':ci<CH.length-1?'다음 장 →':'끝';$('#next').disabled=ci===CH.length-1&&si===ch.s.length-1;
@@ -312,7 +314,7 @@ $('#art').addEventListener('click',e=>{
 // ---------- 건반 ----------
 let OCT=4,hold=false;const kb=$('#kb'),held=new Map(),kd=new Map(),latch=new Set();
 const WH=[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24],BL=[[1,0],[3,1],[6,3],[8,4],[10,5],[13,7],[15,8],[18,10],[20,11],[22,12]];
-const narrow=matchMedia('(max-width:520px)');
+const narrow=matchMedia('(max-width:560px)'); // 폴드 8 커버 화면(10:16)은 한 옥타브
 const note=i=>12*(OCT+1)+i,keyEl=n=>kb.querySelector(`[data-i="${n-12*(OCT+1)}"]`),mark=(n,f)=>{const el=keyEl(n);el&&el.classList.toggle('dn',f)};
 function buildKb(){ // 좁은 화면(폴드 접었을 때 등)은 한 옥타브만 크게, 넓으면 두 옥타브
  const N=narrow.matches?8:15,bw=60/N;

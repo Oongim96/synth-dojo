@@ -25,6 +25,7 @@ article{max-width:780px;margin:0 auto;background:var(--card);border:1px solid va
 .crumb{margin:0;color:var(--dim);font-size:14px}
 h2{margin:0;font-size:clamp(22px,4vw,28px);line-height:1.25;text-wrap:balance}
 h3{margin:0 0 8px;font-size:15px;color:var(--dim);font-weight:600}
+.txt,.aft{display:grid;gap:14px;align-content:start}
 article p,article ul,article ol{margin:0;max-width:65ch}
 article ul,article ol{padding-left:1.25em;display:grid;gap:4px}
 b{font-weight:700}
@@ -85,16 +86,29 @@ body[data-mode=read] article{gap:18px}
 body[data-mode=read] .how ul,body[data-mode=read] .how ol{font-size:17px}
 body[data-mode=read] nav.pg{padding-bottom:max(8px,env(safe-area-inset-bottom))}
 body[data-mode=read] nav.pg button{flex:1;min-height:52px}
-/* 좁은 화면 (폴드 접었을 때, 일반 폰) */
-@media (max-width:520px){
+/* 넓은 화면 (폴드 8 펼침 4:3 가로, PC): 글 왼쪽, 실습 오른쪽 */
+@media (min-width:800px){
+ article.two{max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:24px;align-items:start}
+ article.two .txt{grid-column:1;grid-row:1}article.two .aft{grid-column:1;grid-row:2}
+ article.two .lab{grid-column:2;grid-row:1/span 2}
+}
+/* 좁은 화면 (폴드 8 커버 화면, 일반 폰) */
+@media (max-width:560px){
  header{gap:6px;padding:6px 8px}header h1{display:none}
  #snd{padding:4px 10px;min-height:38px;font-size:14px}
  main{padding:8px 8px 16px}article{padding:16px 14px 20px;border-radius:12px}
- .lab{padding:10px}.grid2{grid-template-columns:1fr}
+ .lab{padding:10px}
  canvas{height:96px}
  nav.pg{padding:6px 8px;gap:6px}nav.pg>button{padding:6px 10px}
- #tools{gap:3px}#tools button{padding:4px 9px}#octv{display:none}
+ #tools{gap:3px}#tools button{padding:4px 9px}
  #kb{height:104px}
 }
-/* 세로가 짧은 화면 (폴드 펼쳐서 가로로, 폰 가로) */
-@media (max-height:560px){#kb{height:64px}canvas{height:84px}header{padding:4px 10px}nav.pg{padding:4px 10px}}
+@media (max-width:400px){#octv{display:none}.grid2{grid-template-columns:1fr}}
+/* 세로가 짧은 화면: 폴드 8 커버 화면은 10:16이라 일반 폰보다 세로가 짧아요. 건반과 위아래 줄을 줄여 본문 자리를 확보해요 */
+@media (max-height:760px){
+ header{padding:4px 8px}#chips button,#mode,#snd{min-height:34px}
+ nav.pg{padding:4px 8px}nav.pg>button,#tools button{min-height:38px}
+ #kb{height:84px}canvas{height:88px}
+ main{padding-top:8px}h2{font-size:21px}
+}
+@media (max-height:520px){#kb{height:60px}canvas{height:76px}.mini{display:none}}
