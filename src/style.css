@@ -63,7 +63,7 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 #kb .k{position:absolute;top:0;height:58%;background:#1b1f26;border-radius:0 0 5px 5px;z-index:2}
 #kb .dn{background:var(--acc)!important}
 
-#mode{flex:none;min-height:38px;padding:4px 10px;font-size:13px;color:var(--dim)}
+#mode{flex:none;min-height:40px;padding:4px 12px;font-size:14px;font-weight:600;white-space:nowrap}
 .mini{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--dim)}
 .mini span{border:1px solid var(--line);border-radius:6px;padding:1px 7px}
 .mini span.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
@@ -79,7 +79,21 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 .sheet button,.sheet a.go{display:grid;gap:4px;text-align:left;padding:16px 18px;background:var(--card);border-radius:14px}
 .sheet button b,.sheet a.go b{font-size:19px;color:var(--acc)}
 .sheet a.go{text-decoration:none;border:1px solid var(--line);color:inherit}
-.sheet button.back{display:block;justify-self:start;padding:10px 16px;background:none;color:var(--dim);font-size:15px}
+.sheet>button,.sheet a.go{position:relative;padding-right:40px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.sheet>button::after,.sheet a.go::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--dim)}
+.sheet a.go::after{content:"↗";font-size:18px}
+.sheet>button:hover,.sheet a.go:hover{border-color:var(--acc)}
+.sheet>button:active,.sheet a.go:active{transform:scale(.985);border-color:var(--acc)}
+.sheet .last{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.sheet b i{font:600 12px/1 inherit;font-style:normal;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:4px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.sheet em{font-style:normal;font-size:13px;color:var(--ok);font-weight:600}
+.mhead{display:flex;align-items:center;gap:8px}
+.mhead .back{flex:none;display:block;width:48px;min-height:48px;padding:0;font-size:22px;border-radius:50%;background:var(--card)}
+.mhead nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+.mhead nav button{display:inline;min-height:40px;padding:4px 8px;background:none;border:0;color:var(--acc);font-size:14px;text-decoration:underline}
+.mhead nav i{font-style:normal}.mhead nav b{color:var(--ink);padding:4px 8px}
+@keyframes sheetin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sheet{animation:sheetin .18s ease-out}
 .sheet button span,.sheet a.go span{color:var(--dim);font-size:15px;line-height:1.5}
 /* 읽기 모드: 소리·건반 없이 큰 글자로 */
 body:not([data-mode=lab]) #kb,body:not([data-mode=lab]) #tools,body:not([data-mode=lab]) #snd{display:none}
@@ -130,7 +144,7 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
 @media (max-width:400px){#octv{display:none}.grid2{grid-template-columns:1fr}}
 /* 세로가 짧은 화면: 폴드 8 커버 화면은 10:16이라 일반 폰보다 세로가 짧아요. 건반과 위아래 줄을 줄여 본문 자리를 확보해요 */
 @media (max-height:760px){
- .sheet{gap:8px}.sheet h2{font-size:22px}.sheet button,.sheet a.go{padding:10px 14px}.sheet button b,.sheet a.go b{font-size:17px}.sheet button span,.sheet a.go span{font-size:14px;line-height:1.4}
+ .sheet{gap:8px}.sheet h2{font-size:22px}.sheet>button,.sheet a.go{padding:10px 40px 10px 14px}.sheet button b,.sheet a.go b{font-size:17px}.sheet button span,.sheet a.go span{font-size:14px;line-height:1.4}
  header{padding:4px 8px}#chips button,#mode,#snd{min-height:34px}
  nav.pg{padding:4px 8px}nav.pg>button,#tools button{min-height:38px}
  #kb{height:84px}canvas{height:88px}
