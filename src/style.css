@@ -80,12 +80,33 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 .sheet button b{font-size:19px;color:var(--acc)}
 .sheet button span{color:var(--dim);font-size:15px;line-height:1.5}
 /* 읽기 모드: 소리·건반 없이 큰 글자로 */
-body[data-mode=read] #kb,body[data-mode=read] #tools,body[data-mode=read] #snd{display:none}
-body[data-mode=read]{font-size:18px;line-height:1.8}
-body[data-mode=read] article{gap:18px}
-body[data-mode=read] .how ul,body[data-mode=read] .how ol{font-size:17px}
-body[data-mode=read] nav.pg{padding-bottom:max(8px,env(safe-area-inset-bottom))}
-body[data-mode=read] nav.pg button{flex:1;min-height:52px}
+body:not([data-mode=lab]) #kb,body:not([data-mode=lab]) #tools,body:not([data-mode=lab]) #snd{display:none}
+body:not([data-mode=lab]){font-size:18px;line-height:1.8}
+body:not([data-mode=lab]) article{gap:18px}
+body:not([data-mode=lab]) .how ul,body:not([data-mode=lab]) .how ol{font-size:17px}
+body:not([data-mode=lab]) nav.pg{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+body:not([data-mode=lab]) nav.pg button{flex:1;min-height:52px}
+/* 그림, 표, 누르는 방법 배지 */
+.fig{margin:0;display:grid;gap:4px}.fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.fig.lcdf svg{max-width:400px}
+figcaption{font-size:13px;color:var(--dim);text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:.92em}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600}.tbl td:first-child{font-weight:700;white-space:nowrap}
+.ges{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:0 9px;font-size:.82em;font-weight:700;white-space:nowrap}
+.ges.h{background:var(--warm);color:#fff}.ges.d{background:var(--ok);color:#fff}.ges.a{background:var(--ink);color:var(--card)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cmp>div{border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:4px;text-align:center}
+.cmp small{color:var(--dim)}.cmp svg{width:100%;height:auto}
+.kbsplit{display:grid;grid-template-columns:2fr 3fr;gap:2px;text-align:center;font-weight:700}
+.kbsplit div{border:1.5px solid var(--acc);padding:8px;border-radius:8px 0 0 8px}.kbsplit div+div{border-color:var(--warm);border-radius:0 8px 8px 0}
+.kbsplit small{display:block;font-weight:400;color:var(--dim)}
+.sum{display:grid;gap:6px}.sum div{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;display:grid;gap:2px}
+.sum span{color:var(--dim)}
+.rqs{display:grid;gap:14px}.rq{display:grid;gap:6px}.rq .why:empty{display:none}
+.rq button.ok{border-color:var(--ok);background:var(--ok);color:#fff;font-weight:700}.rq button.no{border-color:var(--warm);color:var(--warm);text-decoration:line-through}
+.wv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.wv div{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:14px}.wv svg{width:100%;height:auto;display:block}
 /* 넓은 화면 (폴드 8 펼침 4:3 가로, PC): 글 왼쪽, 실습 오른쪽 */
 @media (min-width:800px){
  article.two{max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:24px;align-items:start}
