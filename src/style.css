@@ -88,7 +88,22 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 .sheet b i{font:600 12px/1 inherit;font-style:normal;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:4px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .sheet em{font-style:normal;font-size:13px;color:var(--ok);font-weight:600}
 .mhead{display:flex;align-items:center;gap:8px}
-.mhead .back{flex:none;display:block;width:48px;min-height:48px;padding:0;font-size:22px;border-radius:50%;background:var(--card)}
+.mhead .back{flex:none;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:var(--card)}
+.mhead .back svg,.qh button svg{display:block}
+#quick{position:fixed;inset:0;z-index:30;background:rgba(10,12,20,.45);display:flex;align-items:flex-start;justify-content:flex-start;padding:8px;overflow:auto;animation:qfade .15s ease-out}
+#quick[hidden]{display:none}
+@keyframes qfade{from{opacity:0}to{opacity:1}}
+.qp{width:min(400px,100%);background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:sheetin .18s ease-out}
+.qh{display:flex;align-items:center;justify-content:space-between;padding-left:4px}.qh b{font-size:17px}
+.qh button{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--card)}
+.qp>button,.qp a.go{display:grid;gap:2px;text-align:left;min-height:52px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+.qp>button b,.qp a.go b{font-size:16px;color:var(--acc)}.qp a.go span{font-size:13px;color:var(--dim)}
+.qp>button:active,.qp a.go:active{border-color:var(--acc)}
+.qp .cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.qp b i{font:600 12px/1 inherit;font-style:normal;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:4px 8px;margin-left:8px;vertical-align:middle}
+.qp em{font-style:normal;font-size:13px;color:var(--ok);font-weight:600}
+.qp .qg{margin:6px 4px 0;font-size:13px;font-weight:700;color:var(--dim)}
+.qp>button.home{min-height:44px;background:none;border-style:dashed;text-align:center;color:var(--dim);font-size:14px}
 .mhead nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
 .mhead nav button{display:inline;min-height:40px;padding:4px 8px;background:none;border:0;color:var(--acc);font-size:14px;text-decoration:underline}
 .mhead nav i{font-style:normal}.mhead nav b{color:var(--ink);padding:4px 8px}

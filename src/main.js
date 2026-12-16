@@ -318,12 +318,12 @@ const card=(attr,t,d,m)=>`<button ${attr}${m&&ST.last===m?' class="last"':''}><b
 function menu(view){
  allOff();save();const M=MODULES.find(x=>x.id===view),inMod=m=>MODULES.some(x=>x.g.some(y=>y[0]===m));
  const path=[['top','처음']].concat(M||view==='mods'?[['mods','모듈별 조작법']]:[],M?[[M.id,M.n]]:[]);
- const head=path.length>1?`<div class="mhead"><button class="back" data-back aria-label="한 단계 뒤로">←</button><nav aria-label="현재 위치">${path.map((x,i)=>i<path.length-1?`<button data-up="${path.length-1-i}">${x[1]}</button><i>›</i>`:`<b>${x[1]}</b>`).join('')}</nav></div>`:'';
+ const head=path.length>1?`<div class="mhead"><button class="back" data-back aria-label="한 단계 뒤로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav aria-label="현재 위치">${path.map((x,i)=>i<path.length-1?`<button data-up="${path.length-1-i}">${x[1]}</button><i>›</i>`:`<b>${x[1]}</b>`).join('')}</nav></div>`:'';
  $('#start').innerHTML=`<div class="sheet">${head}`+(M?`<h2>${M.n} 조작법</h2><p>${M.d}. 어떤 방법으로 다룰까요?</p>
  ${M.g.map(x=>card(`data-mode="${x[0]}"`,x[1],x[2],x[0])).join('')}`
  :view==='mods'?`<h2>모듈별 조작법</h2><p>어떤 모듈을 볼까요?</p>
  ${MODULES.map(x=>card(`data-menu="${x.id}"`,x.n,x.d+'. '+x.g.map(y=>y[1]).join(' / '))).join('')}`
- :`<h2>신스 배우기</h2><p>어떻게 공부할까요? 왼쪽 위 <b>☰ 메뉴</b>로 언제든 여기로 돌아와요.</p>
+ :`<h2>신스 배우기</h2><p>어떻게 공부할까요? 왼쪽 위 <b>☰ 메뉴</b>를 누르면 어디서든 바로 옮겨 갈 수 있어요.</p>
  ${card('data-mode="lab"','실습 모드','소리를 내면서 건반과 슬라이더를 직접 만져요. 집이나 이어폰이 있을 때.','lab')}
  ${card('data-mode="read"','읽기 모드','소리 없이 글과 그림으로 이론만 읽어요. 지하철이나 야외에서. 글자가 크고 건반이 없어요. 장 끝에 요약 카드와 복습 문제가 있어요.','read')}
  <button data-menu="mods"${inMod(ST.last)?' class="last"':''}><b>모듈별 조작법${inMod(ST.last)?'<i>마지막으로 본 곳</i>':''}</b><span>갖고 있는 신스 모듈의 조작법을 그림으로 한 단계씩 배워요. 지금은 ${MODULES.map(x=>x.n).join(', ')}.</span></button>
@@ -332,20 +332,39 @@ function menu(view){
 }
 // 화면 상태 하나를 보여줘요: {v:'top'|'mods'|모듈 id} 는 메뉴, {v:'app',m:모드} 는 공부 화면
 const depth=s=>!s?0:s.v==='app'?(GUIDE[s.m]?3:1):s.v==='top'?0:s.v==='mods'?1:2;
-function show(s){if(s&&s.v==='app'&&(MNAME[s.m])){if($('#start').hidden&&mode===s.m)return;setMode(s.m)}else menu(s&&s.v!=='top'?s.v:undefined)}
+function show(s){closeQ();if(s&&s.v==='app'&&(MNAME[s.m])){if(!($('#start').hidden&&mode===s.m))setMode(s.m);if(s.q)openQ()}else menu(s&&s.v!=='top'?s.v:undefined)}
 const nav=s=>{history.pushState(s,'');show(s)};
 // 위로 n단계. 기록이 모자라면(새로고침 직후 등) 그 자리에서 바꿔요
 function goUp(n,to){const d=depth(history.state);if(history.length>1&&d>=n&&(history.state||{}).k)history.go(-n);else{history.replaceState(to,'');show(to)}}
 const parentOf=s=>{if(!s||s.v==='top')return {v:'top'};if(s.v==='app'){const M=MODULES.find(x=>x.g.some(y=>y[0]===s.m));return M?{v:M.id}:{v:'top'}}return s.v==='mods'?{v:'top'}:{v:'mods'}};
-addEventListener('popstate',e=>show(e.state||{v:'top'}));
+// 바로 이동 창: ☰ 메뉴를 누르면 지금 화면 위에 전체 목록이 뜨고, 고르면 한 번에 그곳으로 가요
+document.body.insertAdjacentHTML('beforeend','<div id="quick" hidden></div>');
+let pend=null; // 창을 닫는 기록 이동이 끝난 뒤에 갈 곳
+function openQ(){
+ const it=(m,t)=>`<button data-go="${m}"${m===mode?' class="cur" aria-current="page"':''}><b>${t}${m===mode?'<i>지금 여기</i>':''}</b>${m===mode?'':where(m)}</button>`;
+ $('#quick').innerHTML=`<div class="qp" role="dialog" aria-modal="true" aria-label="메뉴"><div class="qh"><b>어디로 갈까요?</b><button data-qclose aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+ ${it('lab','실습 모드')}${it('read','읽기 모드')}
+ <p class="qg">모듈별 조작법</p>${MODULES.map(M=>M.g.map(x=>it(x[0],M.n+' · '+x[1])).join('')).join('')}
+ <p class="qg">도구</p><a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>PC Chrome + MM2 USB</span></a>
+ <button data-go="top" class="home">처음 화면으로</button></div>`;
+ $('#quick').hidden=false;
+}
+function closeQ(){$('#quick').hidden=true;$('#quick').innerHTML=''}
+$('#quick').onclick=e=>{const g=e.target.closest('[data-go]');
+ if(g){if(g.dataset.go===mode)return history.back();pend=g.dataset.go;return history.back()}
+ if(e.target.closest('[data-qclose]')||e.target===$('#quick'))history.back()};
+addEventListener('popstate',e=>{
+ if(pend){const m=pend;pend=null;if(m==='top'){history.replaceState({v:'top'},'');return show({v:'top'})}
+  const s={v:'app',m,k:1};history.replaceState(s,'');show(s);if(m==='lab')boot();return}
+ show(e.state||{v:'top'})});
 $('#start').onclick=e=>{const t=e.target,cur=history.state||{v:'top'};
  if(t.closest('[data-back]'))return goUp(1,parentOf(cur));
  const u=t.closest('[data-up]');if(u){const n=+u.dataset.up;return goUp(n,n>1||cur.v==='mods'?{v:'top'}:{v:'mods'})}
  const n=t.closest('button[data-menu]');if(n)return nav({v:n.dataset.menu,k:1});
  const b=t.closest('button[data-mode]');if(b){nav({v:'app',m:b.dataset.mode,k:1});if(b.dataset.mode==='lab')boot()}};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#start').hidden&&(history.state||{}).v!=='top'&&history.state)goUp(1,parentOf(history.state))});
-// ☰ 메뉴: 들어올 때 거쳐 온 메뉴 단계로 한 칸 돌아가요(휴대폰 뒤로 가기와 같은 동작)
-$('#mode').onclick=()=>goUp(1,parentOf({v:'app',m:mode}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#quick').hidden)return history.back();if(e.key==='Escape'&&!$('#start').hidden&&(history.state||{}).v!=='top'&&history.state)goUp(1,parentOf(history.state))});
+// ☰ 메뉴: 바로 이동 창을 열어요. 기록을 하나 쌓아서 휴대폰 뒤로 가기로도 닫혀요
+$('#mode').onclick=()=>{if(!$('#quick').hidden)return history.back();history.pushState({v:'app',m:mode,q:1,k:1},'');openQ()};
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#snd').onclick=boot;
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){ci=+b.dataset.ch;si=0;render(true)}};
 $('#art').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){P[k]=+e.target.value;$('#v_'+k).textContent=C[k][4](P[k]);apply()}});
