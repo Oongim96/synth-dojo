@@ -99,6 +99,7 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 .qp.gls{width:min(560px,100%)}.gls input{font:inherit;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
 .gls dl{margin:0;display:grid;gap:6px}.gls dl>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.gls dl>div[hidden]{display:none}
 .gls dl>div.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.gls dt{font-weight:700;color:var(--acc)}.gls dd{margin:2px 0 0;font-size:15px;line-height:1.55}
+.defs{margin:12px 0;border:2px solid var(--acc);border-radius:12px;padding:8px 14px;background:color-mix(in srgb,var(--acc) 6%,transparent)}.defs p{margin:4px 0}.defs ul{margin:6px 0}
 .tmi{margin:12px 0;border:1px dashed var(--warm);border-radius:12px;padding:8px 14px;background:color-mix(in srgb,var(--warm) 7%,transparent)}
 .tmi summary{cursor:pointer;font-weight:700;color:var(--warm);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
 .tmi summary::-webkit-details-marker{display:none}.tmi summary::after{content:"펼치기 ▾";margin-left:auto;font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap}
