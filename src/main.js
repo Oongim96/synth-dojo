@@ -161,7 +161,7 @@ function judge(tg){
 const flow='<div class="flow"><div>오실레이터<small>파형 = 재료</small></div><i>→</i><div>필터<small>깎기 = 밝기</small></div><i>→</i><div>앰프<small>음량</small></div><i>→</i><div>이펙트<small>공간</small></div><i>→</i><div>출력</div></div>';
 const CH_ALL=[
 {n:'시작',s:[
- {t:'이렇게 배워요',h:`<p>한 장씩 넘기면서 <b>직접 소리를 바꿔 보는</b> 교재예요. 목표는 두 가지예요.</p><ul><li>신디사이저가 소리를 만드는 원리를 귀와 손으로 익히기</li><li>그 원리로 좋아하는 곡의 음색을 내 신스에서 직접 만들기</li></ul><p>화면 맨 아래 건반을 누르면 이 앱 안의 <b>연습용 신스</b>가 소리를 내요. 건반 위의 <b>− +</b>로 옥타브를 옮기고, <b>음 유지</b>를 켜면 손을 떼도 소리가 계속 나서 슬라이더만 움직이며 들을 수 있어요(같은 건반을 다시 누르면 꺼져요). PC에서는 A W S E D F T G Y H U J K 키로 치고 Z·X로 옥타브를 옮겨요. ← → 키로 장을 넘겨요.</p><p>소리를 낼 수 없는 곳에서는 왼쪽 위 <b>☰ 메뉴</b>에서 <b>읽기 모드</b>로 가면 배운 것을 표로 정리한 복습 글을 볼 수 있어요.</p><p class="note">연습용 신스는 구조를 단순하게 줄인 것이라 실제 신스와 음색이 똑같지는 않아요. 원리를 익힌 뒤 각 쪽 아래의 신스별 안내대로 실제 신스에서 다시 해보세요. 진도와 체크는 이 브라우저에 저장돼요.</p>`,c:['건반을 눌러 소리가 나는 걸 확인했다 (안 나면 오른쪽 위 "소리 켜기")','"음 유지"를 켜고 꺼봤다']},
+ {t:'이렇게 배워요',h:`<p>한 장씩 넘기면서 <b>직접 소리를 바꿔 보는</b> 교재예요. 목표는 두 가지예요.</p><ul><li>신디사이저가 소리를 만드는 원리를 귀와 손으로 익히기</li><li>그 원리로 좋아하는 곡의 음색을 내 신스에서 직접 만들기</li></ul><p>화면 맨 아래 건반을 누르면 이 앱 안의 <b>연습용 신스</b>가 소리를 내요. 건반 위의 <b>− +</b>로 옥타브를 옮기고, <b>음 유지</b>를 켜면 손을 떼도 소리가 계속 나서 슬라이더만 움직이며 들을 수 있어요(같은 건반을 다시 누르면 꺼져요). PC에서는 A W S E D F T G Y H U J K 키로 치고 Z·X로 옥타브를 옮겨요. ← → 키로 장을 넘겨요.</p><p>소리를 낼 수 없는 곳에서는 왼쪽 위 <b>☰ 메뉴</b>에서 <b>복습</b>로 가면 배운 것을 표로 정리한 복습 글을 볼 수 있어요.</p><p class="note">연습용 신스는 구조를 단순하게 줄인 것이라 실제 신스와 음색이 똑같지는 않아요. 원리를 익힌 뒤 각 쪽 아래의 신스별 안내대로 실제 신스에서 다시 해보세요. 진도와 체크는 이 브라우저에 저장돼요.</p>`,c:['건반을 눌러 소리가 나는 걸 확인했다 (안 나면 오른쪽 위 "소리 켜기")','"음 유지"를 켜고 꺼봤다']},
  {t:'신스는 네 칸으로 되어 있어요',k:'오실레이터가 만들고, 필터가 깎고, 앰프가 음량을 정하고, 이펙트가 공간을 입혀요.',h:flow+`<p>재료를 만들고(오실레이터) → 필요 없는 부분을 깎고(필터) → 음량을 정하고(앰프) → 공간을 입혀요(이펙트). 조각가가 돌덩이를 깎는 것과 비슷해서 <b>감산 합성</b>이라고 불러요.</p><p>여기에 <b>엔벨로프</b>(시간에 따른 변화)와 <b>LFO</b>(주기적인 흔들림)가 노브를 대신 움직여 줘요. 앞으로 한 칸씩 배워요.</p>`,lab:'scope',
   m:`${panel({OSC:'',FILTER:'',ENV:'',FX:''})}<ul><li>섹션 버튼 순서가 신호 순서와 거의 같아요: OSC(길게 누르면 MIXER) → FILTER → ENV → … → FX.</li><li>화면은 2줄 16글자예요. 위 줄에 이름 4개, 아래 줄에 값 4개가 나오고 <b>엔코더 1~4</b>가 왼쪽부터 그 값을 바꿔요.</li></ul>`,
   v:VT[0]},
@@ -268,10 +268,10 @@ const CH_ALL=[
   m:`${panel({ARP:'길게',E1:'S02·S10',E4:'값'},'SYSTEM: 엔코더 1로 쪽, 엔코더 4로 값')}<ul><li>SYSTEM(ARP 길게) <b>S02</b> MIDI 채널, <b>S10</b> 오디오 출력은 stereo (A+B)로. "mono (A:L, B:R)"에서 케이블을 한 줄만 쓰면 한 레이어가 안 들려요.</li><li>SYSTEM을 바꾼 뒤에는 ARP를 다시 길게 눌러 저장해요.</li><li>펌웨어를 올린 직후에는 시스템 설정이 기본값으로 돌아가니 S01·S02·S10을 다시 확인해요.</li></ul>`,c:['집에서 연결을 미리 테스트했다']},
  {dev:1,t:'합주 전 체크',h:`<p>음색을 잘 만들어도 합주에서 묻히면 소용없어요. 드럼과 기타가 같이 울릴 때 들리는지가 기준이에요.</p><ul><li>리드가 안 들리면 리버브부터 줄이고, 컷오프를 조금 올려요.</li><li>왼손 파트가 베이스 기타와 부딪히면 옥타브를 올리거나 HP 필터로 저음을 덜어요.</li><li>두 레이어 음량은 C02에서 맞춰요.</li></ul>`,c:['보조배터리 충전, 젠더·MIDI 케이블·TRS 어댑터·3.5mm 케이블 챙김','음색과 콤비를 백업했다 (UTILITY U02·U03 또는 에디터)','합주에서 리드가 들리는 걸 확인했다']}
 ]}];
-// 교재(실습 모드)는 특정 기기 전용 쪽 없이 보편적으로. dev:1인 쪽(MicroMonsta2 전용)은 신스별 사용법에서만 보여요
+// 교재(기본기 수련)는 특정 기기 전용 쪽 없이 보편적으로. dev:1인 쪽(MicroMonsta2 전용)은 신스별 사용법에서만 보여요
 const CH_MAIN=CH_ALL.map(c=>({...c,s:c.s.filter(s=>!s.dev)})).filter(c=>c.s.length);
 const MML=CH_ALL.map(c=>({n:c.n==='시작'?'기본 조작':c.n,g:'MicroMonsta2 · 요약과 합주 세팅',s:c.s.filter(s=>s.dev).map(s=>({t:s.t,k:s.k,h:(s.h||'')+(s.m||''),c:s.c}))})).filter(c=>c.s.length).concat(SHEET_MM2);
-const VTL=CH_ALL.map(c=>({n:c.n,g:'Vital · 실습 따라 하기',f:c.f,s:c.s.filter(s=>s.v&&!s.dev&&!s.nv).map(s=>({t:s.t,k:s.k&&'원리: '+s.k,h:s.v,f:s.f}))})).filter(c=>c.s.length).concat(SHEET_VT);
+const VTL=CH_ALL.map(c=>({n:c.n,g:'Vital · 기본기 수련 따라 하기',f:c.f,s:c.s.filter(s=>s.v&&!s.dev&&!s.nv).map(s=>({t:s.t,k:s.k&&'원리: '+s.k,h:s.v,f:s.f}))})).filter(c=>c.s.length).concat(SHEET_VT);
 // ---------- 화면 ----------
 let CH=CH_MAIN,ci=0,si=0,tab='m',qa=null,streak=0,ST={},mode='lab',usedAns=false;
 try{ST=JSON.parse(localStorage.getItem('synthlab'))||{};ci=ST.ci||0;si=ST.si||0;tab=ST.tab||'m'}catch(e){}
@@ -294,7 +294,7 @@ function render(fresh){
  const ck=st.c&&!read?`<section class="chk"><h3>확인</h3>${st.c.map((x,k)=>`<label><input type="checkbox" id="ck${k}" data-ck="${PX()}${ci}.${si}.${k}" ${ST.ck[PX()+ci+'.'+si+'.'+k]?'checked':''}><span>${x}</span></label>`).join('')}</section>`:'';
  let lab='';
  if(st.lab){
-  if(read&&SOUND_ONLY[st.lab])lab='<p class="note box">이 부분은 소리를 들어야 하는 실습이에요. 실습 모드에서 해보세요.</p>';
+  if(read&&SOUND_ONLY[st.lab])lab='<p class="note box">이 부분은 소리를 들어야 하는 실습이에요. 기본기 수련에서 해보세요.</p>';
   else lab=`<section class="lab"><h3>${read?'그림으로 보기 — 소리 없이 움직여볼 수 있어요':'해보기 — 건반을 치거나 "음 유지"를 켜고 움직여보세요'}</h3>${LAB[st.lab](st)}<div class="row"><button class="ghost" data-reset>처음 ${read?'그림으':'소리'}로 되돌리기</button></div></section>`}
  const key=st.k?`<p class="key"><b>핵심</b> ${st.k}</p>`:'';
  // 장 끝 복습: 그 장의 핵심 모음(요약 카드)과 객관식 문제. 소리 없이도 풀 수 있어요
@@ -302,7 +302,7 @@ function render(fresh){
  const rq=st.rq?`<section class="rqs"><h3>복습 문제</h3>${st.rq.map((q,i)=>`<div class="rq"><p>${i+1}. ${q.q}</p><div class="row">${q.o.map((o,j)=>`<button data-rq="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="why" aria-live="polite"></p></div>`).join('')}</section>`:'';
  // 글 / 실습 / 기기 안내 세 덩어리. 넓은 화면(폴드 펼침, PC)에서는 글 옆에 실습이 나란히 놓여요
  $('#art').className=lab.startsWith('<section')?'two':'';
- $('#art').innerHTML=`<div class="txt"><p class="crumb">${mm?ch.g+' · '+ch.n:(read?'읽기 모드':'실습 모드')+' · '+ci+'장 · '+ch.n} · ${si+1}/${ch.s.length}</p>${mini(st.f||ch.f)}<h2>${st.t}</h2>${mm?key:''}${st.h||''}${mm?'':key}${sum}${rq}${lab.startsWith('<section')?'':lab}</div>${lab.startsWith('<section')?lab:''}${how||ck?`<div class="aft">${how}${ck}</div>`:''}`;
+ $('#art').innerHTML=`<div class="txt"><p class="crumb">${mm?ch.g+' · '+ch.n:(read?'복습':'기본기 수련')+' · '+ci+'장 · '+ch.n} · ${si+1}/${ch.s.length}</p>${mini(st.f||ch.f)}<h2>${st.t}</h2>${mm?key:''}${st.h||''}${mm?'':key}${sum}${rq}${lab.startsWith('<section')?'':lab}</div>${lab.startsWith('<section')?lab:''}${how||ck?`<div class="aft">${how}${ck}</div>`:''}`;
  let n=0,tot=0;CH.forEach((c,i)=>c.s.forEach((s,j)=>{tot++;if(i<ci||(i===ci&&j<=si))n++}));
  $('#bar i').style.width=n/tot*100+'%';
  $('#prev').disabled=ci===0&&si===0;$('#next').textContent=si<ch.s.length-1?'다음 →':ci<CH.length-1?'다음 장 →':'끝';$('#next').disabled=ci===CH.length-1&&si===ch.s.length-1;
@@ -326,7 +326,7 @@ function sync(){
 }
 function go(d){const ch=CH[ci];if(d>0){if(si<ch.s.length-1)si++;else if(ci<CH.length-1){ci++;si=0}else return}else{if(si>0)si--;else if(ci>0){ci--;si=CH[ci].s.length-1}else return}render(true)}
 const check=k=>{const key=PX()+ci+'.'+si+'.'+k;if(ST.ck[key])return;ST.ck[key]=true;save();const el=$('#ck'+k);if(el)el.checked=true;$('#chips').children[ci].classList.toggle('dn',chDone(ci))};
-// 시작 메뉴: 실습 모드 / 읽기 모드
+// 시작 메뉴: 기본기 수련 / 복습
 function setMode(m){
  save();mode=m;ST.last=m;allOff();document.body.dataset.mode=m;$('#start').hidden=true;
  CH=GUIDE[m]?GUIDE[m][1]:CH_MAIN;ci=ST[PX()+'ci']||0;si=ST[PX()+'si']||0;if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
@@ -339,10 +339,10 @@ const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신�
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.'],
  ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표.']]},
  {id:'vital',n:'Vital',d:'무료로 쓸 수 있는 소프트웨어 신스',g:[
- ['vt','실습 따라 하기','실습 모드에서 배운 내용을 Vital 화면에서 하나씩 해보는 법과 자리표.']]}];
+ ['vt','기본기 수련 따라 하기','기본기 수련에서 배운 내용을 Vital 화면에서 하나씩 해보는 법과 자리표.']]}];
 // 메뉴는 세 단계(처음 → 모듈 고르기 → 안내 고르기)이고, 단계마다 브라우저 기록을 하나씩 쌓아요.
 // 그래서 휴대폰의 뒤로 가기(제스처·버튼)가 사이트를 나가지 않고 한 단계 위로 올라가요.
-const MNAME={lab:'실습 모드',read:'읽기 모드',tone:'음색 도감'};MODULES.forEach(M=>M.g.forEach(x=>MNAME[x[0]]=M.n+' · '+x[1]));
+const MNAME={lab:'기본기 수련',read:'복습',tone:'음색 도감'};MODULES.forEach(M=>M.g.forEach(x=>MNAME[x[0]]=M.n+' · '+x[1]));
 const where=m=>{const g=GUIDE[m],x=g?g[0]:'',L=g?g[1]:CH_MAIN,a=ST[x+'ci']||0,b=ST[x+'si']||0;return (a||b)&&L[a]&&L[a].s[b]?`<em>이어서 · ${g?a+1+'. ':a+'장 '}${L[a].n} · ${L[a].s[b].t}</em>`:''};
 const card=(attr,t,d,m)=>`<button ${attr}${m&&ST.last===m?' class="last"':''}><b>${t}${m&&ST.last===m?'<i>마지막으로 본 곳</i>':''}</b>${d?`<span>${d}</span>`:""}${m?where(m):''}</button>`;
 function menu(view){
@@ -354,8 +354,8 @@ function menu(view){
  :view==='mods'?`<h2>신스별 사용법</h2>
  ${MODULES.map(x=>card(`data-menu="${x.id}"`,x.n,x.d+'. '+x.g.map(y=>y[1]).join(' / '))).join('')}`
  :`<h2>신스 도조</h2><p>신디사이저를 단계별로 배우는 곳</p>
- ${card('data-mode="lab"','실습 모드','','lab')}
- ${card('data-mode="read"','읽기 모드','','read')}
+ <button data-mode="lab" class="hero${ST.last==='lab'?' last':''}"><small>처음이라면 여기부터</small><b>기본기 수련</b><span>소리를 직접 만지며 원리를 익히는 가장 중요한 기초</span>${where('lab')}</button>
+ ${card('data-mode="read"','복습','','read')}
  <button data-menu="mods"${inMod(ST.last)?' class="last"':''}><b>신스별 사용법${inMod(ST.last)?'<i>마지막으로 본 곳</i>':''}</b><span>${MODULES.map(x=>x.n).join('<br>')}</span></button>
  ${card('data-mode="tone"','음색 도감','Brass, Pad, Lead, Strings처럼 프리셋에 흔히 붙는 음색 이름의 뜻, 느낌, 역사, 만드는 법을 모았어요. 왜 Synth가 붙는지도요.','tone')}
  <button data-gloss><b>용어 사전</b><span>강의 글에서 점선 밑줄이 있는 단어를 눌러도 풀이를 볼 수 있어요.</span></button>`)+`</div>`;
@@ -376,7 +376,7 @@ let pend=null,qOpen=null; // 창을 닫는 기록 이동이 끝난 뒤에 갈 �
 function openQ(){
  const it=(m,t)=>`<button data-go="${m}"${m===mode?' class="cur" aria-current="page"':''}><b>${t}${m===mode?'<i>지금 여기</i>':''}</b>${m===mode?'':where(m)}</button>`;
  $('#quick').innerHTML=`<div class="qp" role="dialog" aria-modal="true" aria-label="메뉴"><div class="qh"><b>어디로 갈까요?</b><button data-qclose aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
- ${it('lab','실습 모드')}${it('read','읽기 모드')}
+ ${it('lab','기본기 수련')}${it('read','복습')}
  <p class="qg">신스별 사용법</p>${MODULES.map(M=>{const cur=M.g.some(x=>x[0]===mode),op=qOpen===M.id||(qOpen==null&&cur);return `<button data-qmod="${M.id}" class="qm${cur?' cur':''}" aria-expanded="${op}"><b>${M.n}${cur?'<i>지금 여기</i>':''}</b><span class="chev" aria-hidden="true">${op?'▴':'▾'}</span></button>${op?`<div class="qsub">${M.g.map(x=>it(x[0],x[1])).join('')}${M.tool?`<a class="go" href="${M.tool[0]}"><b>${M.tool[1]}</b><span>PC Chrome + USB</span></a>`:''}</div>`:''}`}).join('')}
  ${it('tone','음색 도감 (Brass, Pad…)')}
  <button data-gloss><b>용어 사전</b></button>
@@ -480,7 +480,7 @@ function capture(w,ms){if(!an)return;CAPS[w]=new Uint8Array(an.frequencyBinCount
 const colors=()=>{const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();COL={acc:g('--acc'),dim:g('--dim'),line:g('--line'),warm:g('--warm'),ok:g('--ok')}};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>COL=null);
 function cx(id){const c=document.getElementById(id);if(!c)return null;const d=devicePixelRatio||1,w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(!w||!h)return null;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.clearRect(0,0,w,h);return[g,w,h,d,c]}
-// 소리가 안 날 때(읽기 모드 포함) 보여줄 계산한 그림: 가운데 도(C4) 한 음의 배음을 필터에 통과시킨 것
+// 소리가 안 날 때(복습 포함) 보여줄 계산한 그림: 가운데 도(C4) 한 음의 배음을 필터에 통과시킨 것
 const HARM={sine:n=>n===1?1:0,sawtooth:n=>(n%2?1:-1)*2/Math.PI/n,square:n=>n%2?4/Math.PI/n:0,triangle:n=>n%2?(n%4===1?1:-1)*8/Math.PI**2/n/n:0};
 function calcIdeal(Q){
  const key=[Q.w1,Q.w2,Q.o2,Q.fine,Q.tune,Q.ft,Q.cut,Q.res].join();if(key===idealKey)return ideal;idealKey=key;
