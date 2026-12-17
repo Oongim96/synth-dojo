@@ -348,7 +348,6 @@ function menu(view){
  ${card('data-mode="read"','읽기 모드','','read')}
  <button data-menu="mods"${inMod(ST.last)?' class="last"':''}><b>모듈별 조작법${inMod(ST.last)?'<i>마지막으로 본 곳</i>':''}</b><span>${MODULES.map(x=>x.n).join('<br>')}</span></button>
  ${card('data-mode="tone"','음색 도감','Brass, Pad, Lead, Strings처럼 프리셋에 흔히 붙는 음색 이름의 뜻, 느낌, 역사, 만드는 법을 모았어요. 왜 Synth가 붙는지도요.','tone')}
- <a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>PC Chrome + USB 연결</span></a>
  <button data-gloss><b>용어 사전</b><span>강의 글에서 점선 밑줄이 있는 말의 풀이 모음.</span></button>`)+`</div>`;
  $('#start').hidden=false;$('#start').scrollTop=0;const f=$('#start .last')||$('#start .sheet>button');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true});
 }
