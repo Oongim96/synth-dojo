@@ -358,7 +358,7 @@ function menu(view){
  ${card('data-mode="read"','읽기 모드','','read')}
  <button data-menu="mods"${inMod(ST.last)?' class="last"':''}><b>신스별 사용법${inMod(ST.last)?'<i>마지막으로 본 곳</i>':''}</b><span>${MODULES.map(x=>x.n).join('<br>')}</span></button>
  ${card('data-mode="tone"','음색 도감','Brass, Pad, Lead, Strings처럼 프리셋에 흔히 붙는 음색 이름의 뜻, 느낌, 역사, 만드는 법을 모았어요. 왜 Synth가 붙는지도요.','tone')}
- <button data-gloss><b>용어 사전</b><span>강의 글에서 점선 밑줄이 있는 말의 풀이 모음.</span></button>`)+`</div>`;
+ <button data-gloss><b>용어 사전</b><span>강의 글에서 점선 밑줄이 있는 단어를 눌러도 풀이를 볼 수 있어요.</span></button>`)+`</div>`;
  $('#start').hidden=false;$('#start').scrollTop=0;const f=$('#start .last')||$('#start .sheet>button');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true});
 }
 // 화면 상태 하나를 보여줘요: {v:'top'|'mods'|모듈 id} 는 메뉴, {v:'app',m:모드} 는 공부 화면
