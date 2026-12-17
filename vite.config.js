@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: '신스 배우기 실습장',
-        short_name: '신스 배우기',
+        name: '신스 도조',
+        short_name: '신스 도조',
         description: '신디사이저 기초를 한 장씩 넘기며 배우는 한국어 실습 앱',
         lang: 'ko',
         theme_color: '#5a3fd0',

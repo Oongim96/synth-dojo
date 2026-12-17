@@ -184,3 +184,8 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
  main{padding-top:8px}h2{font-size:21px}
 }
 @media (max-height:520px){#kb{height:60px}canvas{height:76px}.mini{display:none}}
+.qas,.mixup{display:grid;gap:8px;margin:14px 0}.qas h3,.mixup h3{margin:0}
+.qa{border:1px solid var(--line);border-radius:10px;background:var(--card)}.qa summary{cursor:pointer;padding:10px 12px;font-weight:600;min-height:44px}.qa p{margin:0;padding:0 12px 12px;color:var(--ok);font-weight:600}
+.mixup div{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:8px;padding:8px 12px;display:grid;gap:2px}.mixup span{color:var(--dim)}
+.adg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.adg .fig{margin:4px 0}
+.ft3{grid-template-columns:repeat(3,1fr)}.ft3 div{display:grid;justify-items:center;text-align:center}.ft3 span{font-size:.85em;color:var(--dim)}
