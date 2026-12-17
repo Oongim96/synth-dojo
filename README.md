@@ -23,6 +23,7 @@ npm run build    # dist/ 에 배포용 파일 생성
 - `src/mm2.js` MM2 본체 조작·MonstaGuru 에디터 안내 내용과 SVG 그림(앞면 배치, LCD, 에디터 화면)
 - `src/vital.js` 강의의 "Vital에서는" 안내와 Vital 화면 그림(Vital 공개 소스의 화면 배치 코드를 따라 직접 그린 SVG)
 - `src/glossary.js` 용어 사전(본문에서 점선 밑줄로 표시되고 누르면 풀이가 뜸)과 센트·맥놀이 그림
+- `src/tones.js` 음색 도감: Pad, Brass, Lead처럼 프리셋에 흔히 붙는 음색 이름의 뜻, 느낌, 역사, 만드는 법
 - `src/style.css` 스타일
 - `public/mm2-editor/index.html` 커스텀 비주얼 MM2 에디터(Web MIDI·SysEx, PC Chrome + MM2 USB). 사이트의 `/mm2-editor/`에서 따로 열립니다.
 - `vite.config.js` Vite + PWA 설정 (`base: '/synth-dojo/'`)

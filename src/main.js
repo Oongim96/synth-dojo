@@ -2,6 +2,7 @@ import "./style.css";
 import {MMH,MME,panel,lcd,waves,figSup,figWT,figFM} from "./mm2.js";
 import {VT} from "./vital.js";
 import {GL,figCent,figBeat} from "./glossary.js";
+import {TONES} from "./tones.js";
 
 {
 const $=s=>document.querySelector(s);
@@ -270,7 +271,7 @@ try{ST=JSON.parse(localStorage.getItem('synthlab'))||{};ci=ST.ci||0;si=ST.si||0;
 ST.ck=ST.ck||{};
 if(!ST.ver){const n={};for(const k in ST.ck){const m=k.match(/^2\.(\d+)\.(\d+)$/);n[m?'2.'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.ci===2&&ST.si!=null){ST.si++;si=ST.si}ST.ver=2}
 if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
-const GUIDE={mm2:['h',MMH],mg:['g',MME]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
+const GUIDE={mm2:['h',MMH],mg:['g',MME],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
 const save=()=>{const x=PX();ST[x+'ci']=ci;ST[x+'si']=si;ST.tab=tab;try{localStorage.setItem('synthlab',JSON.stringify(ST))}catch(e){}};
 const chDone=i=>CH[i].s.every((s,j)=>(s.c||[]).every((_,k)=>ST.ck[PX()+i+'.'+j+'.'+k]));
@@ -325,12 +326,12 @@ function setMode(m){
  buildKb();render(true);
 }
 // 모듈별 조작법: 모듈을 고르고, 그 모듈의 안내(본체 / 에디터)를 골라요. 모듈이 늘면 여기에 한 줄씩 추가해요
-const MODULES=[{id:'mm2',n:'MM2',d:'Audiothingies MicroMonsta 2',g:[
+const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신스 모듈',tool:['mm2-editor/index.html','커스텀 비주얼 에디터','음색을 그래프로 보면서 고치는 직접 만든 에디터. PC Chrome + USB 연결'],g:[
  ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.'],
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.']]}];
 // 메뉴는 세 단계(처음 → 모듈 고르기 → 안내 고르기)이고, 단계마다 브라우저 기록을 하나씩 쌓아요.
 // 그래서 휴대폰의 뒤로 가기(제스처·버튼)가 사이트를 나가지 않고 한 단계 위로 올라가요.
-const MNAME={lab:'실습 모드',read:'읽기 모드'};MODULES.forEach(M=>M.g.forEach(x=>MNAME[x[0]]=M.n+' · '+x[1]));
+const MNAME={lab:'실습 모드',read:'읽기 모드',tone:'음색 도감'};MODULES.forEach(M=>M.g.forEach(x=>MNAME[x[0]]=M.n+' · '+x[1]));
 const where=m=>{const g=GUIDE[m],x=g?g[0]:'',L=g?g[1]:CH_MAIN,a=ST[x+'ci']||0,b=ST[x+'si']||0;return (a||b)&&L[a]&&L[a].s[b]?`<em>이어서 · ${g?a+1+'. ':a+'장 '}${L[a].n} · ${L[a].s[b].t}</em>`:''};
 const card=(attr,t,d,m)=>`<button ${attr}${m&&ST.last===m?' class="last"':''}><b>${t}${m&&ST.last===m?'<i>마지막으로 본 곳</i>':''}</b><span>${d}</span>${m?where(m):''}</button>`;
 function menu(view){
@@ -338,13 +339,14 @@ function menu(view){
  const path=[['top','처음']].concat(M||view==='mods'?[['mods','모듈별 조작법']]:[],M?[[M.id,M.n]]:[]);
  const head=path.length>1?`<div class="mhead"><button class="back" data-back aria-label="한 단계 뒤로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav aria-label="현재 위치">${path.map((x,i)=>i<path.length-1?`<button data-up="${path.length-1-i}">${x[1]}</button><i>›</i>`:`<b>${x[1]}</b>`).join('')}</nav></div>`:'';
  $('#start').innerHTML=`<div class="sheet">${head}`+(M?`<h2>${M.n} 조작법</h2><p>${M.d}. 어떤 방법으로 다룰까요?</p>
- ${M.g.map(x=>card(`data-mode="${x[0]}"`,x[1],x[2],x[0])).join('')}`
+ ${M.g.map(x=>card(`data-mode="${x[0]}"`,x[1],x[2],x[0])).join('')}${M.tool?`<a class="go" href="${M.tool[0]}"><b>${M.tool[1]}</b><span>${M.tool[2]}</span></a>`:''}`
  :view==='mods'?`<h2>모듈별 조작법</h2><p>어떤 모듈을 볼까요?</p>
  ${MODULES.map(x=>card(`data-menu="${x.id}"`,x.n,x.d+'. '+x.g.map(y=>y[1]).join(' / '))).join('')}`
  :`<h2>신스 배우기</h2><p>어떻게 공부할까요? 왼쪽 위 <b>☰ 메뉴</b>를 누르면 어디서든 바로 옮겨 갈 수 있어요.</p>
  ${card('data-mode="lab"','실습 모드','소리를 내면서 건반과 슬라이더를 직접 만져요. 집이나 이어폰이 있을 때.','lab')}
  ${card('data-mode="read"','읽기 모드','소리 없이 글과 그림으로 이론만 읽어요. 지하철이나 야외에서. 글자가 크고 건반이 없어요. 장 끝에 요약 카드와 복습 문제가 있어요.','read')}
  <button data-menu="mods"${inMod(ST.last)?' class="last"':''}><b>모듈별 조작법${inMod(ST.last)?'<i>마지막으로 본 곳</i>':''}</b><span>갖고 있는 신스 모듈의 조작법을 그림으로 한 단계씩 배워요. 지금은 ${MODULES.map(x=>x.n).join(', ')}.</span></button>
+ ${card('data-mode="tone"','음색 도감','Brass, Pad, Lead, Strings처럼 프리셋에 흔히 붙는 음색 이름의 뜻, 느낌, 역사, 만드는 법을 모았어요. 왜 Synth가 붙는지도요.','tone')}
  <a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>MM2 음색을 그래프로 보면서 고치는 직접 만든 에디터를 열어요. PC Chrome에서 MM2를 USB로 연결했을 때 쓰세요. 휴대폰에서는 MIDI 연결이 안 될 수 있어요.</span></a>
  <button data-gloss><b>용어 사전</b><span>센트, 디튠, 배음처럼 모르는 말을 찾아봐요. 강의 글에서 점선 밑줄이 있는 말을 눌러도 풀이가 떠요.</span></button>`)+`</div>`;
  $('#start').hidden=false;$('#start').scrollTop=0;const f=$('#start .last')||$('#start .sheet>button');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true});
@@ -360,13 +362,13 @@ const parentOf=s=>{if(!s||s.v==='top')return {v:'top'};if(s.v==='app'){const M=M
 document.body.insertAdjacentHTML('beforeend','<div id="quick" hidden></div><div id="gtip" hidden role="status"></div>');
 document.addEventListener('click',e=>{const g=e.target.closest('.gl');if(g){e.preventDefault();return tip(g.dataset.g,g)}const a=e.target.closest('[data-gall]');if(a){$('#gtip').hidden=true;return goG(a.dataset.gall)}if(e.target.closest('[data-gx]')||!e.target.closest('#gtip'))$('#gtip').hidden=true});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gl')){e.preventDefault();tip(e.target.dataset.g,e.target)}});
-let pend=null; // 창을 닫는 기록 이동이 끝난 뒤에 갈 곳
+let pend=null,qOpen=null; // 창을 닫는 기록 이동이 끝난 뒤에 갈 곳
 function openQ(){
  const it=(m,t)=>`<button data-go="${m}"${m===mode?' class="cur" aria-current="page"':''}><b>${t}${m===mode?'<i>지금 여기</i>':''}</b>${m===mode?'':where(m)}</button>`;
  $('#quick').innerHTML=`<div class="qp" role="dialog" aria-modal="true" aria-label="메뉴"><div class="qh"><b>어디로 갈까요?</b><button data-qclose aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
  ${it('lab','실습 모드')}${it('read','읽기 모드')}
- <p class="qg">모듈별 조작법</p>${MODULES.map(M=>M.g.map(x=>it(x[0],M.n+' · '+x[1])).join('')).join('')}
- <p class="qg">도구</p><a class="go" href="mm2-editor/index.html"><b>커스텀 비주얼 MM2 에디터</b><span>PC Chrome + MM2 USB</span></a>
+ <p class="qg">모듈별 조작법</p>${MODULES.map(M=>{const cur=M.g.some(x=>x[0]===mode),op=qOpen===M.id||(qOpen==null&&cur);return `<button data-qmod="${M.id}" class="qm${cur?' cur':''}" aria-expanded="${op}"><b>${M.n}${cur?'<i>지금 여기</i>':''}</b><span class="chev" aria-hidden="true">${op?'▴':'▾'}</span></button>${op?`<div class="qsub">${M.g.map(x=>it(x[0],x[1])).join('')}${M.tool?`<a class="go" href="${M.tool[0]}"><b>${M.tool[1]}</b><span>PC Chrome + USB</span></a>`:''}</div>`:''}`}).join('')}
+ ${it('tone','음색 도감 (Brass, Pad…)')}
  <button data-gloss><b>용어 사전</b><span>센트, 디튠, 배음처럼 모르는 말 찾기</span></button>
  <button data-go="top" class="home">처음 화면으로</button></div>`;
  $('#quick').hidden=false;
@@ -378,8 +380,8 @@ function openG(focus){
  const f=focus&&$('#g_'+focus);if(f){f.classList.add('cur');f.scrollIntoView({block:'center'})}
 }
 const goG=k=>{const c=history.state||{v:'top'};history.pushState({...c,q:0,g:1,gk:k||'',k:1},'');openG(k)};
-function closeQ(){$('#quick').hidden=true;$('#quick').innerHTML=''}
-$('#quick').onclick=e=>{if(e.target.closest('[data-gloss]')){const c=history.state;history.replaceState({...c,q:0,g:1,gk:''},'');return openG()}const g=e.target.closest('[data-go]');
+function closeQ(){qOpen=null;$('#quick').hidden=true;$('#quick').innerHTML=''}
+$('#quick').onclick=e=>{if(e.target.closest('[data-gloss]')){const c=history.state;history.replaceState({...c,q:0,g:1,gk:''},'');return openG()}const qm=e.target.closest('[data-qmod]');if(qm){const M=MODULES.find(x=>x.id===qm.dataset.qmod),op=qm.getAttribute('aria-expanded')==='true';qOpen=op?'':M.id;return openQ()}const g=e.target.closest('[data-go]');
  if(g){if(g.dataset.go===mode)return history.back();pend=g.dataset.go;return history.back()}
  if(e.target.closest('[data-qclose]')||e.target===$('#quick'))history.back()};
 addEventListener('popstate',e=>{
