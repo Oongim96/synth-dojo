@@ -4,6 +4,7 @@ import {VT} from "./vital.js";
 import {GL,figCent,figBeat} from "./glossary.js";
 import {TONES} from "./tones.js";
 import {CH_READ,SHEET_MM2,SHEET_VT} from "./review.js";
+import {SONGS_MM2} from "./songs.js";
 
 {
 const $=s=>document.querySelector(s);
@@ -270,7 +271,7 @@ const CH_ALL=[
 ]}];
 // 교재(기본기 수련)는 특정 기기 전용 쪽 없이 보편적으로. dev:1인 쪽(MicroMonsta2 전용)은 신스별 사용법에서만 보여요
 const CH_MAIN=CH_ALL.map(c=>({...c,s:c.s.filter(s=>!s.dev)})).filter(c=>c.s.length);
-const MML=CH_ALL.map(c=>({n:c.n==='시작'?'기본 조작':c.n,g:'MicroMonsta2 · 요약과 합주 세팅',s:c.s.filter(s=>s.dev).map(s=>({t:s.t,k:s.k,h:(s.h||'')+(s.m||''),c:s.c}))})).filter(c=>c.s.length).concat(SHEET_MM2);
+const MML=CH_ALL.map(c=>({n:c.n==='시작'?'기본 조작':c.n,g:'MicroMonsta2 · 요약과 합주 세팅',s:c.s.filter(s=>s.dev).map(s=>({t:s.t,k:s.k,h:(s.h||'')+(s.m||''),c:s.c}))})).filter(c=>c.s.length).concat(SHEET_MM2,SONGS_MM2);
 const VTL=CH_ALL.map(c=>({n:c.n,g:'Vital · 기본기 수련 따라 하기',f:c.f,s:c.s.filter(s=>s.v&&!s.dev&&!s.nv).map(s=>({t:s.t,k:s.k&&'원리: '+s.k,h:s.v,f:s.f}))})).filter(c=>c.s.length).concat(SHEET_VT);
 // ---------- 화면 ----------
 let CH=CH_MAIN,ci=0,si=0,tab='m',qa=null,streak=0,ST={},mode='lab',usedAns=false;
@@ -337,7 +338,7 @@ function setMode(m){
 const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신스 모듈',tool:['mm2-editor/index.html','커스텀 비주얼 에디터','음색을 그래프로 보면서 고치는 직접 만든 에디터. PC Chrome + USB 연결'],g:[
  ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.'],
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.'],
- ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표.']]},
+ ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표, 곡별 음색.']]},
  {id:'vital',n:'Vital',d:'무료로 쓸 수 있는 소프트웨어 신스',g:[
  ['vt','기본기 수련 따라 하기','기본기 수련에서 배운 내용을 Vital 화면에서 하나씩 해보는 법과 자리표.']]}];
 // 메뉴는 세 단계(처음 → 모듈 고르기 → 안내 고르기)이고, 단계마다 브라우저 기록을 하나씩 쌓아요.

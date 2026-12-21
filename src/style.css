@@ -194,3 +194,5 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
 .sheet>button.hero small{font-size:13px;font-weight:700;letter-spacing:.02em}.sheet>button.hero::after{color:var(--acc-ink);font-size:30px}
 .sheet>button.hero em{color:var(--acc-ink)}.sheet>button.hero.last{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
 @media (max-height:760px){.sheet>button.hero{padding:14px 44px 14px 16px}.sheet>button.hero b{font-size:22px}}
+
+.patch li{margin:0 0 10px}.patch small{color:var(--dim);margin-left:4px}.patch div{font-weight:600;margin:2px 0}.patch .note{margin:0}
