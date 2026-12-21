@@ -1,3 +1,4 @@
+import { mged } from './mged.js';
 // MM2 본체 조작 / MonstaGuru 에디터 안내: 내용과 그림
 // 본체: 공식 매뉴얼 v3.1(펌웨어 3.1.0)과 공식 제품 사진 기준. 에디터: monstaguru.com 3.0 화면과 안내문 기준.
 // 그림은 실제 배치를 보고 직접 그린 SVG예요. 제조사·제작자의 이미지 파일은 쓰지 않아요.
@@ -58,11 +59,10 @@ const EDS = [['PROGRAM', 0, 24, 129, 56], ['OSCILLATOR 1', 133, 24, 151, 56], ['
   ['ENVELOPE 1', 0, 301, 138, 56], ['ENVELOPE 2', 142, 301, 138, 56], ['ENVELOPE 3', 284, 301, 138, 56], ['OPERATORS', 426, 301, 167, 104],
   ['LFO 1', 0, 360, 138, 45], ['LFO 2', 142, 360, 138, 45], ['LFO 3', 284, 360, 138, 45],
   ['ARPEGGIATOR', 0, 408, 356, 100], ['SCALE & CHORDS', 359, 408, 234, 100]];
+// 에디터 전체 화면. 실제 화면에서 잰 컨트롤을 그대로 그리고(mged), hi에 든 섹션에 하늘색 테두리를 쳐요. 'OSCILLATOR'처럼 앞부분만 쓰면 그 이름으로 시작하는 섹션 전부예요.
 export function edmap(hi = [], cap = '') {
-  let s = `<svg viewBox="-6 -6 605 520" role="img" aria-label="MonstaGuru 에디터 화면 구성"><rect x="-6" y="-6" width="605" height="520" fill="#232527"/><text x="0" y="13" font-size="15" font-weight="700" fill="${OR}" font-style="italic">MonstaGuru</text><text x="106" y="13" font-size="10" fill="${PT}">MICROMONSTA 2 EDITOR 3.0</text>`;
-  s += `<rect x="496" y="1" width="14" height="14" fill="${hi.includes('AB') ? HI : OR}"/><text x="503" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#111">A</text><rect x="514" y="1" width="14" height="14" fill="#111" stroke="${hi.includes('AB') ? HI : '#555'}"/><text x="521" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="${PT}">B</text><text x="540" y="12" font-size="9" fill="${hi.includes('LIB') ? HI : PT}" font-weight="${hi.includes('LIB') ? 700 : 400}">Librarian</text><circle cx="588" cy="8" r="5.5" fill="none" stroke="${hi.includes('GEAR') ? HI : PT}" stroke-width="${hi.includes('GEAR') ? 3 : 1.5}"/><circle cx="588" cy="8" r="1.6" fill="${hi.includes('GEAR') ? HI : PT}"/>`;
-  EDS.forEach(e => { const [n, x, y, w, h] = e, on = hi.some(k => n.startsWith(k)); s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#111315" stroke="${on ? HI : 'none'}" stroke-width="3"/><rect x="${x}" y="${y}" width="${w}" height="7" fill="${OR}"/><rect x="${x + w / 2 - n.length * 3.3 - 3}" y="${y - 1}" width="${n.length * 6.6 + 6}" height="9" fill="#232527"/><text x="${x + w / 2}" y="${y + 7}" text-anchor="middle" font-size="${w < 100 ? 8 : 9.5}" font-weight="700" fill="${on ? HI : OR}">${esc(n)}</text>`; });
-  return `<figure class="fig wide">${s}</svg><figcaption>${cap ? cap + ' · ' : ''}MonstaGuru 에디터 3.0의 화면 구성 (섹션 위치는 실제 화면과 같아요)</figcaption></figure>`;
+  const mark = []; hi.forEach(k => { if (['AB', 'LIB', 'GEAR'].includes(k)) mark.push(k); else EDS.forEach(e => { if (e[0].startsWith(k)) mark.push(e[0]); }); });
+  return mged({}, null, (cap ? cap + ' · ' : '') + 'MonstaGuru 에디터 3.0 화면 (컨트롤 위치와 이름은 실제 화면에서 잰 것)', mark);
 }
 // 섹션 하나를 크게 그리기. rows: ['btns',[..]] ['sel','값','이름표'] ['knobs',[..]] ['head','제목'] ['chk','이름'] ['field','값'] ['cols',[[비율,rows],..]]
 function draw(rows, x, y, w, hi) {

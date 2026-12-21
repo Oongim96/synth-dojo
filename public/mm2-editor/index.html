@@ -431,6 +431,13 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(kd.has(k)){note(kd.g
  addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const n=+e.key;if(n>=1&&n<=T.length)show(T[n-1][0])});
  {const ks=$('kA').querySelectorAll('.knob');$('kV').append(ks[2],ks[3])}
  $('oD').onclick=()=>{OCT=Math.max(0,OCT-1);dirty=true};$('oU').onclick=()=>{OCT=Math.min(8,OCT+1);dirty=true};}
+// ---------- 곡별 음색 쪽에서 넘어온 값 미리 넣기 ----------
+// 주소 뒤 #syx=파일이름&set=키:값,키:값&name=이름 을 읽어요. syx는 ../mm2-presets/ 안의 파일, set은 이 에디터 안의 값(3.0 번호) 그대로예요.
+(async()=>{const q=new URLSearchParams(location.hash.slice(1)),f=q.get('syx'),st=q.get('set'),nm=q.get('name');if(!f&&!st)return;
+ if(f){if(!/^[A-Za-z0-9-]+$/.test(f))return;try{const r=await fetch('../mm2-presets/'+f+'.syx');if(!r.ok)throw 0;if(!parse(new Uint8Array(await r.arrayBuffer())))throw 0}catch(e){return stat('프리셋 파일 '+esc(f)+'.syx를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')}}else init();
+ (st||'').split(',').forEach(a=>{const [k,v]=a.split(':'),c=P[k];if(c&&/^\d+$/.test(v||''))S[k]=Math.max(c.mn,Math.min(c.mx,+v))});
+ if(nm){const t=(nm.toUpperCase().replace(/[^\x20-\x7A]/g,'')+'        ').slice(0,8);for(let i=0;i<8;i++)S['n'+i]=t.charCodeAt(i)}
+ refresh();stat('<b>'+esc(nameStr())+'</b> 값을 화면에 넣어 뒀어요. 아직 MM2로 보낸 건 아니에요. <b>MIDI 연결</b>을 누르고 MM2를 고른 다음 <b>전체 보내기</b>를 누르세요. MM2에 남기려면 본체에서 저장해야 해요.')})();
 // 루프
 const ro=new ResizeObserver(()=>dirty=true);document.querySelectorAll('canvas').forEach(c=>ro.observe(c));
 function loop(){requestAnimationFrame(loop);flush();if(!dirty)return;dirty=false;[1,2,3].forEach(drawOsc);drawF();drawE();drawL();drawK();drawS()}
