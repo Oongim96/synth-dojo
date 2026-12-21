@@ -196,3 +196,5 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
 @media (max-height:760px){.sheet>button.hero{padding:14px 44px 14px 16px}.sheet>button.hero b{font-size:22px}}
 
 .patch li{margin:0 0 10px}.patch small{color:var(--dim);margin-left:4px}.patch div{font-weight:600;margin:2px 0}.patch .note{margin:0}
+a.dl{display:inline-block;padding:9px 14px;border-radius:10px;border:1.5px solid var(--acc);color:var(--acc);font-weight:700;text-decoration:none}
+#art h2{word-break:keep-all}

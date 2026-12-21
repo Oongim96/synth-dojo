@@ -18,8 +18,72 @@ ${edmap(['PROGRAM'], '시작과 끝은 PROGRAM 섹션')}
 <li><b>컴퓨터에도 저장:</b> 에디터 PROGRAM의 <b>SAVE</b>로 파일을 남겨요.</li>
 <li><b>합주용으로 묶기:</b> 한 곡에서 음색 두 개를 쓰면 "합주 세팅"의 스플릿 쪽대로 콤비에 넣어요.</li></ol>
 ${panel({ A: '길게', E4: '저장 칸', YES: '확정' }, '5번: 본체에서 저장. 고른 칸은 덮어써져요')}
+<h3>프리셋 파일(.syx)이 있는 곡은</h3>
+<p>곡 쪽에 프리셋 파일이 있으면 값을 손으로 넣지 않고 파일을 불러와도 돼요. 불러온 소리도 "지금 편집 중인 소리"라서 5번처럼 본체에서 저장해야 칸에 남아요.</p>
+<ol><li>곡 쪽의 파일 버튼을 눌러 컴퓨터에 내려받아요.</li><li>MonstaGuru 에디터 PROGRAM의 <b>LOAD</b>로 그 파일을 열어요. MicroMonsta2 메뉴의 커스텀 비주얼 에디터에서는 <b>.syx 열기</b>예요.</li><li>건반을 쳐서 소리가 바뀌었는지 확인하고, 본체에서 <b>A를 길게</b> 눌러 빈 칸에 저장해요.</li></ol>
+<p class="note">처음 불러오기 전에 지금 들어 있는 음색을 먼저 백업하세요 (본체 조작 안내의 "백업과 초기화", 또는 에디터 라이브러리언).</p>
 <p class="note box"><b>표 읽는 법.</b> 값은 본체 화면에 나오는 숫자와 범위로 적었어요. 에디터에서는 같은 이름의 노브를 돌려요. 에디터 노브가 숫자를 어떻게 보여 주는지는 실제 화면으로 확인하지 못했어요. 숫자가 안 보이면 범위 안에서의 위치(예: 0~255에서 150이면 절반보다 조금 위)로 맞추세요.</p>`,
     c: ['에디터에서 INIT으로 시작해 본체 빈 칸에 저장하는 순서를 한 번 해봤다'] },
+  { t: '괴수(怪獣) · 2절 꿈틀거리는 신스 (미검증 출발 값)', k: '톱니 두 개를 가파른 필터로 반쯤 닫고, 박자에 맞춘 LFO가 컷오프를 천천히 열었다 닫았다 해요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 구간은 개인 분석 글 한 편(note, 沼田謙一 「サカナクション 怪獣の分析」)이 "2절 A에서 G♯m–E를 길게 끄는 진행으로 바뀌며 うねうね(꿈틀꿈틀)한 신스가 들어온다"고 적은 것에 기대고 있어요. 몇 분 몇 초인지는 그 글에 없어요. 값은 그 묘사를 보고 고른 <b>출발 값</b>이고, 실제 MicroMonsta2로도 원곡 음원으로도 확인하지 못했어요.</p>
+${T(['곡 정보', '값', '근거'], [
+      ['조(키)', 'G♯m', '위 분석 글'],
+      ['빠르기', '180 BPM', 'KeyTube의 자동 분석값 (감수되지 않은 값이라고 적혀 있어요)']])}
+<h3>왜 꿈틀거리나</h3>
+<p>필터의 컷오프를 손으로 천천히 올렸다 내렸다 하면 소리가 "우와우와" 하고 열렸다 닫혀요. 그 손을 LFO가 대신하는 거예요. LFO 속도를 곡의 박자에 묶어 두면(템포 싱크) 꿈틀거림이 박자와 같이 가요.</p>
+<p class="row"><a class="dl" href="mm2-presets/KAIJU-UNE.syx" download>프리셋 파일 받기: KAIJU-UNE.syx</a></p>
+${edmap(['OSCILLATOR 1', 'OSCILLATOR 2', 'FILTER', 'ENVELOPE 1', 'LFO 1', 'MODULATION', 'EFFECTS', 'PROGRAM'], '이 음색에서 만지는 섹션')}
+<ol class="patch">
+<li><b>OSCILLATOR 1</b> <small>본체: OSC 탭 → OSC1</small><div>Sawtooth(Saw), 나머지는 초기값 그대로</div><p class="note">톱니는 배음이 많아서 필터로 깎을 거리가 많아요. 깎을 게 많아야 꿈틀거림이 잘 들려요</p></li>
+<li><b>OSCILLATOR 2</b> <small>본체: OSC 한 번 더 탭 → OSC2</small><div>Sawtooth(Saw), Fine(fin) +6</div><p class="note">몇 센트 어긋나게 겹쳐(디튠) 두껍게 해요</p></li>
+<li><b>OSCILLATOR 1·2의 Mix</b> <small>본체: OSC 길게 → MIXER</small><div>MIX1 100, mx2 100 (범위 0~127)</div><p class="note">두 톱니를 같은 크기로 섞어요</p></li>
+<li><b>FILTER &amp; MIX</b> <small>본체: FILTER 탭</small><div>Lowpass 4(LP4), Cutoff(cut) 110 (0~255), Reso(res) 50 (0~127)</div><p class="note">LP4는 가장 가파르게 깎는 종류예요. 레조넌스를 올리면 컷오프 자리가 도드라져서 움직임이 또렷해져요</p></li>
+<li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>Attack 20, Decay 64, Sustain 127, Release 50 (0~127)</div><p class="note">살짝 부드럽게 나오고, 누르는 동안 그대로 있고, 떼면 조금 남아요</p></li>
+<li><b>LFO 1</b> <small>본체: LFO 탭 → LFO1</small><div>사인파(본체 표기 bi sin), 모드 Free(fre), Speed(spd)를 127 위로 올려 /2</div><p class="note">/2는 2분음표 한 번에 한 바퀴예요. 180 BPM이면 약 0.67초에 한 번 꿈틀거려요. fre는 건반과 상관없이 계속 도는 모드라 화음을 바꿔 쳐도 흐름이 안 끊겨요</p></li>
+<li><b>MATRIX 1</b> <small>본체: MATRIX 탭 → M01</small><div>Src lfo1, Dst cuto(Cutoff), Amt +35 (−99~+99)</div><p class="note">LFO 1이 컷오프를 움직이게 잇는 줄이에요. 이 줄이 없으면 LFO는 돌기만 하고 들리지 않아요</p></li>
+<li><b>MATRIX 2</b> <small>본체: M02</small><div>Src lfo1*knb, Dst cuto(Cutoff), Amt +30</div><p class="note">본체 오른쪽 아래 M 노브를 돌린 만큼 꿈틀거림이 더 깊어져요. 연주하면서 조절하는 용도예요</p></li>
+<li><b>EFFECTS의 CHORUS</b> <small>본체: FX 화면에서 Alt 누른 채 → P04 cho</small><div>Type 1 (cho 1)</div><p class="note">소리를 좌우로 넓혀요</p></li>
+<li><b>EFFECTS</b> <small>본체: FX 탭 → 딜레이, 한 번 더 탭 → 리버브</small><div>DELAY Feedb(fbk) 40, Send(lvl) 30 · REVERB Decay(dcy) 80, Send(lvl) 40</div><p class="note">뒤에서 공간을 채우는 소리라 리드보다 넉넉하게 걸어요</p></li>
+<li><b>PROGRAM의 Tempo</b> <small>본체: LFO 길게 → PROGRAM P01 → 엔코더 4 bpm</small><div>180</div><p class="note">템포 싱크는 이 빠르기를 따라가요. 프리셋 파일에는 기본값 120이 들어 있어서 꼭 바꿔야 해요. 콤비 모드에서는 P01 대신 COMBI C04의 템포를 써요</p></li></ol>
+${lcd('LFO1 wav spd mod', 'bi sin    /2 fre', ['wav 파형', 'wav 파형', 'spd 속도', 'mod 모드'], '6번을 넣은 뒤의 LFO 화면 (글자 배치는 예시)')}
+${lcd('M01 Src:lfo1', 'Dst:cuto Amt:+35', ['줄 M01', '목적지 Dst', '소스 Src', '양 Amt'], '7번을 넣은 뒤의 매트릭스 화면')}
+<h3>원곡과 번갈아 들으며 고치기</h3>
+${T(['원곡과 다르게 들리는 점', '고칠 값'], [
+      ['꿈틀거림이 원곡보다 빨라요', 'LFO1 Speed를 /1로 (180 BPM에서 약 1.33초에 한 번)'],
+      ['꿈틀거림이 원곡보다 느려요', 'LFO1 Speed를 /4로 (약 0.33초에 한 번)'],
+      ['덜 꿈틀거려요 / 너무 심해요', 'M01 Amt를 올려요 / 내려요'],
+      ['너무 어두워요 / 밝아요', 'Cutoff(cut)를 올려요 / 내려요'],
+      ['삐 하는 날카로운 소리가 거슬려요', 'Reso(res)를 내려요'],
+      ['원곡은 음높이도 같이 출렁여요', 'M03에 Src lfo1, Dst ptch, Amt +2~+5를 더해요'],
+      ['떼면 뚝 끊겨요', 'ENV1 Release를 올려요'],
+      ['박자와 따로 놀아요', 'P01 bpm이 180인지 봐요. 합주에서는 드러머 빠르기가 달라질 수 있어서 Speed를 싱크가 아닌 숫자(0~127)로 두고 귀로 맞추는 방법도 있어요']])}
+${panel({ OSC: '1~3', FILTER: '4', ENV: '5', LFO: '6 · 길게 11', MATRIX: '7~8', FX: '9~10', A: '저장' }, '본체만으로 할 때 누르는 순서')}
+<p class="note box"><b>프리셋 파일에 대해.</b> 파일은 펌웨어 3.0 형식(형식 번호 30)이에요. 공식 SysEx 안내서(V3.1)는 이 형식을 받을 때 펌웨어가 3.1 형식으로 바꿔 준다고 적고 있어요. 파일 안의 값이 위 표와 같다는 것은 파일을 풀어서 확인했어요. 실제 기기에 불러와 본 적은 없어요.</p>
+<p class="note">출처: 파라미터 이름·범위·싱크 값은 Audiothingies MicroMonsta 2 User Manual v3.1과 공식 SysEx 문서(SYSEX_USER_GUIDE, SYSEX_PARAMETER_VALUES). 구간 묘사는 note 「サカナクション 怪獣の分析」(沼田謙一), 빠르기는 KeyTube.</p>`,
+    c: ['표대로 넣거나 파일을 불러와서 소리를 냈다', 'P01 bpm을 180으로 맞췄다', '원곡과 번갈아 들으며 속도와 깊이를 고쳤다', '빈 칸에 저장했다'] },
+  { t: '괴수(怪獣) · 인트로와 후렴의 패드 (미검증 출발 값)', k: '천천히 나타나고 천천히 사라지는 톱니 패드예요. 후렴 앞에서 F 노브로 직접 열어요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 같은 분석 글이 인트로에 "뒤에 옅게 패드가 있다"고 적었고, 오디오 매체 PHILE WEB의 리뷰(2025-03-01)는 "인트로 중간부터 신시사이저가 조금씩 쌓여 큰 파도가 되고, 후렴에서 공간 전체를 채운다"고 적었어요. 값은 그 묘사를 보고 고른 <b>출발 값</b>이고, 실제 기기와 원곡으로 확인하지 못했어요.</p>
+<p class="row"><a class="dl" href="mm2-presets/KAIJU-PAD.syx" download>프리셋 파일 받기: KAIJU-PAD.syx</a></p>
+<ol class="patch">
+<li><b>OSCILLATOR 1 · 2</b> <small>본체: OSC 탭</small><div>둘 다 Sawtooth(Saw), OSC2 Fine(fin) +4</div><p class="note">살짝 디튠한 톱니 두 개가 패드의 기본 재료예요</p></li>
+<li><b>OSCILLATOR 1·2의 Mix</b> <small>본체: OSC 길게 → MIXER</small><div>MIX1 100, mx2 100</div><p class="note">같은 크기로 섞어요</p></li>
+<li><b>FILTER &amp; MIX</b> <small>본체: FILTER 탭</small><div>Lowpass 2(LP2), Cutoff(cut) 70 (0~255), Reso(res) 10</div><p class="note">많이 닫아 둔 어두운 상태에서 시작해요. 여는 건 연주하면서 손으로 해요</p></li>
+<li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>Attack 90, Decay 64, Sustain 127, Release 90</div><p class="note">어택과 릴리즈가 길어서 스르륵 나타나고 스르륵 사라져요</p></li>
+<li><b>EFFECTS의 CHORUS</b> <small>본체: FX 화면에서 Alt 누른 채 → P04 cho</small><div>Type 1 (cho 1)</div><p class="note">좌우로 넓혀요</p></li>
+<li><b>EFFECTS의 REVERB</b> <small>본체: FX 두 번 탭 → 리버브</small><div>Decay(dcy) 90, Send(lvl) 60</div><p class="note">울림을 길고 넉넉하게</p></li></ol>
+${lcd('FLTR cut res env', 'LP2   70  10  +0', ['종류', 'cut', 'res', 'env'], '3번을 넣은 뒤의 필터 화면')}
+<h3>치는 법</h3>
+${panel({ F: '천천히 열기', VOL: '크기' }, '연주하면서 만지는 노브 두 개')}
+<ul><li>화음을 길게 눌러요. 어택이 길어서 누르고 조금 뒤에 소리가 올라와요. 박자보다 조금 먼저 눌러요.</li><li>후렴 바로 앞부터 <b>F 노브</b>(컷오프)를 천천히 오른쪽으로 돌려 소리를 열어요.</li><li>절에서는 <b>VOLUME</b>을 줄이고 후렴에서 올려요.</li></ul>
+<h3>원곡과 번갈아 들으며 고치기</h3>
+${T(['다르게 들리는 점', '고칠 값'], [
+      ['너무 늦게 나와요', 'ENV1 Attack을 내려요'],
+      ['다음 화음과 겹쳐서 지저분해요', 'ENV1 Release와 REVERB Send를 내려요'],
+      ['합주에서 다른 악기를 덮어요', 'Cutoff를 내리거나 VOLUME을 줄여요'],
+      ['너무 얇아요', 'OSC2 Fine을 조금 더 올리거나 코러스를 Type 1+2로']])}
+<p class="note box"><b>프리셋 파일에 대해.</b> 꿈틀거리는 신스 쪽과 같아요. 펌웨어 3.0 형식이고, 파일 안의 값이 위 표와 같다는 것만 확인했어요. 실제 기기에 불러와 본 적은 없어요.</p>
+<p class="note">출처: 파라미터 이름과 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 소리 묘사는 note 「サカナクション 怪獣の分析」(沼田謙一), PHILE WEB 리뷰(杉山康介, 2025-03-01).</p>`,
+    c: ['표대로 넣거나 파일을 불러와서 소리를 냈다', 'F 노브로 천천히 여는 연습을 했다', '빈 칸에 저장했다'] },
   { t: '신보물섬 · 인트로 리드 (측정 전 출발 값)', k: '톱니 두 개를 밝게 열고, 필터 엔벨로프로 첫머리를 또렷하게, LFO로 비브라토를 항상 걸어요.',
     h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 이 앱을 만든 쪽은 원곡을 들을 수 없었고, 이 음색의 실제 설정값은 공개된 자료가 없어요. 아래는 "첫머리가 또렷하고 밝은 톱니 계열 리드에 비브라토가 깊게 걸린 소리"라고 가정하고 고른 <b>출발 값</b>이에요. 이 가정도 원곡으로 확인하지 못했어요. 원곡과 번갈아 들으며 고쳐 쓰세요.</p>
 ${edmap(['OSCILLATOR 1', 'OSCILLATOR 2', 'FILTER', 'ENVELOPE 1', 'ENVELOPE 2', 'VOICE', 'LFO 1', 'MODULATION', 'EFFECTS'], '이 음색에서 만지는 섹션')}
