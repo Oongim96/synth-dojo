@@ -1,8 +1,8 @@
 // 커스텀 비주얼 에디터 사용법의 그림을 다시 찍는 스크립트.
 // 1) public 폴더를 8123 포트로 띄워요: (cd public && python3 -m http.server 8123)
-// 2) OUT=찍을폴더 node scripts/guide-shots/shoot.js
+// 2) OUT=찍을폴더 node scripts/guide-shots/shoot.cjs
 // 3) 나온 png를 public/mm2-editor-guide/ 로, sizes.json을 src/customshots.json 으로 옮겨요.
-const { open, mark, clip, stat, OUT } = require('./lib.js');
+const { open, mark, clip, stat, OUT } = require('./lib.cjs');
 const fs = require('fs');
 const UNE = '#syx=KAIJU-UNE&set=tempo:140';
 const L = s => `label:has(+ ${s})`;
