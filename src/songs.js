@@ -112,13 +112,13 @@ ${T(['곡 정보', '값', '근거'], [
 <li><b>FILTER &amp; MIX</b> <small>본체: FILTER 탭</small><div>Lowpass 2(LP2), Cutoff(cut) 150 (0~255), Reso(res) 20 (0~127), Env(env) +40 (−99~+99)</div>${M({ 'Filter Type': 'Lowpass 2', 'Filter Cutoff Frequency': 150, 'Filter Resonance': 20, 'Filter Envelope Amount': 40 }, ['Filter & Mix'])}<p class="note">평소에는 조금 닫아 두고, 칠 때만 엔벨로프가 열어서 첫머리가 톡 튀어요</p></li>
 <li><b>ENVELOPE 2</b> <small>본체: FILTER 화면에서 Alt 누른 채 → ENV2</small><div>Attack 0, Decay 45, Sustain 40, Release 20 (범위 0~127)</div>${M({ 'Envelope 2 Attack': 0, 'Envelope 2 Decay': 45, 'Envelope 2 Sustain': 40, 'Envelope 2 Release': 20 }, ['Envelope 2'])}<p class="note">필터가 열렸다가 빨리 닫히는 시간이에요. Decay가 짧을수록 더 톡 쏴요</p></li>
 <li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>Attack 0, Decay 90, Sustain 90, Release 20</div>${M({ 'Envelope 1 Attack': 0, 'Envelope 1 Decay': 90, 'Envelope 1 Sustain': 90, 'Envelope 1 Release': 20 }, ['Envelope 1'])}<p class="note">바로 나오고, 누르고 있으면 조금 줄어들고, 떼면 금방 끝나요</p></li>
-<li><b>VOICE의 Assign Mode</b> <small>본체: ENV 길게 → V01 assign</small><div>Mono</div>${M({ 'Voice Assignment Mode': 'Mono' }, ['Voice'])}<p class="note">멜로디 한 줄이라 한 번에 한 음만 나게 해요</p></li>
+<li><b>VOICE의 Assign Mode</b> <small>본체: ENV 길게 → V01 assign</small><div>Modern</div>${M({ 'Voice Assignment Mode': 'Modern' }, ['Voice'])}<p class="note">여러 음을 같이 누를 수 있는 모드예요. 실제 기기로 쳐 본 사용자가 Mono보다 Modern이 맞다고 알려 줘서 바꿨어요 (2026-12-23)</p></li>
 <li><b>LFO 1</b> <small>본체: LFO 탭 → LFO1</small><div>사인파(본체 표기 bi sin), Speed(spd) 80 (0~127)</div>${M({ 'LFO 1 Waveform': 'Sine', 'LFO 1 Speed': 80 }, ['LFO 1'])}<p class="note">비브라토는 음높이를 위아래로 고르게 흔드는 거라 사인파를 써요</p></li>
 <li><b>MATRIX 1</b> <small>본체: MATRIX 탭 → M01</small><div>Src lfo1, Dst ptch(Pitch), Amt +6 (−99~+99)</div>${M({ 'Matrix 1 Source': 'LFO1', 'Matrix 1 Destination': 'Pitch', 'Matrix 1 Amount': 6 }, ['Matrix 1'])}<p class="note">lfo1*whl이 아니라 lfo1을 고르면 모드휠을 안 올려도 항상 걸려요</p></li>
 <li><b>EFFECTS</b> <small>본체: FX 탭 → 딜레이, 한 번 더 탭 → 리버브</small><div>DELAY Send(lvl) 15, REVERB Send(lvl) 10</div>${M({ 'Delay Send Level': 15, 'Reverb Send Level': 10 }, ['Effects'])}<p class="note">합주에서 묻히지 않게 공간은 아주 조금만</p></li></ol>
 ${lcd('FLTR cut res env', 'LP2  150  20 +40', ['종류', 'cut', 'res', 'env'], '4번을 넣은 뒤의 필터 화면')}
 ${lcd('M01 Src:lfo1', 'Dst:ptch Amt: +6', ['줄 M01', '목적지 Dst', '소스 Src', '양 Amt'], '9번을 넣은 뒤의 매트릭스 화면')}
-${CE('set=o1a:6,o2a:6,o2f:71,m1:100,m2:70,m3:0,mn:0,falg:1,cut:150,res:20,fenv:168,e2a:0,e2d:45,e2s:40,e2r:20,e1a:0,e1d:90,e1s:90,e1r:20,vmode:2,l1w:0,l1s:80,ms1:18,md1:1,ma1:134,dlv:15,rlv:10&name=SHINLEAD', [['오실레이터 Saw·FINE·LEVEL, 필터 종류(LP 2-pole)·CUTOFF·RESO·ENV2 양', '오실레이터 · 필터'], ['ENVELOPE 1·2의 ATTACK~RELEASE, LFO 1의 파형(bi Sine)·SPEED', '엔벨로프 · LFO'], ['1번 줄 lfo1 → pitch +6', '모듈레이션'], ['모드 Mono, DLY LEVEL, REV LEVEL', '보이스 · 이펙트']])}
+${CE('set=o1a:6,o2a:6,o2f:71,m1:100,m2:70,m3:0,mn:0,falg:1,cut:150,res:20,fenv:168,e2a:0,e2d:45,e2s:40,e2r:20,e1a:0,e1d:90,e1s:90,e1r:20,vmode:0,l1w:0,l1s:80,ms1:18,md1:1,ma1:134,dlv:15,rlv:10&name=SHINLEAD', [['오실레이터 Saw·FINE·LEVEL, 필터 종류(LP 2-pole)·CUTOFF·RESO·ENV2 양', '오실레이터 · 필터'], ['ENVELOPE 1·2의 ATTACK~RELEASE, LFO 1의 파형(bi Sine)·SPEED', '엔벨로프 · LFO'], ['1번 줄 lfo1 → pitch +6', '모듈레이션'], ['모드 Modern, DLY LEVEL, REV LEVEL', '보이스 · 이펙트']])}
 <h3>원곡과 번갈아 들으며 고치기</h3>
 ${T(['원곡과 다르게 들리는 점', '고칠 값'], [
       ['원곡이 더 밝아요 / 더 어두워요', 'Cutoff(cut)를 올려요 / 내려요'],
@@ -126,22 +126,21 @@ ${T(['원곡과 다르게 들리는 점', '고칠 값'], [
       ['음이 너무 흔들려요 / 덜 흔들려요', 'M01 Amt를 내려요 / 올려요'],
       ['흔들리는 속도가 달라요', 'LFO1 Speed(spd)'],
       ['원곡이 더 얇아요', 'mx2를 내리거나 OSC2 Fine을 0 쪽으로'],
-      ['음과 음 사이가 미끄러지듯 이어져요', 'V01을 Legato로, V02 gld(글라이드)를 조금 올려요'],
+      ['한 번에 한 음만 나고 음 사이가 미끄러지듯 이어져요', 'V01을 Mono나 Legato로, V02 gld(글라이드)를 조금 올려요'],
       ['합주에서 묻혀요', '리버브와 딜레이를 0으로, Cutoff를 조금 올려요']])}
 ${panel({ OSC: '1~3', FILTER: '4~5', ENV: '6~7', LFO: '8', MATRIX: '9', FX: '10', A: '저장' }, '본체만으로 할 때 누르는 순서')}
 <p class="note">출처: 파라미터 이름과 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 값 자체는 출처가 없는 출발 값이에요.</p>`,
     c: ['표대로 넣고 소리를 냈다', '원곡과 번갈아 들으며 세 군데 이상 고쳤다', 'SHINLEAD 같은 이름으로 빈 칸에 저장했다'] },
   { t: '신보물섬 · 반복해서 깔리는 짧은 신스 (측정 전 출발 값)', k: '리드 음색에서 비브라토를 빼고 소리를 짧게 끊으면, 뒤에서 "톡톡" 하고 반복되는 받침 신스가 돼요.',
     h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 리드 말고 이 곡의 건반 파트를 글로 적은 자료를 찾아보니 "패드"라고 적은 곳은 없었어요. 찾은 것은 두 가지예요. 일본어 위키백과는 이 곡을 "1980~90년대 초를 떠올리게 하는 레트로한 신시사이저 소리와 찍어 넣은 듯한 리듬 패턴"이라고 적었고, 개인 감상 글 한 편(note, sophian_tetsuo)은 "인트로 후반부터 A멜로, 후렴까지 신스인지 찍은 소리인지 모를 반복 음이 계속 흐른다"고 적었어요. 그래서 이 쪽은 그 <b>반복해서 깔리는 짧은 신스</b>를 다뤄요. 값은 그 묘사를 보고 고른 출발 값이고, 원곡과 실제 기기로 확인하지 못했어요.</p>
-<p>앞 쪽의 리드 음색을 먼저 만들어 저장한 뒤, 그 음색에서 아래 다섯 군데만 바꿔 <b>다른 칸</b>에 저장하세요.</p>
+<p>앞 쪽의 리드 음색을 먼저 만들어 저장한 뒤, 그 음색에서 아래 네 군데만 바꿔 <b>다른 칸</b>에 저장하세요.</p>
 <ol class="patch">
 <li><b>MATRIX 1</b> <small>본체: MATRIX 탭 → M01</small><div>Amt 0</div>${M({ 'Matrix 1 Source': 'LFO1', 'Matrix 1 Destination': 'Pitch', 'Matrix 1 Amount': 0 }, ['Matrix 1'])}<p class="note">짧은 음에는 비브라토가 걸릴 틈이 없어요. 꺼요</p></li>
 <li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>Attack 0, Decay 40, Sustain 0, Release 25 (0~127)</div>${M({ 'Envelope 1 Attack': 0, 'Envelope 1 Decay': 40, 'Envelope 1 Sustain': 0, 'Envelope 1 Release': 25 }, ['Envelope 1'])}<p class="note">서스테인이 0이면 건반을 누르고 있어도 소리가 금방 사라져요. 이게 "톡" 하고 끊기는 소리를 만들어요. 길이는 Decay로 정해요</p></li>
 <li><b>FILTER &amp; MIX</b> <small>본체: FILTER 탭</small><div>Cutoff(cut) 110 (0~255), Reso(res) 25, Env(env) +60 (−99~+99)</div>${M({ 'Filter Type': 'Lowpass 2', 'Filter Cutoff Frequency': 110, 'Filter Resonance': 25, 'Filter Envelope Amount': 60 }, ['Filter & Mix'])}<p class="note">평소에는 더 닫아 두고 칠 때만 크게 열어서, 리드보다 첫머리가 더 튀게 해요</p></li>
-<li><b>ENVELOPE 2</b> <small>본체: FILTER 화면에서 Alt 누른 채 → ENV2</small><div>Attack 0, Decay 30, Sustain 0, Release 25</div>${M({ 'Envelope 2 Attack': 0, 'Envelope 2 Decay': 30, 'Envelope 2 Sustain': 0, 'Envelope 2 Release': 25 }, ['Envelope 2'])}<p class="note">필터도 음량과 같이 빨리 닫혀요</p></li>
-<li><b>VOICE의 Assign Mode</b> <small>본체: ENV 길게 → V01 assign</small><div>Modern</div>${M({ 'Voice Assignment Mode': 'Modern' }, ['Voice'])}<p class="note">여러 음을 같이 누를 수 있게 해요. 앞 음의 꼬리가 다음 음에 잘리지 않아요</p></li></ol>
+<li><b>ENVELOPE 2</b> <small>본체: FILTER 화면에서 Alt 누른 채 → ENV2</small><div>Attack 0, Decay 30, Sustain 0, Release 25</div>${M({ 'Envelope 2 Attack': 0, 'Envelope 2 Decay': 30, 'Envelope 2 Sustain': 0, 'Envelope 2 Release': 25 }, ['Envelope 2'])}<p class="note">필터도 음량과 같이 빨리 닫혀요</p></li></ol>
 ${lcd('FLTR cut res env', 'LP2  110  25 +60', ['종류', 'cut', 'res', 'env'], '3번을 넣은 뒤의 필터 화면')}
-${CE('set=o1a:6,o2a:6,o2f:71,m1:100,m2:70,m3:0,mn:0,falg:1,cut:110,res:25,fenv:188,e2a:0,e2d:30,e2s:0,e2r:25,e1a:0,e1d:40,e1s:0,e1r:25,vmode:0,l1w:0,l1s:80,ms1:18,md1:1,ma1:128,dlv:15,rlv:10&name=SHINSHRT', [['필터 CUTOFF·RESO·ENV2 양', '오실레이터 · 필터'], ['ENVELOPE 1·2의 ATTACK~RELEASE', '엔벨로프 · LFO'], ['1번 줄의 양 0', '모듈레이션'], ['모드 Modern', '보이스 · 이펙트']])}
+${CE('set=o1a:6,o2a:6,o2f:71,m1:100,m2:70,m3:0,mn:0,falg:1,cut:110,res:25,fenv:188,e2a:0,e2d:30,e2s:0,e2r:25,e1a:0,e1d:40,e1s:0,e1r:25,vmode:0,l1w:0,l1s:80,ms1:18,md1:1,ma1:128,dlv:15,rlv:10&name=SHINSHRT', [['필터 CUTOFF·RESO·ENV2 양', '오실레이터 · 필터'], ['ENVELOPE 1·2의 ATTACK~RELEASE', '엔벨로프 · LFO'], ['1번 줄의 양 0', '모듈레이션']])}
 <h3>원곡과 번갈아 들으며 고치기</h3>
 ${T(['다르게 들리는 점', '고칠 값'], [
       ['원곡 음이 더 길어요 / 더 짧아요', 'ENV1 Decay를 올려요 / 내려요'],
@@ -152,5 +151,5 @@ ${T(['다르게 들리는 점', '고칠 값'], [
 <h3>길게 깔리는 패드가 필요하면</h3>
 <p>후렴에서 화음을 길게 눌러 채우는 소리를 원하면 "괴수 · 인트로와 후렴의 패드" 쪽의 음색을 그대로 쓸 수 있어요. 다만 원곡에 그런 패드가 있다고 적은 자료는 찾지 못했어요. 원곡에서 그 소리가 나오는 곳을 알려 주면 그 구간에 맞춰 다시 만들 수 있어요.</p>
 <p class="note">출처: 파라미터 이름과 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 소리 묘사는 일본어 위키백과 「新宝島 (曲)」, note 「サカナクション「新宝島」」(sophian_tetsuo). 값 자체는 출처가 없는 출발 값이에요.</p>`,
-    c: ['리드 음색에서 다섯 군데를 바꿔 소리를 냈다', '원곡과 번갈아 들으며 길이를 고쳤다', '리드와 다른 칸에 저장했다'] }
+    c: ['리드 음색에서 네 군데를 바꿔 소리를 냈다', '원곡과 번갈아 들으며 길이를 고쳤다', '리드와 다른 칸에 저장했다'] }
 ] }];
