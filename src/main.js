@@ -5,6 +5,7 @@ import {GL,figCent,figBeat} from "./glossary.js";
 import {TONES} from "./tones.js";
 import {CH_READ,SHEET_MM2,SHEET_VT} from "./review.js";
 import {SONGS_MM2} from "./songs.js";
+import {MMC} from "./custom.js";
 
 {
 const $=s=>document.querySelector(s);
@@ -311,7 +312,7 @@ ST.ck=ST.ck||{};
 if(!ST.ver){const n={};for(const k in ST.ck){const m=k.match(/^2\.(\d+)\.(\d+)$/);n[m?'2.'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.ci===2&&ST.si!=null){ST.si++;si=ST.si}ST.ver=2}
 if(ST.ver<3){for(const k in ST.ck)if(/^(0\.2|8\.\d+)\./.test(k))delete ST.ck[k];if(ST.ci===0&&ST.si===2){ST.si=1;si=1}if(ST.ci===8){ST.si=0;si=0}ST.ver=3}
 if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
-const GUIDE={read:['r',CH_READ],mm2:['h',MMH],mg:['g',MME],mml:['l',MML],vt:['v',VTL],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
+const GUIDE={read:['r',CH_READ],mm2:['h',MMH],mg:['g',MME],mml:['l',MML],mmc:['c',MMC],vt:['v',VTL],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
 const save=()=>{const x=PX();ST[x+'ci']=ci;ST[x+'si']=si;ST.tab=tab;try{localStorage.setItem('synthlab',JSON.stringify(ST))}catch(e){}};
 const chDone=i=>CH[i].s.every((s,j)=>(s.c||[]).every((_,k)=>ST.ck[PX()+i+'.'+j+'.'+k]));
@@ -369,7 +370,8 @@ function setMode(m){
 const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신스 모듈',tool:['mm2-editor/index.html','커스텀 비주얼 에디터','음색을 그래프로 보면서 고치는 직접 만든 에디터. PC Chrome + USB 연결'],g:[
  ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.'],
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.'],
- ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표, 곡별 음색.']]},
+ ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표, 곡별 음색.'],
+ ['mmc','커스텀 비주얼 에디터 사용법','아래 커스텀 비주얼 에디터를 쓰는 법. 연결, 펌웨어, 값 보내기, .syx 저장까지 실제 화면 그림으로 한 단계씩.']]},
  {id:'vital',n:'Vital',d:'무료로 쓸 수 있는 소프트웨어 신스',g:[
  ['vt','기본기 수련 따라 하기','기본기 수련에서 배운 내용을 Vital 화면에서 하나씩 해보는 법과 자리표.']]}];
 // 메뉴는 세 단계(처음 → 모듈 고르기 → 안내 고르기)이고, 단계마다 브라우저 기록을 하나씩 쌓아요.

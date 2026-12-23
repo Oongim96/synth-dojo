@@ -10,7 +10,7 @@ const CE = (hash, tabs) => `<h3>커스텀 비주얼 에디터로 넣기</h3>
 <p class="row"><a class="dl fill" href="mm2-editor/index.html#${hash}">이 값이 들어간 채로 커스텀 에디터 열기</a></p>
 <ol><li>위 버튼을 누르면 커스텀 비주얼 에디터가 열리고, 이 쪽의 값이 화면에 이미 들어가 있어요. 이름 칸에 음색 이름이 보이면 된 거예요.</li><li>MicroMonsta2를 USB로 연결하고 <b>MIDI 연결</b>을 눌러요. <b>MM2</b> 칸에 MicroMonsta2가 골라졌는지 봐요.</li><li><b>전체 보내기</b>를 눌러요. 화면의 음색이 본체의 "지금 편집 중인 소리"로 가요. <b>MM2에서 불러오기</b>는 누르지 마세요. 본체의 소리가 화면 값을 덮어써요.</li><li>건반을 쳐서 소리를 확인하고, 본체에서 <b>A를 길게</b> 눌러 빈 칸에 저장해요.</li></ol>
 <p>값을 확인하거나 고치고 싶으면 커스텀 에디터 위쪽의 탭에서 찾아요.</p>\n<ul>${tabs.map(t => `<li><b>${t[1]}</b> 탭: ${t[0]}</li>`).join('')}</ul>
-<p class="note">커스텀 에디터는 PC Chrome에서 써요. 실제 MicroMonsta2에 연결해서 시험한 적은 아직 없어요.</p>`;
+<p class="note">커스텀 에디터는 PC Chrome에서 써요. 연결이 처음이면 MicroMonsta2 메뉴의 <b>커스텀 비주얼 에디터 사용법</b>을 먼저 봐요. 실제 MicroMonsta2에 연결해서 시험한 적은 아직 없어요.</p>`;
 
 const G = 'MicroMonsta2 · 요약과 합주 세팅';
 const T = (head, rows) => `<table class="tbl"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;

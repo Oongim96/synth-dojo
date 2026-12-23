@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      // 사용법 그림은 지하철처럼 인터넷이 없는 곳에서도 보이게 미리 받아 둬요
+      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'mm2-editor-guide/*.png'],
       manifest: {
         name: '신스 도조',
         short_name: '신스 도조',
