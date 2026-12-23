@@ -32,7 +32,7 @@ select{padding-right:4px}
  <h1>MM2 비주얼 에디터</h1>
  <div class="grp"><button id="conn">MIDI 연결</button>
   <label>MM2</label><select id="outSel"><option value="">출력 없음</option></select>
-  <label>건반</label><select id="kbdSel"><option value="">건반 없음</option></select>
+  <label title="건반의 노트, 피치 벤드, 애프터터치, 모드 휠, 서스테인 페달만 MM2로 넘겨요. 다른 CC와 프로그램 체인지는 음색을 바꿔 버려서 막아요.">건반</label><select id="kbdSel"><option value="">건반 없음</option></select>
   <label>채널</label><select id="chSel"></select>
   <label title="펌웨어 3.1은 모듈레이션 소스 번호가 3.0과 달라요. 연결하면 자동으로 알아내요.">펌웨어</label><select id="fwSel"><option value="1">3.1</option><option value="0">3.0</option></select>
   <button id="layA" class="on">레이어 A</button><button id="layB">B</button></div>
@@ -217,7 +217,12 @@ function setOut(){
  if(OUT&&INM&&sysOK)OUT.send([0xF0,0,0x21,0x22,0x4D,2,0x7F,0xF7]); // 펌웨어 버전 묻기 (답이 없으면 고른 값 그대로)
 }
 function setKbd(){if(INK&&INK!==INM)INK.onmidimessage=null;INK=MA&&MA.inputs.get($('kbdSel').value)||null;if(INK&&INK!==INM)INK.onmidimessage=fwd}
-function fwd(e){const d=e.data,s=d[0];if(s>=0x80&&s<0xF0&&OUT){const m=Array.from(d);m[0]=(s&0xF0)|chan();OUT.send(m)}}
+// 건반에서 온 것 중 연주에 쓰는 것만 MM2로 넘겨요: 노트, 애프터터치, 피치 벤드, 그리고 CC 1(모드 휠)·64(서스테인)·120·123.
+// 나머지 CC는 MM2에서 음색 값으로 읽혀요 (공식 MIDI_CC_NRPN 표). 예: 카시오 디지털 피아노는 건반을 누르고 뗄 때마다
+// CC 88(고해상도 벨로시티 앞머리)을 보내는데 MM2에서 CC 88은 필터 ENV2 양이라, 칠 때마다 필터가 제멋대로 바뀌어 소리가 씹혀요.
+// 프로그램 체인지와 뱅크 셀렉트도 막아서 건반의 음색 버튼이 MM2 프리셋을 바꾸지 않게 해요.
+const KBCC=new Set([1,64,120,123]);
+function fwd(e){const d=e.data,s=d[0],t=s&0xF0;if(!OUT||s<0x80||s>=0xF0||t===0xC0||(t===0xB0&&!KBCC.has(d[1])))return;const m=Array.from(d);m[0]=t|chan();OUT.send(m)}
 const CCMAP={5:'glide',25:'eq',26:'dtm',27:'dfb',28:'dlv',29:'rdc',30:'rmd',31:'rlv',33:'vdet',34:'odet',35:'pan',36:'vel1',37:'vel2',39:'o1s',40:'o1t',41:'o1f',42:'o2s',43:'o2t',44:'o2f',45:'o3s',46:'o3t',47:'o3f',48:'m1',49:'m2',50:'m3',51:'mn',65:'laga',70:'morph',71:'res',72:'e1r',73:'e1a',74:'cut',75:'e1d',79:'e1s',80:'e2a',81:'e2d',82:'e2s',83:'e2r',84:'e3a',85:'e3d',86:'e3s',87:'e3r',88:'fenv',89:'ftrk',90:'ffm',91:'drv'};
 for(let i=0;i<12;i++)CCMAP[52+i]='ma'+(i+1);
 function onMM(e){
