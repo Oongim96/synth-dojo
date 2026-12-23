@@ -18,7 +18,7 @@ const PRE={organ:{a:.005,d:.3,s:1,r:.05},pad:{a:.8,d:.8,s:.8,r:1.2},pluck:{a:.00
  t2:{w1:'square',w2:'sawtooth',o2:.5,tune:-12,cut:.4,res:5,fenv:.35,fd:.2,a:.003,d:.3,s:.7,r:.08},
  t3:{w1:'triangle',w2:'square',o2:.3,tune:12,cut:.45,res:3,fenv:.6,fd:.18,a:.003,d:.22,s:0,r:.25,rev:.3}};
 const fq=v=>Math.min(20000,40*2**(v*9));
-let ac,master,an,lfo,lfoP,lfoC,dly,dfb,dlv,rvl,nbuf;
+let ac,master,an,lfo,lfoP,lfoC,dly,dfb,dlv,rvl,nbuf,bnd;
 const V=new Map(); // 울리고 있는 보이스: 키 → 보이스
 let MS=[];        // 모노일 때 누르고 있는 건반 [키, 음] (마지막이 지금 울리는 음)
 let kbT=null;     // 건반이 목표 소리를 내는 중이면 그 이름 (맞추기 장)
@@ -35,6 +35,7 @@ function boot(){
  [master,dlv,rvl].forEach(n=>n.connect(comp));comp.connect(an);an.connect(ac.destination);
  nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);{const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  lfo=ac.createOscillator();lfoP=ac.createGain();lfoC=ac.createGain();lfo.connect(lfoP);lfo.connect(lfoC);lfo.start();
+ bnd=ac.createConstantSource();bnd.offset.value=0;bnd.start(); // MIDI 건반의 피치 벤드 (센트)
  const st=()=>{$('#snd').hidden=ac.state==='running'};ac.onstatechange=st;st();
  apply();
 }
@@ -49,15 +50,15 @@ function apply(){
  V.forEach(v=>{if(v.fixed)return;v.o1.type=P.w1;v.o2.type=P.w2;v.o2.detune.value=P.tune*100+P.fine;v.g2.gain.value=P.o2;v.gn.gain.value=P.noise;v.f.type=P.ft;v.f.Q.value=P.res;v.f.frequency.cancelScheduledValues(t);v.f.frequency.setTargetAtTime(fq(P.cut),t,.02)});
 }
 // 보이스 하나 만들기. fixed = 슬라이더를 움직여도 바뀌지 않는 소리(시범·목표 소리)
-function voice(n,key,Q,fixed){
+function voice(n,key,Q,fixed,vel=1){
  const t=ac.currentTime,hz=440*2**((n-69)/12);
  if(V.has(key))release(key);
  const v={r:Q.r,gl:Q.glide,fixed};v.o1=ac.createOscillator();v.o2=ac.createOscillator();v.ns=ac.createBufferSource();v.ns.buffer=nbuf;v.ns.loop=true;
- v.g1=ac.createGain();v.g2=ac.createGain();v.gn=ac.createGain();v.f=ac.createBiquadFilter();v.a=ac.createGain();
+ v.g1=ac.createGain();v.g2=ac.createGain();v.gn=ac.createGain();v.f=ac.createBiquadFilter();v.a=ac.createGain();v.vg=ac.createGain();v.vg.gain.value=vel;
  v.o1.type=Q.w1;v.o2.type=Q.w2;v.o1.frequency.value=hz;v.o2.frequency.value=hz;v.o2.detune.value=Q.tune*100+Q.fine;
  v.g1.gain.value=.6;v.g2.gain.value=Q.o2;v.gn.gain.value=Q.noise;v.f.type=Q.ft;v.f.Q.value=Q.res;
- v.o1.connect(v.g1).connect(v.f);v.o2.connect(v.g2).connect(v.f);v.ns.connect(v.gn).connect(v.f);v.f.connect(v.a).connect(master);
- lfoP.connect(v.o1.detune);lfoP.connect(v.o2.detune);lfoC.connect(v.f.detune);
+ v.o1.connect(v.g1).connect(v.f);v.o2.connect(v.g2).connect(v.f);v.ns.connect(v.gn).connect(v.f);v.f.connect(v.a).connect(v.vg).connect(master);
+ lfoP.connect(v.o1.detune);lfoP.connect(v.o2.detune);lfoC.connect(v.f.detune);bnd.connect(v.o1.detune);bnd.connect(v.o2.detune);
  const base=fq(Q.cut),pk=Math.min(20000,base*2**(Q.fenv*7));v.f.frequency.setValueAtTime(pk,t);if(Q.fenv>0)v.f.frequency.setTargetAtTime(base,t,Q.fd/3);
  v.a.gain.setValueAtTime(0,t);v.a.gain.linearRampToValueAtTime(1,t+Q.a);v.a.gain.setTargetAtTime(Q.s,t+Q.a,Q.d/3+.001);
  [v.o1,v.o2,v.ns].forEach(x=>x.start(t));V.set(key,v);
@@ -72,14 +73,14 @@ function release(key){
  if(LN&&LN.v===v){LN.g1=envAt(LN,t-LN.t0);LN.t1=t;LN.r=r}
  if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t)}
  g.setTargetAtTime(0,t,r/3+.005);const e=t+r*1.7+.15;[v.o1,v.o2,v.ns].forEach(x=>x.stop(e));
- setTimeout(()=>{try{lfoP.disconnect(v.o1.detune);lfoP.disconnect(v.o2.detune);lfoC.disconnect(v.f.detune);v.a.disconnect()}catch(e){}},(r*1.7+.3)*1000);
+ setTimeout(()=>{try{lfoP.disconnect(v.o1.detune);lfoP.disconnect(v.o2.detune);lfoC.disconnect(v.f.detune);bnd.disconnect(v.o1.detune);bnd.disconnect(v.o2.detune);v.vg.disconnect()}catch(e){}},(r*1.7+.3)*1000);
 }
-function on(n,key=n){
+function on(n,key=n,vel=1){
  boot();const Q=cur();
  if(Q.mono){ // 모노: 보이스 하나를 계속 쓰고, 이어 치면 음높이만 옮겨요
   MS=MS.filter(x=>x[0]!==key);MS.push([key,n]);const v=V.get('_m');
-  if(v)glideTo(v,n);else voice(n,'_m',Q,!!kbT);return}
- voice(n,key,Q,!!kbT);
+  if(v)glideTo(v,n);else voice(n,'_m',Q,!!kbT,vel);return}
+ voice(n,key,Q,!!kbT,vel);
 }
 function off(key){
  if(!ac)return;const i=MS.findIndex(x=>x[0]===key);
@@ -469,7 +470,7 @@ $('#art').addEventListener('click',e=>{
   if(ok){box.dataset.ok=1;if(mode!=='read'&&[...document.querySelectorAll('.rq')].every(x=>x.dataset.ok))check(0)}}
 });
 // ---------- 건반 ----------
-let OCT=4,hold=false;const kb=$('#kb'),held=new Map(),kd=new Map(),latch=new Set();
+let OCT=4,hold=false,ped=false;const kb=$('#kb'),held=new Map(),kd=new Map(),latch=new Set(),mdn=new Set(),msus=new Set();
 const WH=[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24],BL=[[1,0],[3,1],[6,3],[8,4],[10,5],[13,7],[15,8],[18,10],[20,11],[22,12]];
 const narrow=matchMedia('(max-width:560px)'); // 폴드 8 커버 화면(10:16)은 한 옥타브
 const note=i=>12*(OCT+1)+i,keyEl=n=>kb.querySelector(`[data-i="${n-12*(OCT+1)}"]`),mark=(n,f)=>{const el=keyEl(n);el&&el.classList.toggle('dn',f)};
@@ -479,7 +480,7 @@ function buildKb(){ // 좁은 화면(폴드 접었을 때 등)은 한 옥타브�
  $('#octv').textContent='옥타브 '+OCT;
 }
 function allOff(){ // 울리는 음을 모두 끄기 (장 이동, 창 전환, 모드 변경 때)
- if(ac)[...V.keys()].forEach(k=>k!=='demo'&&release(k));MS=[];held.clear();kd.clear();latch.clear();
+ if(ac)[...V.keys()].forEach(k=>k!=='demo'&&release(k));MS=[];held.clear();kd.clear();latch.clear();mdn.clear();msus.clear();ped=false;if(ac)bnd.offset.value=0;
  kb.querySelectorAll('.dn').forEach(e=>e.classList.remove('dn'));
 }
 function press(n){ // 건반 누름. "음 유지"가 켜져 있으면 누를 때마다 켜고 끄기
@@ -507,6 +508,33 @@ addEventListener('keydown',e=>{if(!$('#start').hidden)return;const tg=e.target,r
  if(k==='KeyZ')setOct(OCT-1);if(k==='KeyX')setOct(OCT+1);
  if(k in KM){const n=note(KM[k]);if(press(n))kd.set(k,n)}});
 addEventListener('keyup',e=>{const k=e.code;if(kd.has(k)){lift(kd.get(k));kd.delete(k)}});
+// ---------- MIDI 건반 (Web MIDI가 있는 브라우저에서만) ----------
+// 받는 것: 노트(세기 포함), 서스테인 페달(CC 64), 피치 벤드(±2 반음), 모든 음 끄기(CC 120·123). 나머지 CC는 무시해요.
+// (카시오 건반은 건반을 칠 때마다 CC 88을 같이 보내는데 이것도 여기서 걸러져요)
+const mOff=n=>{if(mdn.delete(n)){if(ped)msus.add(n);else{off('m'+n);mark(n,false)}}};
+function midiMsg(e){
+ const d=e.data;if(!d||d.length<2||mode!=='lab'||!$('#start').hidden)return;const s=d[0]&0xf0,a=d[1],b=d[2]||0;
+ if(s===0x90&&b){if(a<21||a>108)return;msus.delete(a);mdn.add(a);on(a,'m'+a,.3+.7*(b/127)**1.5);mark(a,true)}
+ else if(s===0x80||s===0x90)mOff(a);
+ else if(s===0xb0){
+  if(a===64){const p=b>=64;if(ped&&!p)msus.forEach(n=>{off('m'+n);mark(n,false)}),msus.clear();ped=p}
+  else if(a===120||a===123){[...mdn,...msus].forEach(n=>{off('m'+n);mark(n,false)});mdn.clear();msus.clear()}}
+ else if(s===0xe0&&ac)bnd.offset.setTargetAtTime(((b<<7|a)-8192)/8192*200,ac.currentTime,.005);
+}
+const mb=$('#midi');let MA=null;
+function midiScan(){
+ const ins=[...MA.inputs.values()].filter(i=>i.state!=='disconnected');ins.forEach(i=>{i.onmidimessage=midiMsg});
+ if(!ins.length){[...mdn,...msus].forEach(n=>{off('m'+n);mark(n,false)});mdn.clear();msus.clear();ped=false}
+ mb.classList.toggle('on',ins.length>0);mb.title=ins.length?'연결됨: '+ins.map(i=>i.name).join(', '):'연결된 MIDI 건반이 없어요. USB로 꽂으면 바로 잡혀요.';
+}
+async function midiOn(ask){
+ if(MA)return midiScan();
+ try{MA=await navigator.requestMIDIAccess();MA.onstatechange=midiScan;midiScan();if(ask&&!mb.classList.contains('on'))alert(mb.title)}
+ catch(e){mb.title='브라우저에서 MIDI 사용이 막혀 있어요. 주소창 왼쪽 사이트 설정에서 MIDI를 허용해 주세요.';if(ask)alert(mb.title)}
+}
+if(navigator.requestMIDIAccess){mb.hidden=false;mb.onclick=()=>{boot();midiOn(true)};
+ // 전에 허용해 둔 적이 있으면 묻지 않고 바로 연결해요
+ if(navigator.permissions)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')midiOn(false)}).catch(()=>{})}
 // ---------- 그림 ----------
 const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100),ff=oc.createBiquadFilter();
 const NF=160,fr=new Float32Array(NF).map((_,i)=>40*2**(i/(NF-1)*9)),mg=new Float32Array(NF),ph=new Float32Array(NF);
