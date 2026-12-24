@@ -269,7 +269,22 @@ export const MMH = [
 <p><b>해보기: M으로 필터 열기</b></p><ol><li>FILTER를 ${g.tap} 하고 cut을 낮춰서 소리를 어둡게 해요.</li><li>MATRIX를 ${g.tap} 하고 엔코더 1로 비어 있는 줄을 골라요.</li><li>엔코더 3으로 Src를 <b>mod knob</b>, 엔코더 2로 Dst를 <b>cuto</b>, 엔코더 4로 Amt를 <b>+40</b>쯤으로 맞춰요.</li><li>건반을 치면서 M을 천천히 돌려요. 올릴수록 밝아지면 연결된 거예요.</li><li>Amt를 −40으로 바꾸면 반대로, M을 올릴수록 어두워져요.</li></ol>
 <p class="note box">M을 돌려도 변화가 없으면 세 가지를 확인하세요. 매트릭스에 mod knob이나 *knb 소스를 쓴 줄이 있는지, 그 줄의 Amt가 0이 아닌지, P11에서 M이 다른 값에 배정돼 있지 않은지예요.</p>
 <p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1.1, 3.4.2 Knobs, 7.8 MATRIX, 7.8.1 Modulation matrix, 7.12.11 P11 Knob assignments, 7.12.13, 부록 Parameter guide의 Modulation sources와 Knob and encoder assignments. 표의 velocity → cuto, mod knob → cuto 예는 매뉴얼의 소스·목적지 이름으로 만든 예시예요.</p>`,
-      c: ['mod knob → cuto 줄을 만들어 M으로 필터를 열어 봤다', 'M을 돌려도 변화가 없을 때 확인할 세 가지를 말할 수 있다'] }
+      c: ['mod knob → cuto 줄을 만들어 M으로 필터를 열어 봤다', 'M을 돌려도 변화가 없을 때 확인할 세 가지를 말할 수 있다'] },
+    { t: 'F, Q 노브는 항상 적용되나요? 어디에 둬야 기본값이에요?', k: '노브는 돌리는 순간에만 값을 바꿔요. 돌리기 전에는 노브가 어디를 가리키든 음색에 저장된 값이 그대로라서, "기본 위치"는 따로 없어요.',
+      h: panel({ F: '컷오프', Q: '레조넌스' }) + `<p><b>1. 항상 적용되나요?</b></p><p>F와 Q는 소리 위에 따로 덧씌워지는 장치가 아니에요. FILTER 화면에 있는 <b>cut</b>(컷오프)과 <b>res</b>(레조넌스) 값을 어느 화면에서든 바로 돌릴 수 있게 꺼내 놓은 손잡이예요. 그래서 이렇게 동작해요.</p><table class="tbl wrap"><thead><tr><th>상황</th><th>실제로 쓰이는 값</th></tr></thead><tbody>
+<tr><td>전원을 켠 직후, 음색을 불러온 직후</td><td>음색에 저장된 값. 노브 위치는 무시돼요</td></tr>
+<tr><td>노브를 돌린 뒤</td><td>노브로 바꾼 값. 음색을 편집한 것과 같아요</td></tr>
+<tr><td>다른 음색을 불러오면</td><td>다시 그 음색에 저장된 값</td></tr></tbody></table>
+<p>노브에 눈금이 있어도 지금 값과 노브가 가리키는 곳은 서로 다를 수 있어요. 노브를 건드리지 않았다면 프리셋을 만든 사람이 정한 소리 그대로 듣고 있는 거예요.</p>
+<p><b>2. 어디에 둬야 기본값이에요?</b></p><p>기준이 되는 노브 위치는 없어요. 기준은 노브가 아니라 <b>음색에 저장된 값</b>이에요.</p><ul><li><b>프리셋 원래 소리로 돌아가기:</b> 노브를 맞추려 하지 말고 음색을 다시 불러와요. A를 ${g.dbl} 하고 Yes예요. 저장하지 않은 편집은 사라져요.</li><li><b>필터가 안 걸린 상태로 만들기:</b> FILTER를 ${g.tap} 하고 엔코더로 cut을 최대(255), res를 0으로 맞춰요. 로우패스 필터가 완전히 열려서 소리를 깎지 않는 상태예요. 숫자를 보면서 맞출 수 있으니 노브보다 엔코더가 정확해요.</li></ul>
+<p><b>3. 노브를 돌릴 때 값이 튀는 게 싫다면: S14</b></p><p>ARP를 ${g.hold} 눌러 SYSTEM의 <b>S14</b>(POT MODE)에서 F, Q, M 세 노브의 반응 방식을 골라요.</p><table class="tbl wrap"><thead><tr><th>S14</th><th>노브를 돌리면</th></tr></thead><tbody>
+<tr><td class="nb">Jump</td><td>돌리는 순간 값이 노브가 가리키는 위치로 바로 뛰어요</td></tr>
+<tr><td class="nb">Scale</td><td>저장된 값에서 출발해요. 남은 회전 범위를 써서 끝까지 돌리면 최소나 최대에 닿아요</td></tr></tbody></table>
+<p>매뉴얼의 예: F를 가운데에 둔 채 컷오프가 낮은 음색을 불러와 F를 오른쪽으로 돌리면, Jump에서는 컷오프가 곧바로 노브 위치(가운데쯤)로 뛰고, Scale에서는 저장된 낮은 값에서부터 올라가요. 연주 중에 소리가 갑자기 바뀌는 게 싫으면 Scale이 맞아요.</p>
+<p><b>해보기</b></p><ol><li>F를 왼쪽 끝까지 돌려 두고, A를 ${g.dbl} 해서 밝은 프리셋을 불러와요.</li><li>건반을 쳐요. F가 왼쪽 끝인데도 소리가 밝으면, 노브 위치가 아니라 저장된 값이 쓰이고 있는 거예요.</li><li>F를 살짝 돌려서 소리가 어떻게 바뀌는지 들어요. 갑자기 어두워지면 S14가 Jump예요.</li><li>S14를 Scale로 바꾸고 1~3을 다시 해서 차이를 들어요.</li></ol>
+<p class="note box">F, Q가 컷오프와 레조넌스를 맡는 건 기본 배정일 때예요. PROGRAM P11이나 SYSTEM S15에서 다른 값으로 바꿔 둔 경우에는 그 값에 대해 같은 방식으로 동작해요. S14의 공장 기본값이 Jump인지 Scale인지는 매뉴얼에 없어서 알 수 없어요. 본체 S14 화면에서 확인하세요.</p>
+<p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1.1, 3.4.2 Knobs, 7.14 SYSTEM의 S14·S15, 부록 Parameter guide의 System knob response (S14)와 Filter cutoff frequency(0~255).</p>`,
+      c: ['노브 위치와 실제 값이 다를 수 있다는 걸 직접 확인했다', 'S14에서 Jump와 Scale의 차이를 들어 봤다'] }
   ] }
 ];
 
