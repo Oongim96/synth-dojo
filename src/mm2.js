@@ -109,6 +109,9 @@ const map = `<table class="tbl"><thead><tr><th>버튼</th><th>${g.tap} 흰 글�
 <tr><td>FX</td><td>딜레이 → 리버브</td><td>UTILITY (U01~U05)</td></tr></tbody></table>`;
 const SRC = '<p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1 (펌웨어 3.1.0), 공식 제품 사진.</p>';
 
+// 유니즌 그림: 보이스 12개를 한 음에 몇 개씩 쓰는지
+const figUni = `<figure class="fig"><svg viewBox="0 0 320 112" role="img" aria-label="보이스 12개를 uni 값만큼씩 묶어 한 음에 써요">${[1, 2, 3, 6].map((u, r) => { let x = 52, b = ''; for (let i = 0; i < 12; i++) { if (i && i % u === 0) x += 5; b += `<rect x="${x}" y="${8 + r * 26}" width="13" height="16" rx="3" fill="${Math.floor(i / u) % 2 ? '#2b6f8f' : HI}"/>`; x += 15; } return `<text x="4" y="${21 + r * 26}" font-size="11" font-weight="700" fill="currentColor">uni ${u}</text>${b}<text x="316" y="${21 + r * 26}" text-anchor="end" font-size="11" fill="currentColor">${12 / u}음</text>`; }).join('')}</svg><figcaption>네모 하나가 보이스 하나, 같은 색 묶음이 건반 하나예요 (음색 하나만 쓸 때)</figcaption></figure>`;
+
 // ---------------- MM2 본체만으로 조작하기 (이 안내만으로 처음부터 끝까지) ----------------
 export const MMH = [
   // ---------------- 본체만으로 ----------------
@@ -241,6 +244,17 @@ export const MMH = [
 <tr><td>U05</td><td>Init System: SYSTEM 설정만 기본값으로</td></tr></tbody></table>
 <ul><li>U02~U04는 컴퓨터의 SysEx 프로그램과 함께 써요. 화면의 "Done"은 컴퓨터가 받았다는 확인이 아니에요.</li><li><b>공장 초기화</b>(전원을 켤 때 A + B + Yes)는 확인 없이 모든 프로그램과 콤비를 지워요. 설정만 되돌리려면 U05를 쓰세요.</li><li>펌웨어를 올리기 전에는 프로그램과 콤비를 먼저 백업하라고 매뉴얼이 안내해요.</li></ul>` + SRC,
       c: ['내 음색을 백업하는 방법을 정했다'] }
+  ] },
+  // ---------------- 쓰다가 물어본 것: 질문이 생길 때마다 이 장 끝에 쪽을 하나씩 더해요 ----------------
+  { g: 'MM2 본체 조작', n: '쓰다가 물어본 것', s: [
+    { t: 'VOICE의 uni 숫자를 올리면?', k: '건반 하나에 보이스를 여러 개 겹쳐서 내요. 소리는 두꺼워지고, 동시에 낼 수 있는 음 수는 줄어요.',
+      h: panel({ ENV: '길게', E1: 'V01', E4: 'uni' }) + lcd('V01   assign uni', 'VOIC  Modern   1', ['쪽 V01', '3과 같음', 'assign 모드', 'uni']) + `<p><b>보이스</b>는 MM2 안에서 소리를 내는 한 벌(오실레이터 3개 + 필터 + 앰프)이고, 모두 12개 있어요. <b>uni</b>(유니즌)는 건반 하나를 눌렀을 때 그 보이스를 몇 개 겹쳐 쓸지 정하는 숫자예요. 고를 수 있는 값은 1, 2, 3, 6이에요.</p>` + figUni + `<table class="tbl"><thead><tr><th>uni</th><th>음색 하나만 쓸 때</th><th>A와 B를 같이 쓸 때 (콤비)</th></tr></thead><tbody>
+<tr><td>1</td><td>12음</td><td>6음</td></tr><tr><td>2</td><td>6음</td><td>3음</td></tr><tr><td>3</td><td>4음</td><td>2음</td></tr><tr><td>6</td><td>2음</td><td>1음</td></tr></tbody></table>
+<ul><li><b>두꺼워지는 이유:</b> 겹친 보이스들이 서로 조금씩 다른 음높이로 울려서예요. 그 어긋남의 양은 <b>V03의 vce</b>(보이스 디튠)가 정해요. vce가 0이면 보이스 디튠이 꺼지니까, uni를 올릴 때는 vce도 같이 확인하세요.</li><li><b>좌우로 넓히기:</b> <b>V02</b>의 팬 스프레드 양을 올리면 겹친 보이스가 좌우로 퍼져요. 모드가 <b>dif</b>면 음마다 자리가 달라지고, <b>bal</b>이면 음 하나가 가운데에 오도록 좌우로 나뉘어요.</li><li><b>음이 끊기는 경우:</b> 보이스를 다 쓰고 있을 때 새 음을 치면 가장 오래된 음이 끊겨요. uni 6으로 화음을 치면 두 음까지만 남아요.</li><li>assign이나 uni를 바꾸는 순간 울리던 음이 끊겨요. 바꾼 뒤 다시 치세요.</li></ul>
+<p><b>해보기</b></p><ol><li>ENV를 ${g.hold} 눌러 VOICE로 가고, 엔코더 1로 <b>V01</b>을 골라요.</li><li>엔코더 4로 uni를 1 → 3으로 올리고 같은 음을 쳐서 비교해요.</li><li>엔코더 1로 <b>V03</b>으로 가서 엔코더 3으로 vce를 0, 24, 60으로 바꿔 보며 두께가 어떻게 달라지는지 들어요.</li><li>리드처럼 한 음씩 칠 때는 uni 3이나 6, 화음을 칠 때는 1이나 2가 음이 덜 끊겨요.</li></ol>
+<p class="note box">매뉴얼은 유니즌을 Modern, Vintage 모드 기준으로만 설명해요. Mono, Legato에서 uni가 어떻게 동작하는지는 매뉴얼에 없어서 직접 들어서 확인해야 해요.</p>
+<p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1.1, 7.11.1 V01 Voice mode, 7.11.2 V02, 7.11.3 V03 Detune, 부록 Parameter guide의 Voice unison과 Pan mode.</p>`,
+      c: ['uni를 1과 3으로 바꿔 가며 같은 음을 비교했다', 'V03의 vce를 바꿔 두께가 달라지는 걸 들었다'] }
   ] }
 ];
 
