@@ -206,3 +206,9 @@ a.dl.fill{background:var(--acc);color:var(--acc-ink)}.patch .fig{margin:8px 0 6p
 .tbl.wrap td:first-child{white-space:normal;word-break:keep-all}
 .fig.shot .sx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}.fig.shot .sx img{max-width:none;width:100%}.sxh{display:none}@media (max-width:800px){.sxh{display:inline}}
 .tbl td.nb,.tbl.wrap td.nb:first-child{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+/* 설정값 해보기: 값 하나 = 카드 하나 */
+.pv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:5px}
+.pv h4{margin:0;font-size:1em;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pv h4 b{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);padding:0 8px;border-radius:6px}
+.pv h4 small{color:var(--dim);font-weight:400;font-size:.85em}
+.try{border-left:3px solid var(--acc);padding-left:10px}.try>b:first-child{color:var(--acc);margin-right:4px}

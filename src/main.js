@@ -1,5 +1,8 @@
 import "./style.css";
-import {MMH,MME,panel,lcd,waves,figSup,figWT,figFM} from "./mm2.js";
+import {MMH,MME,panel,lcd,g as GES,waves,figSup,figWT,figFM} from "./mm2.js";
+import {tryChapters} from "./mm2try.js";
+// 본체 조작: "쓰다가 물어본 것"(마지막 장) 앞에 설정값 해보기 두 장을 끼워 넣어요
+const TRY_AT=MMH.length-1,TRY=tryChapters({panel,lcd,g:GES,figWT,figFM,figSup});MMH.splice(TRY_AT,0,...TRY);
 import {VT} from "./vital.js";
 import {GL,figCent,figBeat} from "./glossary.js";
 import {TONES} from "./tones.js";
@@ -312,6 +315,7 @@ try{ST=JSON.parse(localStorage.getItem('synthlab'))||{};ci=ST.ci||0;si=ST.si||0;
 ST.ck=ST.ck||{};
 if(!ST.ver){const n={};for(const k in ST.ck){const m=k.match(/^2\.(\d+)\.(\d+)$/);n[m?'2.'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.ci===2&&ST.si!=null){ST.si++;si=ST.si}ST.ver=2}
 if(ST.ver<3){for(const k in ST.ck)if(/^(0\.2|8\.\d+)\./.test(k))delete ST.ck[k];if(ST.ci===0&&ST.si===2){ST.si=1;si=1}if(ST.ci===8){ST.si=0;si=0}ST.ver=3}
+if(ST.ver<4){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=TRY_AT?'h'+(+m[1]+TRY.length)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=TRY_AT)ST.hci+=TRY.length;ST.ver=4} // 본체 조작에 장 2개가 끼어들어 뒤 장 번호가 밀림
 if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
 const GUIDE={read:['r',CH_READ],mm2:['h',MMH],mg:['g',MME],mml:['l',MML],mmc:['c',MMC],vt:['v',VTL],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
