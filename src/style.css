@@ -205,3 +205,4 @@ a.dl.fill{background:var(--acc);color:var(--acc-ink)}.patch .fig{margin:8px 0 6p
 .fig.shot{margin:10px 0}.fig.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid var(--line)}
 .tbl.wrap td:first-child{white-space:normal;word-break:keep-all}
 .fig.shot .sx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}.fig.shot .sx img{max-width:none;width:100%}.sxh{display:none}@media (max-width:800px){.sxh{display:inline}}
+.tbl td.nb,.tbl.wrap td.nb:first-child{white-space:nowrap;word-break:normal;overflow-wrap:normal}

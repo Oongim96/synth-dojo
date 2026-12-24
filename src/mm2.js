@@ -254,7 +254,22 @@ export const MMH = [
 <p><b>해보기</b></p><ol><li>ENV를 ${g.hold} 눌러 VOICE로 가고, 엔코더 1로 <b>V01</b>을 골라요.</li><li>엔코더 4로 uni를 1 → 3으로 올리고 같은 음을 쳐서 비교해요.</li><li>엔코더 1로 <b>V03</b>으로 가서 엔코더 3으로 vce를 0, 24, 60으로 바꿔 보며 두께가 어떻게 달라지는지 들어요.</li><li>리드처럼 한 음씩 칠 때는 uni 3이나 6, 화음을 칠 때는 1이나 2가 음이 덜 끊겨요.</li></ol>
 <p class="note box">매뉴얼은 유니즌을 Modern, Vintage 모드 기준으로만 설명해요. Mono, Legato에서 uni가 어떻게 동작하는지는 매뉴얼에 없어서 직접 들어서 확인해야 해요.</p>
 <p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1.1, 7.11.1 V01 Voice mode, 7.11.2 V02, 7.11.3 V03 Detune, 부록 Parameter guide의 Voice unison과 Pan mode.</p>`,
-      c: ['uni를 1과 3으로 바꿔 가며 같은 음을 비교했다', 'V03의 vce를 바꿔 두께가 달라지는 걸 들었다'] }
+      c: ['uni를 1과 3으로 바꿔 가며 같은 음을 비교했다', 'V03의 vce를 바꿔 두께가 달라지는 걸 들었다'] },
+    { t: '매트릭스에 연결해 쓰는 건 뭐고, M 노브는 뭘 조절해요?', k: '매트릭스는 "무엇이 → 무엇을 → 얼마나" 움직일지 잇는 연결판이에요. M 노브는 그 연결판에 꽂아 쓰는 손잡이라서, 연결한 줄이 없으면 돌려도 소리가 안 바뀌어요.',
+      h: `<p><b>1. 매트릭스에 연결해서 쓰는 것</b></p><div class="flow"><div>소스 Src<small>움직이는 쪽</small></div><i>→</i><div>양 Amt<small>−99 ~ +99</small></div><i>→</i><div>목적지 Dst<small>움직여지는 값</small></div></div><p>LFO, ENV3, 벨로시티(건반 세기), 애프터터치, 모드휠 같은 것들은 혼자서는 소리를 바꾸지 않아요. 매트릭스에서 "이걸로 저걸 움직여라" 하고 한 줄을 만들어야 효과가 들려요. 줄은 프로그램마다 12개(M01~M12)예요. ENV1(음량)과 ENV2(필터)만 처음부터 연결돼 있어요.</p>` + lcd('M01 Src:lfo1*whl', 'Dst:ptch Amt: +8', ['줄 M01~M12', '목적지 Dst', '소스 Src', '양 Amt'], '매뉴얼의 예: LFO1 × 모드휠 → 음높이. 휠을 올리면 비브라토가 걸려요') + `<table class="tbl wrap"><thead><tr><th>하고 싶은 것</th><th>Src</th><th>Dst</th><th>Amt</th></tr></thead><tbody>
+<tr><td>항상 걸리는 비브라토</td><td class="nb">lfo1</td><td class="nb">ptch</td><td>작은 +</td></tr>
+<tr><td>필터가 저절로 열렸다 닫히기</td><td class="nb">lfo1</td><td class="nb">cuto</td><td>+</td></tr>
+<tr><td>세게 칠수록 밝게</td><td class="nb">velocity</td><td class="nb">cuto</td><td>+</td></tr></tbody></table>
+<p>Amt가 0에서 멀수록 많이 움직이고, − 값이면 반대 방향으로 움직여요.</p>
+<p><b>2. M 노브가 조절하는 것</b></p>` + panel({ M: '돌리기', MATRIX: '탭' }) + `<p>M은 기본 상태에서 특정 값을 직접 바꾸는 노브가 아니에요. <b>mod knob</b>이라는 소스의 값(0~127)을 바꿔요. 이 소스를 매트릭스에서 어디에 연결했느냐에 따라 M이 하는 일이 정해져요. 그래서 프리셋마다 M을 돌렸을 때 바뀌는 게 다르고, 연결한 줄이 없는 음색에서는 아무 변화가 없어요.</p><table class="tbl wrap"><thead><tr><th>Src</th><th>Dst</th><th>M을 올리면</th></tr></thead><tbody>
+<tr><td class="nb">mod knob</td><td class="nb">cuto</td><td>필터가 열려서 밝아져요 (Amt가 + 일 때)</td></tr>
+<tr><td class="nb">lfo1*knb</td><td class="nb">ptch</td><td>비브라토가 깊어져요. M이 0이면 비브라토가 없어요</td></tr></tbody></table>
+<ul><li>이름 끝에 <b>*knb</b>가 붙은 소스(lfo1*knb, lfo2*knb, lfo3*knb, arp *knb, rnd2*knb)는 "그 소스 × M 노브"예요. M이 그 효과의 깊이 조절이 돼요.</li><li>MATRIX를 여러 번 ${g.tap} 하면 매트릭스 → 오퍼레이터 → Mod knob 쪽 순서로 넘어가요. Mod knob 쪽에서는 엔코더 4로 같은 값을 바꿀 수 있어요.</li><li>음색을 불러온 직후에는 노브를 돌리기 전까지 저장된 값이 그대로예요.</li></ul>
+<p><b>3. M을 아예 다른 값에 배정하기</b></p><p>LFO를 ${g.hold} 눌러 PROGRAM의 <b>P11</b>로 가면 F, Q, M 노브가 맡을 값을 음색마다 정할 수 있어요. 엔코더 4가 M이에요. <b>SYS</b>는 SYSTEM S15에서 정한 전체 기본값을 따른다는 뜻이고, <b>mod</b>가 위에서 설명한 mod knob이에요. cut(컷오프), res(레조넌스), drv(드라이브), lf1(LFO1 속도), m01(매트릭스 1번 줄의 Amt) 같은 값을 고르면 M이 매트릭스를 거치지 않고 그 값을 바로 돌려요.</p>
+<p><b>해보기: M으로 필터 열기</b></p><ol><li>FILTER를 ${g.tap} 하고 cut을 낮춰서 소리를 어둡게 해요.</li><li>MATRIX를 ${g.tap} 하고 엔코더 1로 비어 있는 줄을 골라요.</li><li>엔코더 3으로 Src를 <b>mod knob</b>, 엔코더 2로 Dst를 <b>cuto</b>, 엔코더 4로 Amt를 <b>+40</b>쯤으로 맞춰요.</li><li>건반을 치면서 M을 천천히 돌려요. 올릴수록 밝아지면 연결된 거예요.</li><li>Amt를 −40으로 바꾸면 반대로, M을 올릴수록 어두워져요.</li></ol>
+<p class="note box">M을 돌려도 변화가 없으면 세 가지를 확인하세요. 매트릭스에 mod knob이나 *knb 소스를 쓴 줄이 있는지, 그 줄의 Amt가 0이 아닌지, P11에서 M이 다른 값에 배정돼 있지 않은지예요.</p>
+<p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1.1, 3.4.2 Knobs, 7.8 MATRIX, 7.8.1 Modulation matrix, 7.12.11 P11 Knob assignments, 7.12.13, 부록 Parameter guide의 Modulation sources와 Knob and encoder assignments. 표의 velocity → cuto, mod knob → cuto 예는 매뉴얼의 소스·목적지 이름으로 만든 예시예요.</p>`,
+      c: ['mod knob → cuto 줄을 만들어 M으로 필터를 열어 봤다', 'M을 돌려도 변화가 없을 때 확인할 세 가지를 말할 수 있다'] }
   ] }
 ];
 
