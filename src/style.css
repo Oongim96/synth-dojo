@@ -206,6 +206,18 @@ a.dl.fill{background:var(--acc);color:var(--acc-ink)}.patch .fig{margin:8px 0 6p
 .tbl.wrap td:first-child{white-space:normal;word-break:keep-all}
 .fig.shot .sx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}.fig.shot .sx img{max-width:none;width:100%}.sxh{display:none}@media (max-width:800px){.sxh{display:inline}}
 .tbl td.nb,.tbl.wrap td.nb:first-child{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+/* 화면 글자 뜻 표: 영어 원래 말은 단어 중간에서 끊지 않아요 */
+.tbl.mean{overflow-wrap:break-word;word-break:keep-all}
+.tbl.mean th,.tbl.mean td{overflow-wrap:break-word;word-break:keep-all}
+.tbl.mean:has(th:nth-child(3)) td:nth-child(-n+2),.tbl.mean:has(th:nth-child(3)) th:nth-child(-n+2){white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.tbl.mean td:nth-child(n+3),.tbl.mean td:nth-child(2):last-child{white-space:normal}
+@media (max-width:560px){
+ .tbl.mean,.tbl.mean thead,.tbl.mean tbody,.tbl.mean tr,.tbl.mean th,.tbl.mean td{display:block;width:auto}
+ .tbl.mean thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .tbl.mean tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:8px 10px;background:var(--card)}
+ .tbl.mean td{border:none;padding:2px 0;white-space:normal!important;font-weight:400}
+ .tbl.mean td:first-child{font-weight:700}
+}
 /* 설정값 해보기: 값 하나 = 카드 하나 */
 .pv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:5px}
 .pv h4{margin:0;font-size:1em;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}

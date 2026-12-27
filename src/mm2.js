@@ -168,48 +168,98 @@ export const MMH = [
   ] },
   { g: 'MM2 본체 조작', n: '음색 만들기', s: [
     { t: '오실레이터 화면', k: 'OSC를 탭할 때마다 OSC1 → 2 → 3. 네 칸은 알고리즘, shp, coa, fin이에요.',
-      h: panel({ OSC: '탭' }) + lcd('OSC1 shp coa fin', 'Saw   52  +0  -5', ['알고리즘(파형)', 'shp 모양', 'coa 반음', 'fin 센트']) + `<ul><li><b>알고리즘:</b> Sine, SinF, SinH, TrPs, TrSw, TrSq, Saw, Sup1, Sup2, SwHs, Squr, SqHs</li><li>OSC1에만: <b>fmSi, fmTr, fmSw, fmSq</b> (FM). OSC2·3에만: <b>WT01~WT48</b> (웨이브테이블)</li><li><b>shp</b> 0~127: 파형 모양을 바꿔요. FM에서는 FM 양, 웨이브테이블에서는 읽는 위치예요.</li><li><b>coa</b> −24~+24 반음, <b>fin</b> −25~+25 센트</li></ul>` + SRC,
-      c: ['OSC1을 Saw로, OSC2를 Saw + fin +10으로 맞췄다'] },
+      h: panel({ OSC: '탭' }) + lcd('OSC1 shp coa fin', 'Saw   52  +0  -5', ['알고리즘(파형)', 'shp 모양', 'coa 반음', 'fin 센트']) + `<p>위 줄의 짧은 글자가 아래 값의 이름이에요. 뜻을 먼저 읽고 나서 돌려요.</p><table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>아래 줄 왼쪽</td><td>Algorithm</td><td>오실레이터가 내는 소리의 종류예요. Saw는 톱니, Squr는 사각이에요.</td></tr>
+<tr><td>shp</td><td>Shape</td><td>고른 종류 안에서 파형의 모양을 바꾸는 칸이에요. 0~127. FM 종류에서는 FM의 양, 웨이브테이블에서는 읽는 위치예요.</td></tr>
+<tr><td>coa</td><td>Coarse</td><td>음높이를 반음 단위로 옮겨요. 반음은 바로 옆 건반까지의 거리예요. +12면 한 옥타브 위, −12면 한 옥타브 아래. 범위는 −24~+24예요.</td></tr>
+<tr><td>fin</td><td>Fine</td><td>음높이를 센트 단위로 아주 조금 옮겨요. 센트는 반음을 100으로 나눈 단위예요. 범위는 −25~+25. 두 오실레이터를 살짝 어긋나게 해서 소리를 두껍게 만들 때 써요.</td></tr></tbody></table>
+<ul><li><b>알고리즘:</b> Sine, SinF, SinH, TrPs, TrSw, TrSq, Saw, Sup1, Sup2, SwHs, Squr, SqHs</li><li>OSC1에만: <b>fmSi, fmTr, fmSw, fmSq</b> (FM). OSC2·3에만: <b>WT01~WT48</b> (웨이브테이블)</li><li>종류마다 shp가 하는 일의 자세한 표는 다음 장 <b>화면 글자 뜻</b>에 있어요.</li></ul>` + SRC,
+      c: ['OSC 화면의 shp, coa, fin이 무슨 뜻인지 말할 수 있다', 'OSC1을 Saw로, OSC2를 Saw + fin +10으로 맞췄다'] },
     { t: '믹서와 드라이브', k: 'OSC를 길게 눌러 MIXER. 레벨이 0인 오실레이터는 들리지 않아요.',
-      h: panel({ OSC: '길게' }) + lcd('MIX1 mx2 mx3 nze', ' 84   65   0  25', ['OSC1 음량', 'OSC2 음량', 'OSC3 음량', '노이즈']) + `<p>FILTER를 ${g.hold} 누르거나, MIXER에서 ${g.alt} DRIVE가 보여요.</p>` + lcd('         drv mix', '          32  +3', ['', '', 'drv 드라이브', 'mix 출력']) + `<ul><li><b>drv:</b> 소리를 거칠고 두껍게. <b>mix:</b> 프로그램 출력 음량(−24~+24)</li><li>mix를 너무 올리면 출력에서 찌그러질 수 있어요.</li></ul>` + SRC,
+      h: panel({ OSC: '길게' }) + lcd('MIX1 mx2 mx3 nze', ' 84   65   0  25', ['OSC1 음량', 'OSC2 음량', 'OSC3 음량', '노이즈']) + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>MIX1</td><td>Mix 1</td><td>OSC1의 음량이에요. 0~127. 0이면 OSC1이 안 들려요.</td></tr>
+<tr><td>mx2</td><td>Mix 2</td><td>OSC2의 음량이에요. OSC2 화면에서 파형을 골라도 mx2가 0이면 안 들려요.</td></tr>
+<tr><td>mx3</td><td>Mix 3</td><td>OSC3의 음량이에요.</td></tr>
+<tr><td>nze</td><td>Noise</td><td>화이트 노이즈의 음량이에요. 음높이 없이 "쉬" 하는 소리예요.</td></tr></tbody></table>
+<p>FILTER를 ${g.hold} 누르거나, MIXER에서 ${g.alt} DRIVE가 보여요.</p>` + lcd('         drv mix', '          32  +3', ['', '', 'drv 드라이브', 'mix 출력']) + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>drv</td><td>Drive</td><td>소리를 일부러 찌그러뜨려 거칠고 두껍게 하는 양이에요. off, 1~127.</td></tr>
+<tr><td>mix</td><td>Program volume</td><td>이 프로그램의 출력 음량이에요. −24~+24. 너무 올리면 출력에서 찌그러질 수 있어요. 믹서의 MIX1과는 다른 값이에요.</td></tr></tbody></table>` + SRC,
       c: ['mx2를 올려 OSC2가 섞이는 걸 들었다'] },
     { t: '필터', k: 'FILTER 주 화면은 종류·cut·res·env, 보조 화면은 응답·kbd·fm3이에요.',
-      h: panel({ FILTER: '탭', F: '', Q: '' }) + lcd('FLTR cut res env', 'LP2  100  32 +12', ['종류', 'cut 0~255', 'res 0~127', 'env −99~+99']) + lcd('FLTR     kbd fm3', 'MM2       34  15', ['응답 MM2/VNT', '', 'kbd 키 트래킹', 'fm3 OSC3 FM'], 'FILTER를 한 번 더 탭하면 보조 화면') + `<ul><li><b>종류:</b> LP1~LP4(숫자가 클수록 가파름), HP2, BP2, Not(노치), Pha(페이저)</li><li><b>env:</b> ENV2가 컷오프를 여는 양. 주 화면에서 ${g.alt} ENV2가 바로 보여요.</li><li><b>MM2/VNT:</b> 레조넌스를 올렸을 때의 성격이 달라요. MM2는 저음이 유지돼요.</li><li><b>kbd:</b> 높은 음일수록 컷오프도 따라 올라가게 해요.</li></ul>` + SRC,
-      c: ['LP2에서 cut을 내리며 어두워지는 걸 들었다', 'env를 +60으로 올리고 Alt로 ENV2를 짧게 만들어 "뽀옹" 소리를 냈다'] },
+      h: panel({ FILTER: '탭', F: '', Q: '' }) + lcd('FLTR cut res env', 'LP2  100  32 +12', ['종류', 'cut 0~255', 'res 0~127', 'env −99~+99']) + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>LP2 같은 종류</td><td>Filter type</td><td>무엇을 통과시키는지예요. LP는 로우패스(높은 쪽을 깎음), HP는 하이패스, BP는 밴드패스, Not는 노치, Pha는 페이저예요. LP 뒤 숫자가 클수록 더 가파르게 깎아요.</td></tr>
+<tr><td>cut</td><td>Cutoff</td><td>컷오프예요. 필터가 깎기 시작하는 높이예요. 로우패스에서 내리면 어두워져요. 노브 F도 기본 배정에서는 이 값을 돌려요.</td></tr>
+<tr><td>res</td><td>Resonance</td><td>레조넌스예요. 컷오프 바로 그 높이를 강조해요. 올리면 "뾰옹" 하는 울림이 생겨요. 노브 Q도 기본 배정에서는 이 값을 돌려요.</td></tr>
+<tr><td>env</td><td>Envelope amount</td><td>ENV2가 컷오프를 움직이는 양이에요. +면 누를 때마다 필터가 열렸다 닫히고, 0이면 ENV2를 바꿔도 필터는 그대로예요. 주 화면에서 ${g.alt} ENV2가 바로 보여요.</td></tr></tbody></table>` + lcd('FLTR     kbd fm3', 'MM2       34  15', ['응답 MM2/VNT', '', 'kbd 키 트래킹', 'fm3 OSC3 FM'], 'FILTER를 한 번 더 탭하면 보조 화면') + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>MM2 / VNT</td><td>Response / Vintage</td><td>필터의 성격이에요. MM2는 레조넌스를 올려도 저음이 유지되게 보정하고, VNT(빈티지)는 절반만 보정해요.</td></tr>
+<tr><td>kbd</td><td>Keyboard tracking</td><td>높은 건반을 칠수록 컷오프도 따라 올라가게 하는 정도예요. 0~100%.</td></tr>
+<tr><td>fm3</td><td>Filter FM</td><td>OSC3가 컷오프를 아주 빠르게 흔드는 양이에요. 올리면 거칠고 지글거려요.</td></tr></tbody></table>` + SRC,
+      c: ['cut, res, env가 무슨 뜻인지 말할 수 있다', 'LP2에서 cut을 내리며 어두워지는 걸 들었다', 'env를 +60으로 올리고 Alt로 ENV2를 짧게 만들어 "뽀옹" 소리를 냈다'] },
     { t: '엔벨로프와 보이스', k: 'ENV1은 음량, ENV2는 필터, ENV3은 자유. ENV를 길게 누르면 VOICE예요.',
-      h: panel({ ENV: '탭 / 길게' }) + lcd('ADSR3       ENV3', ' 42   64  32  32', ['A 어택', 'D 디케이', 'S 서스테인', 'R 릴리즈'], '엔벨로프 화면의 예 (값은 0~127)') + `<p>ENV를 ${g.hold} 누르면 VOICE 메뉴예요. 엔코더 1로 쪽을 넘겨요.</p><table class="tbl"><tbody>
-<tr><td>V01</td><td>보이스 모드(Modern, Vintage, Mono, Legato)와 유니즌(1, 2, 3, 6)</td></tr>
-<tr><td>V02</td><td>팬 스프레드, <b>gld</b> 글라이드</td></tr><tr><td>V03</td><td>보이스 디튠, 오실레이터 디튠</td></tr>
-<tr><td>V04</td><td>피치 벤드 범위</td></tr><tr><td>V05</td><td>벨로시티 감도: vca(음량), flt(필터 엔벨로프 양)</td></tr>
-<tr><td>V06</td><td>엔벨로프 리셋</td></tr><tr><td>V07</td><td>오실레이터 위상 리셋 (FM 소리에 유용)</td></tr></tbody></table>
+      h: panel({ ENV: '탭 / 길게' }) + lcd('ADSR3       ENV3', ' 42   64  32  32', ['A 어택', 'D 디케이', 'S 서스테인', 'R 릴리즈'], '엔벨로프 화면의 예 (값은 0~127)') + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>A</td><td>Attack</td><td>건반을 누른 뒤 소리가 최대까지 올라가는 시간이에요.</td></tr>
+<tr><td>D</td><td>Decay</td><td>최대에서 서스테인 높이까지 내려가는 시간이에요.</td></tr>
+<tr><td>S</td><td>Sustain</td><td>건반을 누르고 있는 동안 유지되는 높이예요. 이 칸만 시간이 아니라 크기예요.</td></tr>
+<tr><td>R</td><td>Release</td><td>손을 뗀 뒤 소리가 사라지는 시간이에요.</td></tr></tbody></table>
+<p>ENV를 ${g.hold} 누르면 VOICE 메뉴예요. 엔코더 1로 쪽을 넘겨요.</p><table class="tbl wrap mean"><thead><tr><th>쪽</th><th>화면 글자</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>V01</td><td>assign, uni</td><td>assign은 보이스를 어떻게 나눌지(Modern, Vintage, Mono, Legato)예요. uni는 유니즌, 건반 하나에 보이스를 몇 개 겹칠지(1, 2, 3, 6)예요.</td></tr>
+<tr><td>V02</td><td>pansprd, gld</td><td>pansprd는 좌우로 펴는 양이에요. gld는 글라이드, 음과 음 사이에서 음높이가 미끄러지는 시간이에요.</td></tr>
+<tr><td>V03</td><td>vce, osc</td><td>vce는 보이스끼리의 음높이 어긋남, osc는 칠 때마다 OSC2·3이 조금씩 어긋나는 양이에요.</td></tr>
+<tr><td>V04</td><td>dwn, up</td><td>피치 벤드 휠을 내리거나 올렸을 때 몇 반음 움직이는지예요.</td></tr>
+<tr><td>V05</td><td>vca, flt</td><td>건반 세기가 음량(vca)과 필터 엔벨로프 양(flt)에 미치는 정도예요.</td></tr>
+<tr><td>V06</td><td>env1 2 3</td><td>엔벨로프 리셋. on이면 새로 칠 때 0에서 다시 시작해요.</td></tr>
+<tr><td>V07</td><td>Phase Reset</td><td>오실레이터 위상 리셋. on이면 칠 때마다 파형이 같은 지점에서 출발해요.</td></tr></tbody></table>
 <p class="note">유니즌을 올리면 동시에 낼 수 있는 음 수가 줄어요. 유니즌 6이면 한 음색일 때 2음이에요.</p>` + SRC,
-      c: ['V01에서 Legato로 바꾸고 gld를 올려 미끄러지는 리드를 쳐봤다'] },
+      c: ['A, D, S, R과 uni, gld가 무슨 뜻인지 말할 수 있다', 'V01에서 Legato로 바꾸고 gld를 올려 미끄러지는 리드를 쳐봤다'] },
     { t: 'LFO와 매트릭스', k: 'LFO는 매트릭스에 연결해야 들려요. 한 줄 = 소스 하나 → 목적지 하나 × 양.',
-      h: panel({ MATRIX: '탭', LFO: '' }) + lcd('M01 Src:lfo1*whl', 'Dst:ptch Amt: +8', ['줄 M01~M12', '목적지 Dst', '소스 Src', '양 −99~+99']) + lcd('LFO1 wav spd mod', 'bi sin    48 vce', ['wav 파형', 'wav 파형', 'spd 속도', 'mod 모드']) + `<p>매뉴얼에 나오는 기본 레시피예요.</p><table class="tbl"><thead><tr><th>효과</th><th>LFO 파형</th><th>매트릭스</th></tr></thead><tbody>
+      h: panel({ MATRIX: '탭', LFO: '' }) + lcd('M01 Src:lfo1*whl', 'Dst:ptch Amt: +8', ['줄 M01~M12', '목적지 Dst', '소스 Src', '양 −99~+99']) + lcd('LFO1 wav spd mod', 'bi sin    48 vce', ['wav 파형', 'wav 파형', 'spd 속도', 'mod 모드']) + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>wav</td><td>Waveform</td><td>LFO가 흔드는 모양이에요. 앞의 bi는 원래 값의 위아래, uni는 한쪽으로만 움직여요.</td></tr>
+<tr><td>spd</td><td>Speed</td><td>흔드는 속도예요. 127 위로 올리면 /4, /8 같은 템포 싱크 값이 돼요.</td></tr>
+<tr><td>mod</td><td>Mode</td><td>LFO가 언제 시작하는지예요. vce 음마다 따로, one 한 번만, key 칠 때마다 처음부터, fre 계속 돎.</td></tr>
+<tr><td>Src</td><td>Source</td><td>움직이는 쪽이에요. lfo1, env3, modwheel 같은 이름이에요.</td></tr>
+<tr><td>Dst</td><td>Destination</td><td>움직여질 값이에요. ptch는 음높이, cuto는 컷오프, vca는 음량이에요.</td></tr>
+<tr><td>Amt</td><td>Amount</td><td>움직이는 양과 방향이에요. −99~+99. 0이면 연결이 없는 것과 같아요.</td></tr></tbody></table>
+<p>매뉴얼에 나오는 기본 레시피예요.</p><table class="tbl"><thead><tr><th>효과</th><th>LFO 파형</th><th>매트릭스</th></tr></thead><tbody>
 <tr><td>비브라토</td><td>bi sin</td><td>lfo1 → ptch, 작은 + 값</td></tr>
 <tr><td>필터 움직임</td><td>uni ad_A</td><td>lfo1 → cuto, + 값 (컷오프는 낮게)</td></tr>
 <tr><td>트레몰로</td><td>uni ad_A, 모드 vce</td><td>lfo1 → vca, <b>− 값</b></td></tr></tbody></table>
-<ul><li><b>모드:</b> vce 음마다 따로, one 한 번만, key 칠 때마다 처음부터, fre 계속 돎</li><li><b>spd</b>를 127 위로 올리면 /4, /8 같은 템포 싱크 값이 돼요.</li><li>매트릭스 줄에서 ${g.alt} 그 줄의 소스(LFO, ENV 등) 화면이 보여요.</li><li>MATRIX를 다시 탭하면 연산자(Lag, Mult1, Mult2), 한 번 더 탭하면 모드 노브 화면이에요.</li><li><b>lfo1*whl</b>처럼 *가 붙은 소스는 "LFO1 × 모드휠"이에요. 휠을 올릴 때만 비브라토가 걸려요.</li></ul>` + SRC,
-      c: ['M01에 lfo1 → ptch로 비브라토를 만들었다', 'M02에 lfo2 → cuto로 필터 움직임을 만들었다'] },
+<ul><li>매트릭스 줄에서 ${g.alt} 그 줄의 소스(LFO, ENV 등) 화면이 보여요.</li><li>MATRIX를 다시 탭하면 연산자(Lag, Mult1, Mult2), 한 번 더 탭하면 모드 노브 화면이에요.</li><li><b>lfo1*whl</b>처럼 *가 붙은 소스는 "LFO1 × 모드휠"이에요. 휠을 올릴 때만 비브라토가 걸려요. knb는 M 노브예요.</li></ul>` + SRC,
+      c: ['Src, Dst, Amt가 무슨 뜻인지 말할 수 있다', 'M01에 lfo1 → ptch로 비브라토를 만들었다', 'M02에 lfo2 → cuto로 필터 움직임을 만들었다'] },
     { t: '이펙트', k: 'FX를 탭하면 딜레이, 한 번 더 탭하면 리버브. Alt를 누르면 코러스와 EQ.',
-      h: panel({ FX: '탭' }) + lcd('DLAY tim fbk lvl', 'dig   64  40  30', ['종류', 'tim 시간', 'fbk 피드백', 'lvl 음량'], '값은 예시') + lcd('REVB dcy mod lvl', '      70  20  25', ['', 'dcy 길이', 'mod 흔들림', 'lvl 음량'], '값은 예시') + `<ul><li><b>딜레이 종류:</b> dig, lpf1, lpf2(반복할수록 어두워짐), mod1, mod2(흔들림), pp1, pp2(좌우 핑퐁)</li><li><b>tim</b>을 127 위로 올리면 /16, /8t, /8, /4t, /8., /4 템포 싱크. 싱크 최대 길이는 1초예요.</li><li>FX 화면에서 ${g.alt} P04: <b>cho</b> 코러스(off, 1, 2, 1+2), <b>eq</b>(−는 고음 깎기, +는 저음 깎기)</li></ul>` + SRC,
-      c: ['딜레이를 템포 싱크(/8.)로 맞춰봤다'] },
+      h: panel({ FX: '탭' }) + lcd('DLAY tim fbk lvl', 'dig   64  40  30', ['종류', 'tim 시간', 'fbk 피드백', 'lvl 음량'], '값은 예시') + lcd('REVB dcy mod lvl', '      70  20  25', ['', 'dcy 길이', 'mod 흔들림', 'lvl 음량'], '값은 예시') + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>tim</td><td>Time</td><td>메아리가 돌아오는 간격이에요. 127 위로 올리면 /8, /4 같은 템포 싱크가 돼요. 싱크 최대 길이는 1초예요.</td></tr>
+<tr><td>fbk</td><td>Feedback</td><td>메아리를 다시 딜레이에 넣는 양이에요. 올릴수록 여러 번 되풀이돼요.</td></tr>
+<tr><td>lvl</td><td>Level</td><td>딜레이나 리버브로 보내는 양이에요. 0이면 그 이펙트가 안 들려요.</td></tr>
+<tr><td>dcy</td><td>Decay</td><td>리버브 울림이 사라지는 시간이에요. 작으면 작은 방, 크면 큰 홀 같아요.</td></tr>
+<tr><td>mod</td><td>Modulation</td><td>리버브 울림 안에서 음높이를 살짝 흔드는 양이에요. LFO 화면의 mod(모드)와는 다른 글자예요.</td></tr>
+<tr><td>cho</td><td>Chorus</td><td>P04의 코러스예요. off, 1, 2, 1+2.</td></tr>
+<tr><td>eq</td><td>EQ</td><td>P04의 톤 조절이에요. −는 고음 깎기, +는 저음 깎기, 0은 안 걸림.</td></tr></tbody></table>
+<ul><li><b>딜레이 종류:</b> dig(깨끗한 메아리), lpf1, lpf2(반복할수록 어두워짐), mod1, mod2(흔들림), pp1, pp2(좌우 핑퐁)</li><li>FX 화면에서 ${g.alt} P04가 보여요.</li></ul>` + SRC,
+      c: ['tim, fbk, lvl, dcy가 무슨 뜻인지 말할 수 있다', '딜레이를 템포 싱크(/8.)로 맞춰봤다'] },
     { t: '아르페지에이터', k: 'ARP 화면에서 Alt를 누른 채 P02에서 켜요.',
-      h: panel({ ARP: '탭' }) + lcd('ARPG gte oct spd', 'up    64   1 /16', ['방식', 'gte 길이', 'oct 옥타브', 'spd 속도'], '값은 예시') + `<ul><li><b>방식:</b> up, 3up, dwn, 3dn, u&amp;d, rnd, asp(친 순서), mod(모듈레이션만)</li><li>켜고 끄기, 래치, 템포는 ARP 주 화면에서 ${g.alt} P02에 있어요.</li><li>ARP를 한 번 더 탭하면 16스텝 패턴 화면이에요. 스텝마다 모듈레이션 값과 음 동작을 정해요.</li></ul>` + SRC }
-    ,{ t: '따라 하기: 본체만으로 리드 음색 하나 만들기', k: '초기화 → OSC → MIXER → FILTER → ENV → MATRIX → FX → 저장.',
+      h: panel({ ARP: '탭' }) + lcd('ARPG gte oct spd', 'up    64   1 /16', ['방식', 'gte 길이', 'oct 옥타브', 'spd 속도'], '값은 예시') + `<table class="tbl wrap mean"><thead><tr><th>화면 글자</th><th>원래 말</th><th>무슨 뜻</th></tr></thead><tbody>
+<tr><td>up 같은 방식</td><td>Direction</td><td>음을 어떤 순서로 낼지예요. up은 낮은 음에서 높은 음으로, dwn은 반대, rnd는 아무 순서, asp는 친 순서예요.</td></tr>
+<tr><td>gte</td><td>Gate</td><td>한 음을 한 칸 길이 중 얼마 동안 울릴지예요. 낮으면 톡톡 끊기고, 높으면 다음 음까지 이어져요.</td></tr>
+<tr><td>oct</td><td>Octaves</td><td>누른 음들을 몇 옥타브 위까지 더 되풀이할지예요. 0~3.</td></tr>
+<tr><td>spd</td><td>Speed</td><td>한 칸의 길이예요. /16이면 16분음표마다 다음 음이 나요.</td></tr>
+<tr><td>arp</td><td>Arp on/off</td><td>P02의 켜기 스위치예요. off면 ARP 화면 값을 바꿔도 자동 연주가 시작되지 않아요.</td></tr>
+<tr><td>lat</td><td>Latch</td><td>래치. 켜면 건반에서 손을 떼도 계속 연주해요.</td></tr>
+<tr><td>bpm</td><td>Beats per minute</td><td>1분에 몇 박인지예요. 아르페지오 빠르기가 이 템포를 따라요.</td></tr></tbody></table>
+<ul><li>켜고 끄기, 래치, 템포는 ARP 주 화면에서 ${g.alt} P02에 있어요.</li><li>ARP를 한 번 더 탭하면 16스텝 패턴 화면이에요. 스텝마다 모듈레이션 값과 음 동작을 정해요.</li></ul>` + SRC }
+    ,{ t: '따라 하기: 본체만으로 리드 음색 하나 만들기', k: '초기화 → OSC → MIXER → FILTER → ENV → MATRIX → FX → 저장. 단계마다 만지는 글자의 뜻을 먼저 적었어요.',
       h: `<ol>
-<li><b>초기화:</b> FX ${g.hold} → 엔코더 1로 U01 → Yes ${g.hold}.</li>
+<li><b>초기화:</b> FX ${g.hold} → 엔코더 1로 U01 → Yes ${g.hold}. U01은 Init Current, 지금 편집 중인 소리를 기본 소리로 되돌리는 기능이에요.</li>
 <li><b>소리 낼 준비:</b> Alt/No를 ${g.tap}하면 OSC~FX 버튼이 건반이 돼요. 값을 바꿀 때는 Alt/No를 다시 탭해요. (외부 건반이 있으면 이 단계는 건너뛰어요.)</li>
-<li><b>OSC1:</b> OSC ${g.tap} → 엔코더 1로 Saw.</li>
-<li><b>OSC2:</b> OSC를 한 번 더 ${g.tap} → 엔코더 1로 Saw, 엔코더 4(fin)를 +10.</li>
-<li><b>MIXER:</b> OSC ${g.hold} → 엔코더 2(mx2)를 90 근처로.</li>
-<li><b>FILTER:</b> FILTER ${g.tap} → 엔코더 1로 LP2, 엔코더 2(cut) 200, 엔코더 3(res) 15.</li>
-<li><b>ENV1:</b> ENV ${g.tap} → A 0, D 64, S 115, R 15.</li>
-<li><b>모노와 글라이드:</b> ENV ${g.hold} → V01에서 엔코더 3으로 Legato → 엔코더 1로 V02 → 엔코더 4(gld) 15.</li>
-<li><b>비브라토:</b> MATRIX ${g.tap} → M01에서 엔코더 3으로 Src lfo1*whl, 엔코더 2로 Dst ptch, 엔코더 4로 Amt +8.</li>
-<li><b>딜레이:</b> FX ${g.tap} → 엔코더 4(lvl) 25, 엔코더 3(fbk) 30. FX를 한 번 더 탭 → 리버브 lvl 15.</li>
-<li><b>밝기 맞추기:</b> 소리를 내면서 노브 F를 돌려 정해요.</li>
-<li><b>저장:</b> A ${g.tap} → A ${g.hold} → 엔코더 4로 빈 칸(P120 이후) → Yes.</li></ol>` + panel({ FX: '1', OSC: '3~5', FILTER: '6', ENV: '7~8', MATRIX: '9', A: '12' }, '누르는 순서') + `<p class="note">숫자는 범위 안에서 고른 출발 값이에요. 기기에서 소리를 들으면서 맞추세요.</p>`,
+<li><b>OSC1:</b> OSC ${g.tap} → 엔코더 1로 Saw. Saw는 톱니파, 밝은 리드의 기본 재료예요.</li>
+<li><b>OSC2:</b> OSC를 한 번 더 ${g.tap} → 엔코더 1로 Saw, 엔코더 4를 +10. 엔코더 4의 이름은 <b>fin</b>(Fine)이고, 음높이를 센트 단위로 아주 조금 옮기는 칸이에요. +10이면 OSC2가 OSC1보다 10센트 높아서, 둘이 같이 울릴 때 "우웅" 출렁이며 두꺼워져요.</li>
+<li><b>MIXER:</b> OSC ${g.hold} → 엔코더 2를 90 근처로. 엔코더 2의 이름은 <b>mx2</b>이고, OSC2의 음량이에요. 0이면 OSC2는 안 들려요.</li>
+<li><b>FILTER:</b> FILTER ${g.tap} → 엔코더 1로 LP2, 엔코더 2를 200, 엔코더 3을 15. LP2는 높은 쪽을 깎는 로우패스예요. 엔코더 2는 <b>cut</b>(컷오프, 깎기 시작하는 높이), 엔코더 3은 <b>res</b>(레조넌스, 컷오프 근처를 강조하는 양)예요.</li>
+<li><b>ENV1:</b> ENV ${g.tap} → A 0, D 64, S 115, R 15. A는 커지는 시간, D는 내려가는 시간, S는 누르는 동안의 높이, R은 손을 뗀 뒤 남는 시간이에요.</li>
+<li><b>모노와 글라이드:</b> ENV ${g.hold} → V01에서 엔코더 3으로 Legato → 엔코더 1로 V02 → 엔코더 4를 15. Legato는 한 번에 한 음만 내고 이어 치면 부드럽게 넘어가는 방식이에요. 엔코더 4의 이름은 <b>gld</b>(Glide)이고, 음높이가 미끄러지는 시간이에요.</li>
+<li><b>비브라토:</b> MATRIX ${g.tap} → M01에서 엔코더 3으로 Src lfo1*whl, 엔코더 2로 Dst ptch, 엔코더 4로 Amt +8. Src는 움직이는 쪽, Dst는 움직여질 값, Amt는 양이에요. lfo1*whl은 "LFO1 × 모드휠", ptch는 음높이라서, 휠을 올리면 음높이가 가늘게 떨려요.</li>
+<li><b>딜레이:</b> FX ${g.tap} → 엔코더 4를 25, 엔코더 3을 30. 엔코더 4는 <b>lvl</b>(보내는 양), 엔코더 3은 <b>fbk</b>(메아리를 다시 넣는 양)예요. FX를 한 번 더 탭 → 리버브 lvl 15. 리버브의 lvl은 울림으로 보내는 양이에요.</li>
+<li><b>밝기 맞추기:</b> 소리를 내면서 노브 F를 돌려 정해요. F는 기본 배정에서 cut(컷오프)을 돌려요.</li>
+<li><b>저장:</b> A ${g.tap} → A ${g.hold} → 엔코더 4로 빈 칸(P120 이후) → Yes.</li></ol>` + panel({ FX: '1', OSC: '3~5', FILTER: '6', ENV: '7~8', MATRIX: '9', A: '12' }, '누르는 순서') + `<p class="note">숫자는 범위 안에서 고른 출발 값이에요. 기기에서 소리를 들으면서 맞추세요. 화면 글자 전체 표는 다음 장 <b>화면 글자 뜻</b>에 있어요.</p>`,
       c: ['순서대로 따라 해서 리드 음색을 만들고 저장했다'] }
   ] },
   { g: 'MM2 본체 조작', n: '합주 준비와 백업', s: [
