@@ -1,8 +1,11 @@
 import "./style.css";
 import {MMH,MME,panel,lcd,g as GES,waves,figSup,figWT,figFM} from "./mm2.js";
 import {tryChapters} from "./mm2try.js";
-// 본체 조작: "쓰다가 물어본 것"(마지막 장) 앞에 설정값 해보기 두 장을 끼워 넣어요
+import {wordChapter} from "./mm2words.js";
+
+// 본체 조작: "음색 만들기" 다음에 화면 글자 뜻 한 장, "쓰다가 물어본 것"(마지막 장) 앞에 설정값 해보기 두 장을 끼워 넣어요
 const TRY_AT=MMH.length-1,TRY=tryChapters({panel,lcd,g:GES,figWT,figFM,figSup});MMH.splice(TRY_AT,0,...TRY);
+const WORD_AT=4,WORDS=wordChapter({panel,lcd,g:GES});MMH.splice(WORD_AT,0,WORDS);
 import {VT} from "./vital.js";
 import {GL,figCent,figBeat} from "./glossary.js";
 import {TONES} from "./tones.js";
@@ -315,7 +318,8 @@ try{ST=JSON.parse(localStorage.getItem('synthlab'))||{};ci=ST.ci||0;si=ST.si||0;
 ST.ck=ST.ck||{};
 if(!ST.ver){const n={};for(const k in ST.ck){const m=k.match(/^2\.(\d+)\.(\d+)$/);n[m?'2.'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.ci===2&&ST.si!=null){ST.si++;si=ST.si}ST.ver=2}
 if(ST.ver<3){for(const k in ST.ck)if(/^(0\.2|8\.\d+)\./.test(k))delete ST.ck[k];if(ST.ci===0&&ST.si===2){ST.si=1;si=1}if(ST.ci===8){ST.si=0;si=0}ST.ver=3}
-if(ST.ver<4){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=TRY_AT?'h'+(+m[1]+TRY.length)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=TRY_AT)ST.hci+=TRY.length;ST.ver=4} // 본체 조작에 장 2개가 끼어들어 뒤 장 번호가 밀림
+if(ST.ver<4){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=5?'h'+(+m[1]+TRY.length)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=5)ST.hci+=TRY.length;ST.ver=4} // 본체 조작에 장 2개가 끼어들어 뒤 장 번호가 밀림
+if(ST.ver<5){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=WORD_AT?'h'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=WORD_AT)ST.hci+=1;ST.ver=5} // 본체 조작에 화면 글자 뜻 장이 끼어들어 뒤 장 번호가 밀림
 if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
 const GUIDE={read:['r',CH_READ],mm2:['h',MMH],mg:['g',MME],mml:['l',MML],mmc:['c',MMC],vt:['v',VTL],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
@@ -373,7 +377,7 @@ function setMode(m){
 }
 // 신스별 사용법: 모듈을 고르고, 그 모듈의 안내(본체 / 에디터)를 골라요. 모듈이 늘면 여기에 한 줄씩 추가해요
 const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신스 모듈',tool:['mm2-editor/index.html','커스텀 비주얼 에디터','음색을 그래프로 보면서 고치는 직접 만든 에디터. PC Chrome + USB 연결'],g:[
- ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.'],
+ ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 화면마다 shp, coa 같은 줄임말의 뜻을 풀어 두고, 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.'],
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.'],
  ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표, 곡별 음색.'],
  ['mmc','커스텀 비주얼 에디터 사용법','아래 커스텀 비주얼 에디터를 쓰는 법. 연결, 펌웨어, 값 보내기, .syx 저장까지 실제 화면 그림으로 한 단계씩.']]},
