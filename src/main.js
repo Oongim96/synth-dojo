@@ -1,13 +1,11 @@
 import "./style.css";
 import {MMH,MME,panel,lcd,g as GES,waves,figSup,figWT,figFM} from "./mm2.js";
 import {tryChapters} from "./mm2try.js";
-import {wordChapter} from "./mm2words.js";
 import {assembleHardware} from "./mm2hw.js";
 
-// 예전 저장 진도 옮기기에만 쓰는 값. 화면 장으로 다시 묶기 전의 장 배치예요.
 const TRY=tryChapters({panel,lcd,g:GES,figWT,figFM,figSup});
-const WORD_AT=4,WORDS=wordChapter({panel,lcd,g:GES});
-MMH.splice(0,MMH.length,...assembleHardware(MMH,WORDS,TRY[0],TRY[1]));
+const WORD_AT=4; // 예전 저장 진도 옮기기: 화면 글자 뜻 장이 끼어 있던 자리
+MMH.splice(0,MMH.length,...assembleHardware(MMH,TRY[0],TRY[1]));
 import {VT} from "./vital.js";
 import {GL,figCent,figBeat} from "./glossary.js";
 import {TONES} from "./tones.js";
@@ -323,6 +321,7 @@ if(ST.ver<3){for(const k in ST.ck)if(/^(0\.2|8\.\d+)\./.test(k))delete ST.ck[k];
 if(ST.ver<4){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=5?'h'+(+m[1]+TRY.length)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=5)ST.hci+=TRY.length;ST.ver=4} // 본체 조작에 장 2개가 끼어들어 뒤 장 번호가 밀림
 if(ST.ver<5){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=WORD_AT?'h'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=WORD_AT)ST.hci+=1;ST.ver=5} // 본체 조작에 화면 글자 뜻 장이 끼어들어 뒤 장 번호가 밀림
 if(ST.ver<6){const map={0:0,1:1,2:2,3:12,4:1,5:11,6:3,7:11,8:6};const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(\d+)\.(.*)$/);if(!m||+m[1]>2)continue;const pg=+m[1]===1&&+m[2]>=4?+m[2]+1:+m[2];n['h'+m[1]+'.'+pg+'.'+m[3]]=ST.ck[k]}ST.ck=n;if(ST.hci>2){ST.hci=map[ST.hci]??3;ST.hsi=0}else if(ST.hci===1&&ST.hsi>=4)ST.hsi+=1;ST.ver=6} // 본체 안내를 화면 장으로 다시 묶음
+if(ST.ver<7){for(const k in ST.ck)if(/^h\d+\./.test(k))delete ST.ck[k];ST.hsi=0;ST.ver=7} // 같은 화면을 두 쪽에서 설명하던 쪽을 합침
 if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
 const GUIDE={read:['r',CH_READ],mm2:['h',MMH],mg:['g',MME],mml:['l',MML],mmc:['c',MMC],vt:['v',VTL],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';

@@ -21,9 +21,8 @@ npm run build    # dist/ 에 배포용 파일 생성
 - `index.html` 화면 뼈대
 - `src/main.js` 연습용 신스(Web Audio), 강의 내용(CH), 화면·건반·그림
 - `src/mm2.js` MM2 본체 조작·MonstaGuru 에디터 안내 내용과 SVG 그림(앞면 배치, LCD, 에디터 화면)
-- `src/mm2words.js` MM2 본체 화면의 줄임말 뜻(shp, coa, cut, res 등)
-- `src/mm2try.js` MM2 본체 설정값을 화면별로 하나씩 돌려 보는 안내
-- `src/mm2hw.js` 위 내용을 화면 장으로 다시 묶어, 한 장에서 그 화면을 끝내게 함
+- `src/mm2try.js` MM2 본체 화면마다 줄임말 뜻과, 그 값을 돌려 보는 순서
+- `src/mm2hw.js` 위 내용을 화면 장으로 묶어, 한 화면을 한 쪽에서 끝내게 함
 - `src/mm2figs.js` 매뉴얼의 합성 경로, 파형, LFO 그림을 다시 그린 SVG
 - `src/vital.js` 강의의 "Vital에서는" 안내와 Vital 화면 그림(Vital 공개 소스의 화면 배치 코드를 따라 직접 그린 SVG)
 - `src/glossary.js` 용어 사전(본문에서 점선 밑줄로 표시되고 누르면 풀이가 뜸)과 센트·맥놀이 그림
