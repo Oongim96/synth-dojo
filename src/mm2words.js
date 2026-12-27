@@ -12,8 +12,8 @@ export function wordChapter({ panel, lcd, g }) {
       h: panel({ LCD: '' }, '화면') + lcd('OSC1 shp coa fin', 'Saw   52  +0  -5', ['알고리즘', 'shp', 'coa', 'fin'], '예: 위 줄의 shp, coa, fin이 아래 줄 값의 이름이에요') +
         `<p>위 줄은 <b>지금 만질 수 있는 값의 이름</b>이고, 아래 줄은 그 값이에요. 화면 아래 엔코더 1~4가 왼쪽부터 한 칸씩 맡아요. 이름이 짧아서 처음 보면 암호처럼 보여요.</p>
 <ul><li><b>shp</b>는 Shape(모양)의 줄임이에요. 고른 파형 안에서 모양을 바꾸는 칸이에요.</li><li><b>coa</b>는 Coarse(거친, 큰 단위)의 줄임이에요. 음높이를 <b>반음</b> 단위로 옮겨요. 반음은 건반에서 바로 옆 건반까지의 거리예요.</li><li><b>fin</b>은 Fine(미세)의 줄임이에요. 음높이를 <b>센트</b> 단위로 아주 조금 옮겨요. 센트는 반음을 100으로 나눈 단위예요.</li></ul>
-<p>다음 쪽부터 본체에 나오는 화면을 버튼 순서대로 넘겨요. 각 쪽은 "이 글자가 무슨 뜻이냐"만 적었어요. 값을 실제로 돌려 보는 순서는 뒤의 <b>설정값 해보기</b> 장에 있어요.</p>
-<p class="note box">매뉴얼에 설명이 없는 차이는 이 장에도 "매뉴얼에 없음"이라고 적었어요. 그런 칸은 귀로 확인하는 칸이에요.</p>` + src('3.2 Navigating pages, 7장 화면 이름, 부록 Parameter guide'),
+<p>줄임말의 뜻과, 그 값을 돌려 보는 순서는 화면마다 한 장에 같이 있어요.</p>
+<p class="note box">매뉴얼에 설명이 없는 차이는 "매뉴얼에 없음"이라고 적었어요. 그런 칸은 귀로 확인하는 칸이에요.</p>` + src('3.2 Navigating pages, 7장 화면 이름, 부록 Parameter guide'),
       c: ['위 줄 이름이 아래 줄 값의 이름이라는 걸 화면에서 확인했다', 'shp, coa, fin이 각각 무슨 줄임인지 말할 수 있다'] },
 
     { t: 'OSC 화면: shp, coa, fin', k: '오실레이터는 소리의 재료를 만드는 곳이에요. 네 칸은 종류, 모양(shp), 반음(coa), 센트(fin)예요.',
@@ -32,7 +32,7 @@ export function wordChapter({ panel, lcd, g }) {
           ['fmSi, fmTr, fmSw, fmSq (OSC1만)', 'FM의 양이에요. FM은 OSC3가 OSC1의 음높이를 아주 빠르게 흔들어 종소리·금속 같은 배음을 만드는 방법이에요.'],
           ['WT01 ~ WT48 (OSC2·3만)', '웨이브테이블에서 <b>읽는 위치</b>예요. 웨이브테이블은 서로 다른 파형 조각을 줄 세워 둔 묶음이고, 묶음마다 조각이 33개 있어요.'],
           ['Sine, SinF, SinH, Saw, Sup1, Sup2, SwHs, SqHs', '매뉴얼에 shp가 정확히 무엇을 바꾸는지 글로 적혀 있지 않아요. 돌려서 귀로 확인하는 칸이에요.']]) +
-        `<p class="note">OSC2나 OSC3의 값을 바꿔도 소리가 그대로면, 그 오실레이터의 음량이 0인 거예요. 음량은 다음 쪽 MIXER의 mx2, mx3이에요.</p>` + src('7.2 OSC, 7.2.1, 7.2.2, 부록 Oscillators'),
+        `<p class="note">OSC2나 OSC3의 값을 바꿔도 소리가 그대로면, 그 오실레이터의 음량이 0인 거예요. 음량은 MIXER와 DRIVE 장의 mx2, mx3이에요.</p>` + src('7.2 OSC, 7.2.1, 7.2.2, 부록 Oscillators'),
       c: ['OSC 화면에서 shp, coa, fin을 가리키며 뜻을 말할 수 있다'] },
 
     { t: 'MIXER와 DRIVE: MIX1, mx2, mx3, nze, drv, mix', k: '믹서는 재료를 얼마씩 섞을지, 드라이브는 그 소리를 얼마나 찌그러뜨릴지예요.',
@@ -259,7 +259,7 @@ export function wordChapter({ panel, lcd, g }) {
           ['C01', 'mode', 'only A, stackAB(겹치기), splitAB(나누기), multiAB(채널 나누기)'],
           ['C01', 'spl', 'Split. splitAB에서 건반을 나누는 음이에요. 이 음부터 위가 B예요.'],
           ['C02', 'A, B', '콤비 안에서 두 프로그램의 음량이에요.']]) +
-        `<p class="note">SYSTEM과 COMBI의 나머지 쪽 이름은 뒤의 "설정값 해보기: 메뉴" 장에 쪽마다 적혀 있어요. 이 장은 본체 화면에 자주 나오는 줄임말을 먼저 읽게 하려는 곳이에요.</p>` + src('5.1, 5.2, 3.5 Internal keyboard, 7.13 COMBI, 7.14 SYSTEM'),
+        `<p class="note">SYSTEM과 COMBI의 나머지 쪽은 합주 준비와 백업 장에서 쪽마다 다뤄요.</p>` + src('5.1, 5.2, 3.5 Internal keyboard, 7.13 COMBI, 7.14 SYSTEM'),
       c: ['불러오기 화면의 flt가 분류 거르개라는 걸 말할 수 있다', '퀵 에디트가 아닌 저장·건반 화면의 칸 뜻을 말할 수 있다'] }
   ] };
 }

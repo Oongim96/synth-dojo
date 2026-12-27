@@ -2,10 +2,12 @@ import "./style.css";
 import {MMH,MME,panel,lcd,g as GES,waves,figSup,figWT,figFM} from "./mm2.js";
 import {tryChapters} from "./mm2try.js";
 import {wordChapter} from "./mm2words.js";
+import {assembleHardware} from "./mm2hw.js";
 
-// 본체 조작: "음색 만들기" 다음에 화면 글자 뜻 한 장, "쓰다가 물어본 것"(마지막 장) 앞에 설정값 해보기 두 장을 끼워 넣어요
-const TRY_AT=MMH.length-1,TRY=tryChapters({panel,lcd,g:GES,figWT,figFM,figSup});MMH.splice(TRY_AT,0,...TRY);
-const WORD_AT=4,WORDS=wordChapter({panel,lcd,g:GES});MMH.splice(WORD_AT,0,WORDS);
+// 예전 저장 진도 옮기기에만 쓰는 값. 화면 장으로 다시 묶기 전의 장 배치예요.
+const TRY=tryChapters({panel,lcd,g:GES,figWT,figFM,figSup});
+const WORD_AT=4,WORDS=wordChapter({panel,lcd,g:GES});
+MMH.splice(0,MMH.length,...assembleHardware(MMH,WORDS,TRY[0],TRY[1]));
 import {VT} from "./vital.js";
 import {GL,figCent,figBeat} from "./glossary.js";
 import {TONES} from "./tones.js";
@@ -206,7 +208,7 @@ const CH_ALL=[
   m:`${panel({OSC:'',FILTER:'',ENV:'',FX:''})}<ul><li>섹션 버튼 순서가 신호 순서와 거의 같아요: OSC(길게 누르면 MIXER) → FILTER → ENV → … → FX.</li><li>화면은 2줄 16글자예요. 위 줄에 이름 4개, 아래 줄에 값 4개가 나오고 <b>엔코더 1~4</b>가 왼쪽부터 그 값을 바꿔요.</li></ul>`,
   v:VT[0]},
  {dev:1,t:'본체 기본 조작',h:`<p>MM2는 화면이 작아서, 처음에 <b>불러오기·저장·초기화·내장 키보드</b> 네 가지만 손에 익히면 나머지가 쉬워요.</p>`,
-  m:`${panel({A:'',YES:'',NO:'',FX:''})}<ul><li><b>소리 내기:</b> A+B/Yes를 탭하면 OSC~FX 버튼 7개가 건반이 돼요. 엔코더 1~4로 루트 음·스케일·코드·옥타브를 바꿔요. Alt/No를 탭하면 편집 화면을 그대로 둔 채 건반이 돼요.</li><li><b>프리셋 불러오기:</b> A를 <span class="ges d">두 번 탭</span> → 엔코더 4로 한 칸씩(엔코더 3은 10칸씩, 엔코더 1은 분류) → Yes 확정, No 되돌리기.</li><li><b>초기화:</b> FX를 <span class="ges h">길게</span> → UTILITY의 U01 → Yes를 <span class="ges h">길게</span>. 저장 안 한 편집은 사라져요.</li><li><b>저장:</b> A를 <span class="ges h">길게</span> → 엔코더 1 글자 위치, 2 글자, 3 무작위 이름, 4 저장할 칸 → Yes. 고른 칸은 덮어써져요.</li><li><b>섹션 버튼:</b> 탭 = 흰 글씨 화면(다시 탭하면 다음 쪽), 길게 = 주황 글씨 메뉴.</li><li><b>주황 메뉴:</b> OSC → MIXER, ENV → VOICE, LFO → PROGRAM, MATRIX → COMBI, ARP → SYSTEM, FX → UTILITY</li></ul><p class="note">공식 매뉴얼 v3.1(펌웨어 3.1.0) 기준이에요. 버튼 하나하나를 그림으로 배우려면 <b>본체</b> 안내를 보세요.</p>`,
+  m:`${panel({A:'',YES:'',NO:'',FX:''})}<ul><li><b>소리 내기:</b> A+B/Yes를 탭하면 OSC~FX 버튼 7개가 건반이 돼요. 엔코더 1~4로 루트 음·스케일·코드·옥타브를 바꿔요. Alt/No를 탭하면 편집 화면을 그대로 둔 채 건반이 돼요.</li><li><b>프리셋 불러오기:</b> A를 <span class="ges d">두 번 탭</span> → 엔코더 4로 한 칸씩(엔코더 3은 10칸씩, 엔코더 1은 분류) → Yes 확정, No 되돌리기.</li><li><b>초기화:</b> FX를 <span class="ges h">길게</span> → UTILITY의 U01 → Yes를 <span class="ges h">길게</span>. 저장 안 한 편집은 사라져요.</li><li><b>저장:</b> A를 <span class="ges h">길게</span> → 엔코더 1 글자 위치, 2 글자, 3 무작위 이름, 4 저장할 칸 → Yes. 고른 칸은 덮어써져요.</li><li><b>섹션 버튼:</b> 탭 = 흰 글씨 화면(다시 탭하면 다음 쪽), 길게 = 주황 글씨 메뉴.</li><li><b>주황 메뉴:</b> OSC → MIXER, ENV → VOICE, LFO → PROGRAM, MATRIX → COMBI, ARP → SYSTEM, FX → UTILITY</li></ul><p class="note">공식 매뉴얼 v3.1.1 기준이에요. 버튼 하나하나를 그림으로 배우려면 <b>본체</b> 안내를 보세요.</p>`,
   c:['내장 키보드로 소리를 냈다','프리셋을 불러오고 Yes/No로 골라봤다','초기화하고 빈 칸에 저장해봤다']}
 ]},
 {n:'소리와 파형',f:['osc'],s:[
@@ -320,6 +322,7 @@ if(!ST.ver){const n={};for(const k in ST.ck){const m=k.match(/^2\.(\d+)\.(\d+)$/
 if(ST.ver<3){for(const k in ST.ck)if(/^(0\.2|8\.\d+)\./.test(k))delete ST.ck[k];if(ST.ci===0&&ST.si===2){ST.si=1;si=1}if(ST.ci===8){ST.si=0;si=0}ST.ver=3}
 if(ST.ver<4){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=5?'h'+(+m[1]+TRY.length)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=5)ST.hci+=TRY.length;ST.ver=4} // 본체 조작에 장 2개가 끼어들어 뒤 장 번호가 밀림
 if(ST.ver<5){const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(.*)$/);n[m&&+m[1]>=WORD_AT?'h'+(+m[1]+1)+'.'+m[2]:k]=ST.ck[k]}ST.ck=n;if(ST.hci>=WORD_AT)ST.hci+=1;ST.ver=5} // 본체 조작에 화면 글자 뜻 장이 끼어들어 뒤 장 번호가 밀림
+if(ST.ver<6){const map={0:0,1:1,2:2,3:12,4:1,5:11,6:3,7:11,8:6};const n={};for(const k in ST.ck){const m=k.match(/^h(\d+)\.(\d+)\.(.*)$/);if(!m||+m[1]>2)continue;const pg=+m[1]===1&&+m[2]>=4?+m[2]+1:+m[2];n['h'+m[1]+'.'+pg+'.'+m[3]]=ST.ck[k]}ST.ck=n;if(ST.hci>2){ST.hci=map[ST.hci]??3;ST.hsi=0}else if(ST.hci===1&&ST.hsi>=4)ST.hsi+=1;ST.ver=6} // 본체 안내를 화면 장으로 다시 묶음
 if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
 const GUIDE={read:['r',CH_READ],mm2:['h',MMH],mg:['g',MME],mml:['l',MML],mmc:['c',MMC],vt:['v',VTL],tone:['t',TONES]}; // 본체 조작 / MonstaGuru 에디터: 서로 독립된 두 안내
 const PX=()=>GUIDE[mode]?GUIDE[mode][0]:'';
@@ -377,7 +380,7 @@ function setMode(m){
 }
 // 신스별 사용법: 모듈을 고르고, 그 모듈의 안내(본체 / 에디터)를 골라요. 모듈이 늘면 여기에 한 줄씩 추가해요
 const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신스 모듈',tool:['mm2-editor/index.html','커스텀 비주얼 에디터','음색을 그래프로 보면서 고치는 직접 만든 에디터. PC Chrome + USB 연결'],g:[
- ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 화면마다 shp, coa 같은 줄임말의 뜻을 풀어 두고, 실제 앞면 배치 그대로 그린 그림으로 한 단계씩. 공식 매뉴얼 v3.1 기준.'],
+ ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 화면마다 글자 뜻과 돌려 보는 순서를 한 장에서 끝내요. 공식 매뉴얼 v3.1.1 기준.'],
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.'],
  ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표, 곡별 음색.'],
  ['mmc','커스텀 비주얼 에디터 사용법','아래 커스텀 비주얼 에디터를 쓰는 법. 연결, 펌웨어, 값 보내기, .syx 저장까지 실제 화면 그림으로 한 단계씩.']]},
