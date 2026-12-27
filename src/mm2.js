@@ -1,6 +1,6 @@
 import { mged } from './mged.js';
 // MM2 본체 조작 / MonstaGuru 에디터 안내: 내용과 그림
-// 본체: 공식 매뉴얼 v3.1(펌웨어 3.1.0)과 공식 제품 사진 기준. 에디터: monstaguru.com 3.0 화면과 안내문 기준.
+// 본체: 공식 매뉴얼 v3.1.1과 공식 제품 사진 기준. 에디터: monstaguru.com 3.0 화면과 안내문 기준.
 // 그림은 실제 배치를 보고 직접 그린 SVG예요. 제조사·제작자의 이미지 파일은 쓰지 않아요.
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -107,7 +107,7 @@ const map = `<table class="tbl"><thead><tr><th>버튼</th><th>${g.tap} 흰 글�
 <tr><td>MATRIX</td><td>매트릭스 → 연산자 → 모드 노브</td><td>COMBI (콤비 모드에서만)</td></tr>
 <tr><td>ARP</td><td>아르페지에이터 → 패턴</td><td>SYSTEM (S01~S26)</td></tr>
 <tr><td>FX</td><td>딜레이 → 리버브</td><td>UTILITY (U01~U05)</td></tr></tbody></table>`;
-const SRC = '<p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1 (펌웨어 3.1.0), 공식 제품 사진.</p>';
+const SRC = '<p class="note">출처: Audiothingies MicroMonsta 2 User Manual v3.1.1, 공식 제품 사진.</p>';
 
 // 유니즌 그림: 보이스 12개를 한 음에 몇 개씩 쓰는지
 const figUni = `<figure class="fig"><svg viewBox="0 0 320 112" role="img" aria-label="보이스 12개를 uni 값만큼씩 묶어 한 음에 써요">${[1, 2, 3, 6].map((u, r) => { let x = 52, b = ''; for (let i = 0; i < 12; i++) { if (i && i % u === 0) x += 5; b += `<rect x="${x}" y="${8 + r * 26}" width="13" height="16" rx="3" fill="${Math.floor(i / u) % 2 ? '#2b6f8f' : HI}"/>`; x += 15; } return `<text x="4" y="${21 + r * 26}" font-size="11" font-weight="700" fill="currentColor">uni ${u}</text>${b}<text x="316" y="${21 + r * 26}" text-anchor="end" font-size="11" fill="currentColor">${12 / u}음</text>`; }).join('')}</svg><figcaption>네모 하나가 보이스 하나, 같은 색 묶음이 건반 하나예요 (음색 하나만 쓸 때)</figcaption></figure>`;
@@ -147,6 +147,9 @@ export const MMH = [
 <tr><td>ARP 주 화면</td><td>P02 (아르페지오 켜기·래치·템포)</td></tr><tr><td>ARP 패턴</td><td>P03</td></tr>
 <tr><td>FX</td><td>P04 (코러스, EQ)</td></tr><tr><td>내장 키보드 설정</td><td>코드와 Expand</td></tr></tbody></table>` + SRC,
       c: ['필터 화면에서 Alt를 누른 채 ENV2 값을 바꿔봤다'] },
+    { t: '퀵 에디트: 전원을 켜면 나오는 화면', k: 'A나 B를 탭하면 프로그램 이름과 번호가 보여요. 엔코더 네 개가 바로 값을 돌려요.',
+      h: panel({ A: '탭', E1: 'a1', E2: 'r1', E3: 'dlv', E4: 'rlv' }, '퀵 에디트') + lcd('P101 INIT', '  a1  r1 dlv rlv', ['ENV1 어택', 'ENV1 릴리즈', '딜레이 양', '리버브 양'], '매뉴얼의 화면 예. 아래 줄은 기본 배정이에요') + `<ul><li>전원을 켜면 이 화면이 나와요. 위 줄에 프로그램 이름과 번호가 있고, 아르페지에이터가 켜져 있으면 그 상태도 보여요.</li><li>기본으로 엔코더 1은 <b>a1</b>(ENV1 어택), 2는 <b>r1</b>(ENV1 릴리즈), 3은 <b>dlv</b>(딜레이로 보내는 양), 4는 <b>rlv</b>(리버브로 보내는 양)예요.</li><li>이 네 칸은 프로그램마다 P12·P13에서, 또는 기기 전체로 S16·S17에서 바꿀 수 있어요.</li><li>다른 화면에서 돌아오려면 A나 B를 탭해요.</li></ul>` + SRC,
+      c: ['A를 탭해 퀵 에디트 화면을 봤다', '엔코더 1로 a1을 바꿔 소리가 커지는 시간이 달라지는 걸 들었다'] },
     { t: '노브 F·Q·M', k: 'F와 Q는 어느 화면에서든 컷오프와 레조넌스를 바로 움직여요.',
       h: panel({ F: '돌리기', Q: '돌리기', M: '' }, '실시간 노브') + `<ul><li><b>F:</b> 컷오프, <b>Q:</b> 레조넌스, <b>M:</b> 매트릭스의 "mod knob" 소스. M은 매트릭스에 연결돼 있어야 효과가 나요.</li><li>프로그램을 불러온 직후에는 노브를 돌리기 전까지 저장된 값이 유지돼요.</li><li>SYSTEM <b>S14</b>(POT MODE): <b>Jump</b>는 돌리는 순간 노브 위치로 값이 뛰고, <b>Scale</b>은 저장된 값에서부터 부드럽게 이어져요.</li><li>노브가 맡는 파라미터는 프로그램별(P11) 또는 전체(S15)로 바꿀 수 있어요.</li></ul>` + SRC }
   ] },
@@ -259,7 +262,7 @@ export const MMH = [
 <li><b>비브라토:</b> MATRIX ${g.tap} → M01에서 엔코더 3으로 Src lfo1*whl, 엔코더 2로 Dst ptch, 엔코더 4로 Amt +8. Src는 움직이는 쪽, Dst는 움직여질 값, Amt는 양이에요. lfo1*whl은 "LFO1 × 모드휠", ptch는 음높이라서, 휠을 올리면 음높이가 가늘게 떨려요.</li>
 <li><b>딜레이:</b> FX ${g.tap} → 엔코더 4를 25, 엔코더 3을 30. 엔코더 4는 <b>lvl</b>(보내는 양), 엔코더 3은 <b>fbk</b>(메아리를 다시 넣는 양)예요. FX를 한 번 더 탭 → 리버브 lvl 15. 리버브의 lvl은 울림으로 보내는 양이에요.</li>
 <li><b>밝기 맞추기:</b> 소리를 내면서 노브 F를 돌려 정해요. F는 기본 배정에서 cut(컷오프)을 돌려요.</li>
-<li><b>저장:</b> A ${g.tap} → A ${g.hold} → 엔코더 4로 빈 칸(P120 이후) → Yes.</li></ol>` + panel({ FX: '1', OSC: '3~5', FILTER: '6', ENV: '7~8', MATRIX: '9', A: '12' }, '누르는 순서') + `<p class="note">숫자는 범위 안에서 고른 출발 값이에요. 기기에서 소리를 들으면서 맞추세요. 화면 글자 전체 표는 다음 장 <b>화면 글자 뜻</b>에 있어요.</p>`,
+<li><b>저장:</b> A ${g.tap} → A ${g.hold} → 엔코더 4로 빈 칸(P120 이후) → Yes.</li></ol>` + panel({ FX: '1', OSC: '3~5', FILTER: '6', ENV: '7~8', MATRIX: '9', A: '12' }, '누르는 순서') + `<p class="note">숫자는 범위 안에서 고른 출발 값이에요. 기기에서 소리를 들으면서 맞추세요. 각 화면의 글자 뜻과 돌려 보는 순서는 앞의 화면 장에 다 있어요.</p>`,
       c: ['순서대로 따라 해서 리드 음색을 만들고 저장했다'] }
   ] },
   { g: 'MM2 본체 조작', n: '합주 준비와 백업', s: [

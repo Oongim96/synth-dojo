@@ -103,7 +103,7 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 .tone{margin:10px 0;display:grid;gap:2px}.tone dt{font-weight:700;color:var(--acc);margin-top:10px;font-size:.92em}.tone dd{margin:0;line-height:1.65}
 .rcp{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}.rcp h3{margin:0 0 8px;font-size:15px}
 .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.rg>div{display:grid;gap:3px;align-content:start}.rg b{font-size:13px;color:var(--dim)}.rg span{line-height:1.5}.rg svg{width:100%;max-width:260px;height:auto;margin-top:4px}
-.tmi{margin:12px 0;border:1px dashed var(--warm);border-radius:12px;padding:8px 14px;background:color-mix(in srgb,var(--warm) 7%,transparent)}
+.tmi{margin:12px 0;border:1px dashed var(--warm);border-radius:12px;padding:8px 14px;background:color-mix(in srgb,var(--warm) 7%,transparent);overflow-x:auto}
 .tmi summary{cursor:pointer;font-weight:700;color:var(--warm);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
 .tmi summary::-webkit-details-marker{display:none}.tmi summary::after{content:"펼치기 ▾";margin-left:auto;font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap}
 .tmi[open] summary::after{content:"접기 ▴"}.tmi p,.tmi ul{font-size:.95em}
@@ -218,6 +218,12 @@ a.dl.fill{background:var(--acc);color:var(--acc-ink)}.patch .fig{margin:8px 0 6p
  .tbl.mean td{border:none;padding:2px 0;white-space:normal!important;font-weight:400}
  .tbl.mean td:first-child{font-weight:700}
 }
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin:8px 0}
+.wf{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card)}
+.wf b{display:block;font-size:.72em;margin-bottom:2px;white-space:nowrap}
+.wf svg{display:block;width:100%;height:auto}
+.fig.synth{overflow-x:auto}
+.fig.synth svg{display:block;width:100%;min-width:520px;max-width:560px;height:auto}
 /* 설정값 해보기: 값 하나 = 카드 하나 */
 .pv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:5px}
 .pv h4{margin:0;font-size:1em;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
