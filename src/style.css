@@ -128,8 +128,18 @@ nav.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;pa
 @keyframes sheetin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .sheet{animation:sheetin .18s ease-out}
 .sheet button span,.sheet a.go span{color:var(--dim);font-size:15px;line-height:1.5}
-/* 읽기 모드: 소리·건반 없이 큰 글자로 */
-body:not([data-mode=lab]) #kb,body:not([data-mode=lab]) #tools,body:not([data-mode=lab]) #snd{display:none}
+/* MM2 학습: 안내를 보면서 실제 본체를 MIDI로 쳐요 */
+#hwmidi{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--card);border-top:1px solid var(--line);font-size:14px}
+#hwmidi label{display:flex;align-items:center;gap:6px;color:var(--dim)}
+#hwmidi select{min-height:40px;max-width:220px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+#hwmidi button{min-height:40px;padding:4px 12px;font-size:14px;font-weight:700}
+#hwmidi button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+#hwstat{color:var(--dim);font-size:13px;line-height:1.4;flex:1 1 220px}
+body[data-mode=mm2] #hwmidi,body[data-mode=mg] #hwmidi,body[data-mode=mml] #hwmidi,body[data-mode=mmc] #hwmidi{display:flex}
+body[data-mode=mm2] #hold,body[data-mode=mg] #hold,body[data-mode=mml] #hold,body[data-mode=mmc] #hold,body[data-mode=mm2] #midi,body[data-mode=mg] #midi,body[data-mode=mml] #midi,body[data-mode=mmc] #midi{display:none}
+/* 읽기 모드: 소리·건반 없이 큰 글자로. MM2 학습은 본체 소리를 내려고 건반을 남겨요 */
+body:not([data-mode=lab]):not([data-mode=mm2]):not([data-mode=mg]):not([data-mode=mml]):not([data-mode=mmc]) #kb,body:not([data-mode=lab]) #snd{display:none}
+body:not([data-mode=lab]):not([data-mode=mm2]):not([data-mode=mg]):not([data-mode=mml]):not([data-mode=mmc]) #tools{display:none}
 body:not([data-mode=lab]){font-size:18px;line-height:1.8}
 body:not([data-mode=lab]) article{gap:18px}
 body:not([data-mode=lab]) .how ul,body:not([data-mode=lab]) .how ol{font-size:17px}
@@ -171,6 +181,7 @@ figcaption{font-size:13px;color:var(--dim);text-align:center}
  .lab{padding:10px}
  canvas{height:96px}
  nav.pg{padding:6px 8px;gap:6px}nav.pg>button{padding:6px 10px}
+ #hwmidi{padding:6px 8px}#hwmidi select{max-width:46vw}
  #tools{gap:3px}#tools button{padding:4px 9px}
  #kb{height:104px}
 }

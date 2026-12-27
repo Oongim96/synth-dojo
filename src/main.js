@@ -375,11 +375,11 @@ function setMode(m){
  save();mode=m;ST.last=m;allOff();document.body.dataset.mode=m;$('#start').hidden=true;
  CH=GUIDE[m]?GUIDE[m][1]:CH_MAIN;ci=ST[PX()+'ci']||0;si=ST[PX()+'si']||0;if(!CH[ci]||!CH[ci].s[si]){ci=0;si=0}
  if(m!=='lab'){if(ac&&ac.state==='running')ac.suspend();$('#snd').hidden=true}else if(ac)ac.resume();else $('#snd').hidden=false;
- buildKb();render(true);
+ hwShow();buildKb();render(true);
 }
 // 신스별 사용법: 모듈을 고르고, 그 모듈의 안내(본체 / 에디터)를 골라요. 모듈이 늘면 여기에 한 줄씩 추가해요
 const MODULES=[{id:'mm2',n:'MicroMonsta2',d:'Audiothingies의 데스크톱 신스 모듈',tool:['mm2-editor/index.html','커스텀 비주얼 에디터','음색을 그래프로 보면서 고치는 직접 만든 에디터. PC Chrome + USB 연결'],g:[
- ['mm2','본체','컴퓨터 없이 본체의 버튼과 노브만으로 하는 법. 화면마다 글자 뜻과 돌려 보는 순서를 한 장에서 끝내요. 공식 매뉴얼 v3.1.1 기준.'],
+ ['mm2','본체','본체의 버튼과 노브로 하는 법. 화면마다 글자 뜻과 돌려 보는 순서를 한 장에서 끝내요. MIDI로 본체를 연결하면 안내를 보면서 바로 칠 수 있어요. 공식 매뉴얼 v3.1.1 기준.'],
  ['mg','MonstaGuru 에디터','컴퓨터 브라우저의 MonstaGuru 에디터 3.0으로 다루는 법. 연결부터 음색 만들기, 라이브러리언까지 한 단계씩.'],
  ['mml','요약과 합주 세팅','기본 조작 한 장 요약, 건반 나누기와 합주실 연결, 자리표, 곡별 음색.'],
  ['mmc','커스텀 비주얼 에디터 사용법','아래 커스텀 비주얼 에디터를 쓰는 법. 연결, 펌웨어, 값 보내기, .syx 저장까지 실제 화면 그림으로 한 단계씩.']]},
@@ -491,19 +491,21 @@ function buildKb(){ // 좁은 화면(폴드 접었을 때 등)은 한 옥타브�
 }
 function allOff(){ // 울리는 음을 모두 끄기 (장 이동, 창 전환, 모드 변경 때)
  if(ac)[...V.keys()].forEach(k=>k!=='demo'&&release(k));MS=[];held.clear();kd.clear();latch.clear();mdn.clear();msus.clear();ped=false;if(ac)bnd.offset.value=0;
+ hwPanic();
  kb.querySelectorAll('.dn').forEach(e=>e.classList.remove('dn'));
 }
 function press(n){ // 건반 누름. "음 유지"가 켜져 있으면 누를 때마다 켜고 끄기
+ if(hwLearn())return hwPress(n);
  if(mode!=='lab')return false;
  if(!hold){on(n);mark(n,true);return true}
  if(latch.has(n)){off(n);latch.delete(n);mark(n,false);return false}
  const old=[...latch];on(n);latch.add(n);mark(n,true);old.forEach(m=>{off(m);latch.delete(m);mark(m,false)});return false;
 }
-const lift=n=>{off(n);mark(n,false)};
+const lift=n=>{if(hwLearn())hwNote(n,false);else off(n);mark(n,false)};
 kb.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-i]');if(!k)return;e.preventDefault();const n=note(+k.dataset.i);if(press(n))held.set(e.pointerId,n)});
 kb.addEventListener('pointermove',e=>{ // 누른 채 옆 건반으로 미끄러지면 그 음으로
  const h=held.get(e.pointerId);if(h===undefined)return;const el=document.elementFromPoint(e.clientX,e.clientY),k=el&&el.closest('#kb [data-i]');if(!k)return;
- const n=note(+k.dataset.i);if(n===h)return;on(n);mark(n,true);lift(h);held.set(e.pointerId,n)});
+ const n=note(+k.dataset.i);if(n===h)return;if(hwLearn()){lift(h);if(press(n))held.set(e.pointerId,n);else held.delete(e.pointerId)}else{on(n);mark(n,true);lift(h);held.set(e.pointerId,n)}});
 const up=e=>{const h=held.get(e.pointerId);if(h!==undefined){lift(h);held.delete(e.pointerId)}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('blur',allOff);document.addEventListener('visibilitychange',()=>{if(document.hidden)allOff()});
@@ -513,7 +515,7 @@ $('#hold').onclick=()=>{hold=!hold;$('#hold').classList.toggle('on',hold);$('#ho
 narrow.addEventListener('change',()=>{allOff();buildKb()});
 // e.code를 써서 한글 입력 상태에서도 같은 자리의 키가 건반이 돼요
 const KM={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12};
-addEventListener('keydown',e=>{if(!$('#start').hidden)return;const tg=e.target,rng=tg.type==='range';if(tg.tagName==='INPUT'&&!rng&&tg.type!=='checkbox')return;if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.code;
+addEventListener('keydown',e=>{if(!$('#start').hidden)return;const tg=e.target,rng=tg.type==='range';if(tg.tagName==='SELECT'||tg.tagName==='TEXTAREA'||(tg.tagName==='INPUT'&&!rng&&tg.type!=='checkbox'))return;if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.code;
  if(e.key==='ArrowRight'&&!rng){go(1);return}if(e.key==='ArrowLeft'&&!rng){go(-1);return}
  if(k==='KeyZ')setOct(OCT-1);if(k==='KeyX')setOct(OCT+1);
  if(k in KM){const n=note(KM[k]);if(press(n))kd.set(k,n)}});
@@ -545,6 +547,72 @@ async function midiOn(ask){
 if(navigator.requestMIDIAccess){mb.hidden=false;mb.onclick=()=>{boot();midiOn(true)};
  // 전에 허용해 둔 적이 있으면 묻지 않고 바로 연결해요
  if(navigator.permissions)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')midiOn(false)}).catch(()=>{})}
+// ---------- MM2 학습용 MIDI: 안내를 보면서 실제 본체를 쳐요 ----------
+// 커스텀 에디터와 같이, 건반에서는 연주 정보만 넘기고 음색을 바꾸는 CC와 프로그램 체인지는 막아요.
+const HWLEARN={mm2:1,mg:1,mml:1,mmc:1},hwLearn=()=>!!HWLEARN[mode];
+const HWCC=new Set([1,64,120,123]),hwHeld=new Set();
+let HMA=null,HWOUT=null,HWIN=null,hwChan=0;
+const hwStat=t=>{$('#hwstat').textContent=t};
+function hwShow(){
+ const on=hwLearn();$('#hwmidi').hidden=!on;
+ if(on&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')hwConnect(false)}).catch(()=>{});
+ if(!on)hwPanic();
+}
+function hwNote(n,down){
+ if(!HWOUT)return;
+ HWOUT.send([(down?0x90:0x80)|hwChan,n,down?100:0]);
+ if(down)hwHeld.add(n);else hwHeld.delete(n);
+ mark(n,down);
+}
+function hwPress(n){
+ if(!HWOUT){hwStat('먼저 MIDI 연결을 누르고 MM2 칸에서 MicroMonsta2를 고르세요.');return false}
+ hwNote(n,true);return true;
+}
+function hwPanic(){
+ if(HWOUT){hwHeld.forEach(n=>HWOUT.send([0x80|hwChan,n,0]));HWOUT.send([0xB0|hwChan,123,0])}
+ hwHeld.clear();
+}
+function hwFill(){
+ const outs=[...HMA.outputs.values()].filter(o=>o.state!=='disconnected');
+ const ins=[...HMA.inputs.values()].filter(i=>i.state!=='disconnected');
+ const o=$('#hwout'),k=$('#hwkbd'),ov=o.value,kv=k.value;
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ o.innerHTML='<option value="">출력 없음</option>'+outs.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+ k.innerHTML='<option value="">건반 없음</option>'+ins.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+ const auto=outs.find(x=>/monsta|mm2/i.test(x.name||''));
+ o.value=ov&&[...o.options].some(x=>x.value===ov)?ov:(auto?auto.id:'');
+ k.value=kv&&[...k.options].some(x=>x.value===kv)?kv:'';
+ hwSetOut();hwSetKbd();
+}
+function hwSetOut(){
+ hwPanic();
+ HWOUT=HMA&&HMA.outputs.get($('#hwout').value)||null;
+ $('#hwconn').classList.toggle('on',!!HWOUT);
+ hwStat(HWOUT?'연결됨: '+HWOUT.name+' · 채널 '+(hwChan+1)+'. 화면 건반이나 USB 건반으로 치면 본체에서 소리가 나요.':'MIDI는 열렸지만 MM2가 안 보여요. USB를 확인하고 MM2 칸에서 고르세요.');
+}
+function hwSetKbd(){
+ if(HWIN)HWIN.onmidimessage=null;
+ HWIN=HMA&&HMA.inputs.get($('#hwkbd').value)||null;
+ if(HWIN)HWIN.onmidimessage=hwFwd;
+}
+function hwFwd(e){
+ const d=e.data;if(!d||!HWOUT||!hwLearn()||!$('#start').hidden)return;const s=d[0],t=s&0xF0;
+ if(s<0x80||s>=0xF0||t===0xC0||(t===0xB0&&!HWCC.has(d[1])))return;
+ if(HWOUT&&HWIN&&HWIN.name===HWOUT.name)return;
+ const m=Array.from(d);m[0]=t|hwChan;HWOUT.send(m);
+ if(t===0x90&&d[2])mark(d[1],true);else if(t===0x80||t===0x90)mark(d[1],false);
+}
+async function hwConnect(ask){
+ if(!navigator.requestMIDIAccess){hwStat('이 브라우저는 Web MIDI를 지원하지 않아요. PC Chrome으로 여세요.');return}
+ if(HMA)return hwFill();
+ try{HMA=await navigator.requestMIDIAccess();HMA.onstatechange=hwFill;hwFill()}
+ catch(e){hwStat('MIDI 권한이 막혀 있어요. 주소창 왼쪽 사이트 설정에서 MIDI를 허용해 주세요.');if(ask)alert($('#hwstat').textContent)}
+}
+$('#hwch').innerHTML=[...Array(16)].map((_,i)=>`<option value="${i}">${i+1}</option>`).join('');
+$('#hwconn').onclick=()=>hwConnect(true);
+$('#hwout').onchange=hwSetOut;
+$('#hwkbd').onchange=hwSetKbd;
+$('#hwch').onchange=e=>{hwPanic();hwChan=+e.target.value;if(HWOUT)hwStat('연결됨: '+HWOUT.name+' · 채널 '+(hwChan+1)+'. 본체 SYSTEM S02와 같은 번호로 맞추세요.')};
 // ---------- 그림 ----------
 const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100),ff=oc.createBiquadFilter();
 const NF=160,fr=new Float32Array(NF).map((_,i)=>40*2**(i/(NF-1)*9)),mg=new Float32Array(NF),ph=new Float32Array(NF);
