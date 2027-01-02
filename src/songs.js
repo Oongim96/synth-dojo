@@ -99,65 +99,130 @@ ${T(['다르게 들리는 점', '고칠 값'], [
 <p class="note box"><b>프리셋 파일에 대해.</b> 꿈틀거리는 신스 쪽과 같아요. 펌웨어 3.0 형식이고, 파일 안의 값이 위 표와 같다는 것만 확인했어요. 실제 기기에 불러와 본 적은 없어요.</p>
 <p class="note">출처: 파라미터 이름과 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 소리 묘사는 note 「サカナクション 怪獣の分析」(沼田謙一), PHILE WEB 리뷰(杉山康介, 2025-03-01).</p>`,
     c: ['표대로 넣거나 파일을 불러와서 소리를 냈다', 'F 노브로 천천히 여는 연습을 했다', '빈 칸에 저장했다'] },
-  { t: '신보물섬 · 오른손 신스 (커버 연주 설명글 기준 출발 값)', k: '톱니를 한 옥타브 위와 겹치고, 짧게 끊기게 하고, 박자에 맞춘 메아리를 여러 번 울려요.',
-    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 사용자가 알려 준 <b>커버 연주 영상의 설명글</b>(악보: Piascore 「サカナクション 新宝島（keyboard part）」, 판매자 merikomeri)을 보고 다시 짰어요. 그 연주자는 Roland FA-06에서 음색을 겹쳐 썼다고 적었어요. 원곡 녹음에 쓰인 설정이 아니라 커버 연주자의 설정이고, FA-06의 Seq12, Seq29, Saws key8, Bell22가 정확히 어떤 소리인지는 확인하지 못했어요(알 수 없음). 아래 값은 그 이름과 겹치는 방식(옥타브 겹침, 여러 번 울리는 딜레이)만 보고 MicroMonsta2로 옮긴 <b>출발 값</b>이에요.</p>
-${T(['어디서', '커버 연주자가 쓴 FA-06 음색 (설명글 그대로)'], [
-      ['오른손 (대부분)', 'Seq12를 2옥타브로 겹침 + Seq29에 4Tap Delay'],
-      ['왼손 (대부분)', 'Bell22에 3Tap Delay + Saws key8을 3옥타브로 겹침'],
-      ['2절 A멜로', 'Seq37에 Multi Tap Delay'],
-      ['2절 후렴 뒤 간주', 'Seq29 (딜레이 없이 그대로)']])}
+  { t: '신보물섬 · 오른손 신스', k: 'Seq12를 두 옥타브로 겹치고, Seq29 자리를 가는 사각으로 더한 뒤, 4탭에 가까운 메아리를 걸어요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 커버 연주 영상의 FA-06 설명글을 MicroMonsta2에 넣을 수 있게 다시 짠 <b>출발 값</b>이에요. 영상 소리와 이 값을 나란히 들어 맞춘 적은 없어요. FA-06 음색, .vital 파일, 안드로이드 앱은 MicroMonsta2가 읽지 못해요. Seq12와 Seq29가 FA-06에서 어떤 파형인지도 설명글에 없어요. 구간 표와, 기기가 못 하는 일의 목록은 「신보물섬 · 구간 바꾸기」에 있어요.</p>
+<p>이 쪽은 곡의 대부분에서 쓰는 <b>오른손</b> 음색 SHIN-R이에요. 설명글은 Seq12를 2옥타브로 겹치고, Seq29에는 4Tap Delay를 건다고 적었어요. MicroMonsta2 프로그램 하나는 오실레이터 세 개와 딜레이 한 줄이라, 두 음색을 한 프로그램에 넣고 딜레이도 둘 다에 걸리게 했어요.</p>
+<p>화면 글자의 자세한 뜻과 버튼을 누르는 법은 MicroMonsta2 → 본체 안내의 그 화면 쪽에 있어요. 여기서는 이 음색에 넣을 값과, 그 화면에서 보이는 짧은 글자의 뜻을 적어요. 시작은 「처음부터 만들기: 초기화」, 저장은 「불러오기와 저장 화면의 칸」이에요.</p>
+<ol class="patch">
+<li><b>OSCILLATOR 1</b> <small>본체: OSC 탭 → OSC1</small><div>Saw, shp 0, coa +0, fin 0</div>${M({ 'Oscillator 1 Algorithm': 'Sawtooth', 'Oscillator 1 Shape': 0, 'Oscillator 1 Coarse Tuning': 0, 'Oscillator 1 Fine Tuning': 0 }, ['Oscillator 1'])}<p class="note"><b>shp</b>는 Shape(모양), <b>coa</b>는 Coarse(반음), <b>fin</b>은 Fine(센트)이에요. Saw는 톱니예요. Seq12의 아래 옥타브, 곧 누른 음 그대로예요.</p></li>
+<li><b>OSCILLATOR 2</b> <small>본체: OSC 한 번 더 탭 → OSC2</small><div>Saw, shp 0, coa +12, fin +5</div>${M({ 'Oscillator 2 Algorithm': 'Sawtooth', 'Oscillator 2 Shape': 0, 'Oscillator 2 Coarse Tuning': 12, 'Oscillator 2 Fine Tuning': 5 }, ['Oscillator 2'])}<p class="note">coa +12는 한 옥타브 위예요. 설명글의 "2옥타브로 겹침"을 누른 음과 한 옥타브 위로 옮겼어요. fin +5는 위 옥타브를 5센트만 어긋나게 해서 두 톱니가 살짝 울리게 해요.</p></li>
+<li><b>OSCILLATOR 3</b> <small>본체: OSC 한 번 더 탭 → OSC3</small><div>Squr, shp 88, coa +0, fin 0</div>${M({ 'Oscillator 3 Algorithm': 'Square to Pulse', 'Oscillator 3 Shape': 88, 'Oscillator 3 Coarse Tuning': 0, 'Oscillator 3 Fine Tuning': 0 }, ['Oscillator 3'])}<p class="note">Squr는 사각파예요. shp를 88로 올리면 사각이 가는 펄스 쪽으로 바뀌어요. Seq29의 실제 파형은 알 수 없어서, Seq12의 톱니와 구별되는 가는 소리로 자리를 만들었어요. coa +0이라 누른 음 높이예요.</p></li>
+<li><b>MIXER</b> <small>본체: OSC 길게 → MIXER</small><div>MIX1 100, mx2 78, mx3 64 (0~127)</div>${M({ 'Oscillator 1 Mix': 100, 'Oscillator 2 Mix': 78, 'Oscillator 3 Mix': 64 }, ['Oscillator 1', 'Oscillator 2', 'Oscillator 3'])}<p class="note"><b>MIX1</b>은 OSC1 음량, <b>mx2</b>는 OSC2 음량, <b>mx3</b>는 OSC3 음량이에요. 위 옥타브와 Seq29 자리를 아래 톱니보다 작게 섞어요.</p></li>
+<li><b>FILTER</b> <small>본체: FILTER 탭</small><div>LP2, cut 138 (0~255), res 18 (0~127), env +48 (−99~+99)</div>${M({ 'Filter Type': 'Lowpass 2', 'Filter Cutoff Frequency': 138, 'Filter Resonance': 18, 'Filter Envelope Amount': 48 }, ['Filter & Mix'])}<p class="note">LP2는 높은 음을 깎는 로우패스예요. <b>cut</b>은 Cutoff(깎기 시작하는 높이), <b>res</b>는 Resonance(그 높이를 강조하는 양), <b>env</b>는 ENV2가 cut을 움직이는 양이에요. +48이면 칠 때마다 필터가 열렸다가 닫혀 첫머리가 톡 튀어요.</p></li>
+<li><b>ENVELOPE 2</b> <small>본체: FILTER 화면에서 Alt를 누른 채</small><div>A 0, D 36, S 16, R 22 (0~127)</div>${M({ 'Envelope 2 Attack': 0, 'Envelope 2 Decay': 36, 'Envelope 2 Sustain': 16, 'Envelope 2 Release': 22 }, ['Envelope 2'])}<p class="note"><b>A</b> Attack(올라가는 시간), <b>D</b> Decay(내려가는 시간), <b>S</b> Sustain(누르고 있을 때 남는 높이), <b>R</b> Release(손을 뗀 뒤 사라지는 시간)예요. ENV2는 필터의 밝기 모양이에요.</p></li>
+<li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>A 0, D 52, S 42, R 22</div>${M({ 'Envelope 1 Attack': 0, 'Envelope 1 Decay': 52, 'Envelope 1 Sustain': 42, 'Envelope 1 Release': 22 }, ['Envelope 1'])}<p class="note">ENV1은 음량 모양이에요. 바로 나오고, 누르고 있으면 절반 아래로 줄어요.</p></li>
+<li><b>VOICE</b> <small>본체: ENV 길게 → V01</small><div>assign Modern, uni 1</div>${M({ 'Voice Assignment Mode': 'Modern', 'Voice Unison': 0 }, ['Voice'])}<p class="note"><b>assign</b>은 보이스를 나누는 방식이에요. Modern은 여러 음을 같이 누를 수 있어요. <b>uni</b>는 Unison(한 건반에 겹치는 보이스 수)이에요. 본체 화면의 1은 겹치지 않는 값이에요. 아래 그림의 Unison 0은 MonstaGuru에서 같은 자리예요.</p></li>
+<li><b>DELAY</b> <small>본체: FX 탭</small><div>dig, tim /8, fbk 54, lvl 48</div>${M({ 'Delay Type': 'Digital', 'Delay Time': '/8', 'Delay Feedback': 54, 'Delay Send Level': 48 }, ['Effects'])}<p class="note"><b>dig</b>는 깨끗한 디지털 메아리예요. <b>tim</b>은 Time(간격), <b>fbk</b>는 Feedback(메아리를 다시 넣는 양), <b>lvl</b>은 Level(딜레이로 보내는 양)이에요. /8은 8분음표 간격이에요. 설명글의 4Tap Delay는 메아리 네 개의 시각을 따로 정하는 방식인데, MicroMonsta2에는 그 종류가 없어요. 가장 가까운 값은 dig, /8, fbk 54예요. 한 번 친 뒤 메아리가 몇 번 남는지 세어 보고, 네 번보다 많으면 fbk를 내리고 적으면 올려요. 이 딜레이는 Seq29 자리에만 걸리지 않고 Seq12 톱니에도 같이 걸려요.</p></li>
+<li><b>REVERB</b> <small>본체: FX 한 번 더 탭</small><div>lvl 8</div>${M({ 'Reverb Send Level': 8 }, ['Effects'])}<p class="note">리버브 <b>lvl</b>은 울림으로 보내는 양이에요. 조금만 걸어요.</p></li>
+<li><b>PROGRAM 템포</b> <small>본체: LFO 길게 → P01 → 엔코더 4</small><div>bpm 158</div>${M({ 'Program Tempo': 158 }, ['Program'])}<p class="note"><b>bpm</b>은 1분에 몇 박인지예요. 템포에 맞춘 딜레이가 이 값을 따라가요. 158은 일본어 위키백과 「新宝島 (曲)」의 빠르기예요. 콤비로 칠 때는 COMBI C04의 bpm을 써요. 그 순서는 「신보물섬 · 구간 바꾸기」에 있어요.</p></li></ol>
+${lcd('DLAY tim fbk lvl', 'dig   /8  54  48', ['종류', 'tim 간격', 'fbk 되풀이', 'lvl 보내는 양'], '딜레이를 넣은 뒤의 화면. 글자 배치는 예시')}
+${CE('set=o1a:6,o1s:0,o1t:64,o1f:64,o2a:6,o2s:0,o2t:76,o2f:69,o3a:10,o3s:88,o3t:64,o3f:64,m1:100,m2:78,m3:64,falg:1,cut:138,res:18,fenv:176,e2a:0,e2d:36,e2s:16,e2r:22,e1a:0,e1d:52,e1s:42,e1r:22,vmode:0,uni:0,dtyp:0,dtm:130,dfb:54,dlv:48,rlv:8,tempo:118&name=SHIN-R', [['OSC1·2 Saw, OSC3 Squr shp 88, coa +12, MIX', '오실레이터 · 필터'], ['필터 LP2 cut 138 res 18 env +48, ENV1·2', '엔벨로프 · LFO'], ['Modern, dig /8 fbk 54 lvl 48, 리버브 lvl 8', '보이스 · 이펙트'], ['TEMPO 158', '설정 · 노브 할당']])}
+<p>저장 이름은 <b>SHIN-R</b>로 하고, 빈 칸에 저장해요. 왼손과 나눠 치는 법은 「신보물섬 · 구간 바꾸기」에 있어요.</p>
+<p class="note">출처: 화면 글자와 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 음색 구성은 커버 연주 영상의 FA-06 설명글. 빠르기는 일본어 위키백과 「新宝島 (曲)」. 숫자는 출발 값이에요.</p>`,
+    c: ['SHIN-R 값을 넣거나 에디터로 열어 소리를 냈다', '딜레이 화면이 dig /8 54 48인지 봤다', 'SHIN-R로 저장했다'] },
+  { t: '신보물섬 · 왼손 신스', k: '종소리와 톱니 두 옥타브를 한 프로그램에 넣고, 3탭에 가까운 메아리를 걸어요. 세 옥타브 톱니만 따로 필요하면 SHIN-SAW를 써요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 영상 소리와 맞춰 들은 값이 아니고, Bell22와 Saws key8의 FA-06 파형도 설명글에 없어요. 구간 표와 기기가 못 하는 일은 「신보물섬 · 구간 바꾸기」에 있어요.</p>
+<p>설명글의 왼손은 <b>Bell22에 3Tap Delay</b>를 걸고 <b>Saws key8을 3옥타브로 겹친</b> 소리예요. MicroMonsta2 프로그램 하나의 오실레이터는 세 개예요. 종소리는 OSC1을 FM으로 두고 OSC3가 그 음높이를 흔들어야 해서, 톱니 세 옥타브와 종소리를 한 프로그램에 같이 넣을 수 없어요. 곡의 대부분을 양손으로 칠 때 왼손에 넣는 가장 가까운 소리는 <b>SHIN-L</b>이에요. 종소리와 톱니 두 옥타브(누른 음, 한 옥타브 위)를 넣고, 한 옥타브 아래 톱니는 빠져요.</p>
+<p>화면 글자의 자세한 뜻은 본체 안내의 「OSC 화면: 네 칸」, 「FILTER 주 화면」, 「ENV 화면」, 「FX 딜레이 화면」에 있어요. 초기화와 저장도 그 안내의 해당 쪽을 따라요.</p>
+<h3>SHIN-L · 양손으로 칠 때의 왼손</h3>
+<ol class="patch">
+<li><b>OSCILLATOR 1</b> <small>본체: OSC 탭 → OSC1</small><div>fmSi, shp 56, coa +12, fin 0</div>${M({ 'Oscillator 1 Algorithm': 'FM Sine', 'Oscillator 1 Shape': 56, 'Oscillator 1 Coarse Tuning': 12, 'Oscillator 1 Fine Tuning': 0 }, ['Oscillator 1'])}<p class="note"><b>fmSi</b>는 FM 사인이에요. FM은 OSC3가 OSC1의 음높이를 아주 빠르게 흔들어 종소리 같은 소리를 만드는 방식이에요. 이때 <b>shp</b>(Shape, 모양)는 흔드는 양이에요. <b>coa</b>(Coarse, 반음) +12는 한 옥타브 위예요. 설명글은 종소리의 옥타브를 적지 않아서, +12는 출발 값이에요. <b>fin</b>은 Fine(센트)이에요.</p></li>
+<li><b>OSCILLATOR 2</b> <small>본체: OSC 한 번 더 탭 → OSC2</small><div>Saw, shp 0, coa +0, fin 0</div>${M({ 'Oscillator 2 Algorithm': 'Sawtooth', 'Oscillator 2 Shape': 0, 'Oscillator 2 Coarse Tuning': 0, 'Oscillator 2 Fine Tuning': 0 }, ['Oscillator 2'])}<p class="note">톱니의 가운데, 누른 음이에요.</p></li>
+<li><b>OSCILLATOR 3</b> <small>본체: OSC 한 번 더 탭 → OSC3</small><div>Saw, shp 0, coa +12, fin +6</div>${M({ 'Oscillator 3 Algorithm': 'Sawtooth', 'Oscillator 3 Shape': 0, 'Oscillator 3 Coarse Tuning': 12, 'Oscillator 3 Fine Tuning': 6 }, ['Oscillator 3'])}<p class="note">톱니의 한 옥타브 위예요. OSC1이 fmSi이면 OSC3는 이 톱니를 내면서 동시에 OSC1을 흔들어요. 그래서 종소리의 금속성은 OSC3의 coa를 따라 바뀌어요.</p></li>
+<li><b>MIXER</b> <small>본체: OSC 길게</small><div>MIX1 62, mx2 100, mx3 72</div>${M({ 'Oscillator 1 Mix': 62, 'Oscillator 2 Mix': 100, 'Oscillator 3 Mix': 72 }, ['Oscillator 1', 'Oscillator 2', 'Oscillator 3'])}<p class="note"><b>MIX1</b>·<b>mx2</b>·<b>mx3</b>는 OSC1·2·3의 음량이에요. 종소리를 톱니보다 작게 둬요.</p></li>
+<li><b>FILTER</b> <small>본체: FILTER 탭</small><div>LP2, cut 118, res 8, env +28</div>${M({ 'Filter Type': 'Lowpass 2', 'Filter Cutoff Frequency': 118, 'Filter Resonance': 8, 'Filter Envelope Amount': 28 }, ['Filter & Mix'])}<p class="note"><b>cut</b> Cutoff, <b>res</b> Resonance, <b>env</b>는 ENV2가 cut을 움직이는 양이에요. 오른손보다 cut을 낮춰 뒤에 깔리게 해요.</p></li>
+<li><b>ENVELOPE 2</b> <small>본체: FILTER 화면에서 Alt</small><div>A 0, D 44, S 30, R 28</div>${M({ 'Envelope 2 Attack': 0, 'Envelope 2 Decay': 44, 'Envelope 2 Sustain': 30, 'Envelope 2 Release': 28 }, ['Envelope 2'])}<p class="note"><b>A</b> Attack, <b>D</b> Decay, <b>S</b> Sustain, <b>R</b> Release예요. 칠 때 잠깐 밝아졌다가 가라앉아요.</p></li>
+<li><b>ENVELOPE 1</b> <small>본체: ENV 탭</small><div>A 0, D 58, S 78, R 36</div>${M({ 'Envelope 1 Attack': 0, 'Envelope 1 Decay': 58, 'Envelope 1 Sustain': 78, 'Envelope 1 Release': 36 }, ['Envelope 1'])}<p class="note">ENV1은 프로그램 전체의 음량이에요. 종소리만 빨리 사라지고 톱니만 남는 모양은 한 프로그램 안에서 나눌 수 없어요. S 78은 톱니가 누르는 동안 남게 한 출발 값이에요.</p></li>
+<li><b>VOICE</b> <small>본체: ENV 길게 → V01</small><div>assign Modern, uni 1</div>${M({ 'Voice Assignment Mode': 'Modern', 'Voice Unison': 0 }, ['Voice'])}<p class="note"><b>assign</b> Modern은 화음을 누를 수 있는 방식이에요. <b>uni</b> 1은 한 건반에 보이스를 하나만 써요. 그림의 Unison 0은 MonstaGuru에서 같은 자리예요.</p></li>
+<li><b>DELAY</b> <small>본체: FX 탭</small><div>dig, tim /8, fbk 38, lvl 36</div>${M({ 'Delay Type': 'Digital', 'Delay Time': '/8', 'Delay Feedback': 38, 'Delay Send Level': 36 }, ['Effects'])}<p class="note"><b>dig</b> 깨끗한 메아리, <b>tim</b> 간격, <b>fbk</b> 되풀이 양, <b>lvl</b> 보내는 양이에요. 설명글의 3Tap Delay는 탭 세 개의 시각을 따로 정하는데, MicroMonsta2에는 그 종류가 없어요. 가장 가까운 값은 dig, /8, fbk 38이에요. 오른손의 4탭보다 fbk를 낮춰 되풀이가 더 일찍 잦아들게 했어요. 설명글은 3탭을 Bell22에만 적었지만, 한 프로그램의 딜레이는 종소리와 톱니에 같이 걸려요.</p></li>
+<li><b>REVERB</b> <small>본체: FX 한 번 더 탭</small><div>lvl 12</div>${M({ 'Reverb Send Level': 12 }, ['Effects'])}<p class="note">리버브 <b>lvl</b>은 울림으로 보내는 양이에요.</p></li>
+<li><b>템포</b> <small>본체: LFO 길게 → P01</small><div>bpm 158</div>${M({ 'Program Tempo': 158 }, ['Program'])}<p class="note"><b>bpm</b>은 빠르기예요. 콤비에서는 C04를 써요.</p></li></ol>
+${CE('set=o1a:12,o1s:56,o1t:76,o1f:64,o2a:6,o2s:0,o2t:64,o2f:64,o3a:6,o3s:0,o3t:76,o3f:70,m1:62,m2:100,m3:72,falg:1,cut:118,res:8,fenv:156,e2a:0,e2d:44,e2s:30,e2r:28,e1a:0,e1d:58,e1s:78,e1r:36,vmode:0,uni:0,dtyp:0,dtm:130,dfb:38,dlv:36,rlv:12,tempo:118&name=SHIN-L', [['OSC1 fmSi coa +12, OSC2·3 Saw, MIX', '오실레이터 · 필터'], ['cut 118 env +28, ENV1·2', '엔벨로프 · LFO'], ['dig /8 fbk 38 lvl 36', '보이스 · 이펙트'], ['TEMPO 158', '설정 · 노브 할당']])}
+<p>저장 이름은 <b>SHIN-L</b>이에요.</p>
+<h3>SHIN-SAW · 톱니 세 옥타브만 필요할 때</h3>
+<p>설명글의 "3옥타브"를 지키려면 오실레이터 세 개를 톱니에 다 써야 해요. 그때는 종소리가 이 프로그램에 들어가지 않아요. 양손 스플릿에서는 오른쪽이 프로그램 B를 쓰므로, 종소리를 프로그램 B에 겹칠 수도 없어요. SHIN-SAW는 왼손만 따로 연습하거나, 나중에 종소리를 포기하고 세 옥타브를 고를 때 쓰는 출발 값이에요. 곡의 대부분을 양손으로 칠 때는 SHIN-L을 저장하세요.</p>
+${T(['화면', '넣을 값'], [
+      ['OSC1', 'Saw, shp 0, coa +0, fin 0'],
+      ['OSC2', 'Saw, shp 0, coa +12, fin +6'],
+      ['OSC3', 'Saw, shp 0, coa −12, fin 0'],
+      ['MIXER', 'MIX1 100, mx2 70, mx3 80'],
+      ['FILTER', 'LP2, cut 120, res 10, env 0'],
+      ['ENV1', 'A 5, D 64, S 110, R 40'],
+      ['V01', 'assign Modern, uni 1'],
+      ['DELAY', 'lvl 0 (설명글의 3탭은 종소리 쪽이라, 톱니만 있을 때는 딜레이를 끔)'],
+      ['REVERB', 'lvl 0'],
+      ['P01', 'bpm 158']])}
+${CE('set=o1a:6,o1s:0,o1t:64,o1f:64,o2a:6,o2s:0,o2t:76,o2f:70,o3a:6,o3s:0,o3t:52,o3f:64,m1:100,m2:70,m3:80,falg:1,cut:120,res:10,fenv:128,e1a:5,e1d:64,e1s:110,e1r:40,vmode:0,uni:0,dtyp:0,dtm:130,dfb:0,dlv:0,rlv:0,tempo:118&name=SHIN-SAW', [['톱니 세 개, coa +12와 −12', '오실레이터 · 필터'], ['ENV1', '엔벨로프 · LFO'], ['딜레이 lvl 0', '보이스 · 이펙트'], ['TEMPO 158', '설정 · 노브 할당']])}
+<p class="note">출처: 화면 글자와 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 음색 구성은 커버 연주 영상의 FA-06 설명글. 숫자는 출발 값이에요.</p>`,
+    c: ['SHIN-L을 넣고 종소리와 톱니가 같이 나는지 들었다', 'SHIN-L로 저장했다', '세 옥타브가 필요하면 SHIN-SAW와의 차이를 말할 수 있다'] },
+  { t: '신보물섬 · 2절 A멜로', k: 'Seq37 자리에 가는 사각 하나를 두고, 멀티탭에 가까운 메아리를 걸어요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 설명글은 2절 A멜로에 Seq37과 Multi Tap Delay(원문 Mit Tap Dly)를 적었어요. Seq37의 파형과 탭 시각은 설명글에 없고, 영상 소리와 맞춰 들은 값도 아니에요.</p>
+<p>저장 이름은 <b>SHIN-S37</b>이에요. 화면 글자의 자세한 뜻은 본체 안내의 해당 화면 쪽에 있어요. 이 음색으로 바꾸는 순서는 「신보물섬 · 구간 바꾸기」에 있어요.</p>
+${T(['화면', '넣을 값', '짧은 글자의 뜻'], [
+      ['OSC1', 'Squr, shp 74, coa +0, fin 0', 'Squr 사각. shp Shape(모양). 74는 사각을 조금 가늘게. coa Coarse(반음). fin Fine(센트). 설명글에 옥타브 겹침이 없어서 오실레이터 하나만 씀'],
+      ['OSC2·OSC3', '그대로 두고 MIXER에서 mx2 0, mx3 0', 'mx2·mx3는 OSC2·OSC3 음량. 0이면 안 들림'],
+      ['MIXER', 'MIX1 110, mx2 0, mx3 0', 'MIX1은 OSC1 음량'],
+      ['FILTER', 'LP2, cut 150, res 22, env +42', 'cut Cutoff, res Resonance, env는 ENV2가 cut을 움직이는 양'],
+      ['ENV2', 'A 0, D 34, S 12, R 20', 'A Attack, D Decay, S Sustain, R Release. 필터가 빨리 닫힘'],
+      ['ENV1', 'A 0, D 48, S 36, R 20', '음량이 짧게 남음'],
+      ['V01', 'assign Modern, uni 1', 'assign은 보이스 나누기. uni는 겹치는 수'],
+      ['DELAY', 'dig, tim /8, fbk 46, lvl 44', 'dig 깨끗한 메아리. tim 간격. fbk 되풀이. lvl 보내는 양. 멀티탭은 탭마다 시각이 다른데 MicroMonsta2 딜레이는 간격이 하나라, /8 한 줄로 되풀이하는 것이 가장 가까움'],
+      ['REVERB', 'lvl 8', '울림으로 보내는 양'],
+      ['P01', 'bpm 158', '빠르기']])}
+${CE('set=o1a:10,o1s:74,o1t:64,o1f:64,m1:110,m2:0,m3:0,falg:1,cut:150,res:22,fenv:170,e2a:0,e2d:34,e2s:12,e2r:20,e1a:0,e1d:48,e1s:36,e1r:20,vmode:0,uni:0,dtyp:0,dtm:130,dfb:46,dlv:44,rlv:8,tempo:118&name=SHIN-S37', [['OSC1 Squr shp 74, mx2·mx3 0', '오실레이터 · 필터'], ['cut 150 env +42, ENV1·2', '엔벨로프 · LFO'], ['dig /8 fbk 46 lvl 44', '보이스 · 이펙트'], ['TEMPO 158', '설정 · 노브 할당']])}
+<p class="note">출처: 화면 글자와 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 구간 구성은 커버 연주 영상의 FA-06 설명글. 숫자는 출발 값이에요.</p>`,
+    c: ['SHIN-S37을 넣고 소리를 냈다', 'SHIN-S37로 저장했다'] },
+  { t: '신보물섬 · 간주 Seq29', k: '2절 후렴 뒤 간주에는 Seq29 자리의 가는 사각을 딜레이 없이 둬요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 설명글은 2절 후렴 뒤 간주에 Seq29를 딜레이 없이 그대로 쓴다고 적었어요. Seq29의 파형은 설명글에 없고, 영상 소리와 맞춰 들은 값도 아니에요.</p>
+<p>저장 이름은 <b>SHIN-DRY</b>예요. 오른손 SHIN-R 안의 Seq29 자리와 같은 가는 사각(Squr, shp 88)을 프로그램 하나로 꺼낸 값이에요. 바꾸는 순서는 「신보물섬 · 구간 바꾸기」에 있어요.</p>
+${T(['화면', '넣을 값', '짧은 글자의 뜻'], [
+      ['OSC1', 'Squr, shp 88, coa +0, fin 0', 'Squr 사각. shp Shape(모양) 88은 가는 펄스 쪽. coa Coarse(반음). fin Fine(센트)'],
+      ['MIXER', 'MIX1 110, mx2 0, mx3 0', 'MIX1 OSC1 음량. mx2·mx3는 OSC2·OSC3 음량'],
+      ['FILTER', 'LP2, cut 145, res 16, env +40', 'cut Cutoff, res Resonance, env는 ENV2의 양'],
+      ['ENV2', 'A 0, D 38, S 18, R 22', 'A Attack, D Decay, S Sustain, R Release'],
+      ['ENV1', 'A 0, D 50, S 40, R 22', '음량 모양'],
+      ['V01', 'assign Modern, uni 1', 'assign 보이스 나누기. uni 겹치는 수'],
+      ['DELAY', 'fbk 0, lvl 0', 'fbk Feedback, lvl Level. lvl 0이면 메아리가 들리지 않음. 설명글의 마른 Seq29'],
+      ['REVERB', 'lvl 0', '울림도 끔. 설명글은 딜레이만 없다고 했지만, 간주를 마르게 두려고 리버브도 0으로 둠'],
+      ['P01', 'bpm 158', '빠르기. 딜레이가 꺼져 있어도 다른 구간과 같은 값으로 저장']])}
+${CE('set=o1a:10,o1s:88,o1t:64,o1f:64,m1:110,m2:0,m3:0,falg:1,cut:145,res:16,fenv:168,e2a:0,e2d:38,e2s:18,e2r:22,e1a:0,e1d:50,e1s:40,e1r:22,vmode:0,uni:0,dtyp:0,dtm:130,dfb:0,dlv:0,rlv:0,tempo:118&name=SHIN-DRY', [['OSC1 Squr shp 88', '오실레이터 · 필터'], ['cut 145 env +40, ENV1·2', '엔벨로프 · LFO'], ['딜레이 lvl 0, 리버브 lvl 0', '보이스 · 이펙트'], ['TEMPO 158', '설정 · 노브 할당']])}
+<p class="note">출처: 화면 글자와 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 구간 구성은 커버 연주 영상의 FA-06 설명글. 숫자는 출발 값이에요.</p>`,
+    c: ['SHIN-DRY를 넣고 메아리가 없는지 들었다', 'SHIN-DRY로 저장했다'] },
+  { t: '신보물섬 · 구간 바꾸기', k: '저장해 둔 콤비 세 개를 곡의 쉬는 자리에서 불러와요.',
+    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 아래 표의 설명글은 커버 연주 영상의 FA-06 설정이에요. MicroMonsta2 값은 그 설명을 기기에 맞게 옮긴 출발 값이고, 영상 소리와 나란히 들어 맞춘 적은 없어요.</p>
+${T(['구간', '설명글의 FA-06', 'MicroMonsta2에 저장할 것'], [
+      ['대부분, 왼손', 'Bell22 + 3Tap Delay, Saws key8을 3옥타브', 'SHIN-L. 종소리와 톱니 두 옥타브. 세 번째 옥타브는 빠짐'],
+      ['대부분, 오른손', 'Seq12를 2옥타브, Seq29 + 4Tap Delay', 'SHIN-R. 두 소리를 한 프로그램에 넣고 딜레이는 둘 다에 걸림'],
+      ['2절 A멜로', 'Seq37 + Multi Tap Delay', 'SHIN-S37'],
+      ['2절 후렴 뒤 간주', 'Seq29, 딜레이 없음', 'SHIN-DRY']])}
 ${T(['곡 정보', '값', '근거'], [
-      ['조(키)', 'B♭장조 / G단조', '일본어 위키백과 「新宝島 (曲)」'],
-      ['빠르기', '158 BPM (맨 앞은 박자가 자유로운 75)', '일본어 위키백과 「新宝島 (曲)」']])}
-<p>이 쪽은 표의 <b>오른손</b> 음색이에요. 먼저 넣었던 "모노 리드에 비브라토" 값은 실제 기기에서 쳐 보니 다르다고 해서 버렸어요.</p>
-<ol class="patch">
-<li><b>OSCILLATOR 1</b> <small>본체: OSC 탭 → OSC1</small><div>Sawtooth(Saw), 나머지는 초기값 그대로</div>${M({ 'Oscillator 1 Algorithm': 'Sawtooth' }, ['Oscillator 1'])}<p class="note">밝은 신스의 재료예요</p></li>
-<li><b>OSCILLATOR 2</b> <small>본체: OSC 한 번 더 탭 → OSC2</small><div>Sawtooth(Saw), Coarse(coa) +12, Fine(fin) +5</div>${M({ 'Oscillator 2 Algorithm': 'Sawtooth', 'Oscillator 2 Coarse Tuning': 12, 'Oscillator 2 Fine Tuning': 5 }, ['Oscillator 2'])}<p class="note">설명글의 "2옥타브로 겹침"을 옮긴 거예요. Coarse +12는 한 옥타브 위라는 뜻이라, 건반 하나를 누르면 원래 음과 한 옥타브 위 음이 같이 나요</p></li>
-<li><b>OSCILLATOR 1·2의 Mix</b> <small>본체: OSC 길게 → MIXER</small><div>MIX1 100, mx2 80 (범위 0~127)</div>${M({ 'Oscillator 1 Mix': 100, 'Oscillator 2 Mix': 80 }, ['Oscillator 1', 'Oscillator 2'])}<p class="note">위 옥타브를 조금 작게 섞어요</p></li>
-<li><b>FILTER &amp; MIX</b> <small>본체: FILTER 탭</small><div>Lowpass 2(LP2), Cutoff(cut) 140 (0~255), Reso(res) 20 (0~127), Env(env) +50 (−99~+99)</div>${M({ 'Filter Type': 'Lowpass 2', 'Filter Cutoff Frequency': 140, 'Filter Resonance': 20, 'Filter Envelope Amount': 50 }, ['Filter & Mix'])}<p class="note">Seq는 시퀀스용으로 짧게 끊기는 신스 계열 이름이에요. 칠 때만 필터가 열려서 첫머리가 톡 튀게 해요</p></li>
-<li><b>ENVELOPE 2</b> <small>본체: FILTER 화면에서 Alt 누른 채 → ENV2</small><div>Attack 0, Decay 40, Sustain 20, Release 25 (0~127)</div>${M({ 'Envelope 2 Attack': 0, 'Envelope 2 Decay': 40, 'Envelope 2 Sustain': 20, 'Envelope 2 Release': 25 }, ['Envelope 2'])}<p class="note">필터가 열렸다가 빨리 닫히는 시간이에요</p></li>
-<li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>Attack 0, Decay 60, Sustain 50, Release 25</div>${M({ 'Envelope 1 Attack': 0, 'Envelope 1 Decay': 60, 'Envelope 1 Sustain': 50, 'Envelope 1 Release': 25 }, ['Envelope 1'])}<p class="note">바로 나오고, 누르고 있으면 절반쯤으로 줄어요</p></li>
-<li><b>VOICE의 Assign Mode</b> <small>본체: ENV 길게 → V01 assign</small><div>Modern</div>${M({ 'Voice Assignment Mode': 'Modern' }, ['Voice'])}<p class="note">여러 음을 같이 누를 수 있는 모드예요. 실제 기기로 쳐 본 사용자가 Mono가 아니라 Modern이 맞다고 알려 줬어요</p></li>
-<li><b>EFFECTS의 DELAY</b> <small>본체: FX 탭 → 딜레이</small><div>Time(tim)을 127 위로 올려 /8, Feedb(fbk) 50, Send(lvl) 45</div>${M({ 'Delay Time': '/8', 'Delay Feedback': 50, 'Delay Send Level': 45 }, ['Effects'])}<p class="note">설명글의 4Tap Delay는 메아리가 네 번 따로 울리는 딜레이예요. MicroMonsta2에는 그런 종류가 없어서, 박자에 맞춘 메아리가 피드백으로 서너 번 되풀이되게 했어요. /8은 8분음표 간격이에요</p></li>
-<li><b>EFFECTS의 REVERB</b> <small>본체: FX 한 번 더 탭 → 리버브</small><div>Send(lvl) 10</div>${M({ 'Reverb Send Level': 10 }, ['Effects'])}<p class="note">울림은 조금만</p></li>
-<li><b>PROGRAM의 Tempo</b> <small>본체: LFO 길게 → PROGRAM P01 → 엔코더 4 bpm</small><div>158</div>${M({ 'Program Tempo': 158 }, ['Program'])}<p class="note">박자에 맞춘 딜레이는 이 빠르기를 따라가요. 158은 일본어 위키백과에 적힌 이 곡의 빠르기예요. 콤비 모드에서는 COMBI C04의 템포를 써요</p></li></ol>
-${lcd('DLAY tim fbk lvl', 'dig   /8  50  45', ['종류', 'tim 시간', 'fbk 피드백', 'lvl 음량'], '8번을 넣은 뒤의 딜레이 화면 (글자 배치는 예시)')}
-${CE('set=o1a:6,o2a:6,o2t:76,o2f:69,m1:100,m2:80,falg:1,cut:140,res:20,fenv:178,e2a:0,e2d:40,e2s:20,e2r:25,e1a:0,e1d:60,e1s:50,e1r:25,vmode:0,dtm:130,dfb:50,dlv:45,rlv:10,tempo:118&name=SHIN-R', [['오실레이터 Saw·TUNE(+12)·FINE·LEVEL, 필터 종류(LP 2-pole)·CUTOFF·RESO·ENV2 양', '오실레이터 · 필터'], ['ENVELOPE 1·2의 ATTACK~RELEASE', '엔벨로프 · LFO'], ['모드 Modern, DLY TIME /8·DLY FB·DLY LEVEL, REV LEVEL', '보이스 · 이펙트'], ['TEMPO 158 BPM', '설정 · 노브 할당']])}
-<h3>원곡과 번갈아 들으며 고치기</h3>
-${T(['다르게 들리는 점', '고칠 값'], [
-      ['원곡 음이 더 길어요 / 더 짧아요', 'ENV1 Sustain과 Decay를 올려요 / 내려요'],
-      ['첫머리가 덜 튀어요 / 너무 튀어요', 'Env(env)를 올려요 / 내려요. 그다음 ENV2 Decay'],
-      ['원곡이 더 밝아요 / 더 어두워요', 'Cutoff(cut)를 올려요 / 내려요'],
-      ['위 옥타브가 너무 튀어요', 'mx2를 내려요'],
-      ['메아리가 너무 많아요 / 적어요', 'DELAY Send(lvl)와 Feedb(fbk)를 내려요 / 올려요'],
-      ['메아리 간격이 달라요', 'DELAY Time을 /8. 이나 /16으로 바꿔 봐요'],
-      ['메아리가 박자와 따로 놀아요', 'P01 bpm이 158인지 봐요']])}
-${panel({ OSC: '1~3', FILTER: '4~5', ENV: '6~7', FX: '8~9', LFO: '길게 10', A: '저장' }, '본체만으로 할 때 누르는 순서')}
-<p class="note box"><b>어디가 다르게 들리는지 알려 주세요.</b> 이 값도 실제 기기에서 확인한 것이 아니에요. "더 밝아야 한다", "더 짧아야 한다", "메아리가 다르다"처럼 한 줄만 알려 주면 그 방향으로 고칠 수 있어요.</p>
-<p class="note">출처: 파라미터 이름과 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 음색 구성은 사용자가 전달한 커버 연주 영상 설명글(Piascore 악보 「サカナクション 新宝島（keyboard part）」 판매자의 글). 빠르기는 일본어 위키백과 「新宝島 (曲)」. 값 자체는 출발 값이에요.</p>`,
-    c: ['표대로 넣거나 버튼으로 열어서 소리를 냈다', 'P01 bpm을 158로 맞췄다', '원곡과 번갈아 들으며 고쳤다', '빈 칸에 저장했다'] },
-  { t: '신보물섬 · 왼손 신스 (커버 연주 설명글 기준 출발 값)', k: '톱니를 세 옥타브로 겹쳐 두껍게 깔고, 박자에 맞춘 메아리를 걸어요.',
-    h: `<p class="note box"><b>원곡을 재서 정한 값이 아니에요.</b> 사용자가 알려 준 <b>커버 연주 영상의 설명글</b>(악보: Piascore 「サカナクション 新宝島（keyboard part）」, 판매자 merikomeri)을 보고 다시 짰어요. 그 연주자는 Roland FA-06에서 음색을 겹쳐 썼다고 적었어요. 원곡 녹음에 쓰인 설정이 아니라 커버 연주자의 설정이고, FA-06의 Seq12, Seq29, Saws key8, Bell22가 정확히 어떤 소리인지는 확인하지 못했어요(알 수 없음). 아래 값은 그 이름과 겹치는 방식(옥타브 겹침, 여러 번 울리는 딜레이)만 보고 MicroMonsta2로 옮긴 <b>출발 값</b>이에요.</p>
-<p>이 쪽은 설명글의 <b>왼손</b> 음색 가운데 "Saws key8을 3옥타브로 겹침" 부분이에요. 같이 겹친다는 Bell22(종소리 계열)는 넣지 않았어요. 어떤 종소리인지 알 수 없고, 한 프로그램 안에서 톱니 세 옥타브와 같이 만들 수 없어서예요. 필요하면 콤비의 레이어 B에 따로 만들어 겹칠 수 있어요.</p>
-<ol class="patch">
-<li><b>OSCILLATOR 1</b> <small>본체: OSC 탭 → OSC1</small><div>Sawtooth(Saw)</div>${M({ 'Oscillator 1 Algorithm': 'Sawtooth' }, ['Oscillator 1'])}<p class="note">가운데 옥타브예요</p></li>
-<li><b>OSCILLATOR 2</b> <small>본체: OSC 한 번 더 탭 → OSC2</small><div>Sawtooth(Saw), Coarse(coa) +12, Fine(fin) +6</div>${M({ 'Oscillator 2 Algorithm': 'Sawtooth', 'Oscillator 2 Coarse Tuning': 12, 'Oscillator 2 Fine Tuning': 6 }, ['Oscillator 2'])}<p class="note">한 옥타브 위예요</p></li>
-<li><b>OSCILLATOR 3</b> <small>본체: OSC 한 번 더 탭 → OSC3</small><div>Sawtooth(Saw), Coarse(coa) −12</div>${M({ 'Oscillator 3 Algorithm': 'Sawtooth', 'Oscillator 3 Coarse Tuning': -12 }, ['Oscillator 3'])}<p class="note">한 옥타브 아래예요. 오실레이터 세 개로 설명글의 "3옥타브로 겹침"을 한 프로그램 안에서 만들어요</p></li>
-<li><b>OSCILLATOR 1·2·3의 Mix</b> <small>본체: OSC 길게 → MIXER</small><div>MIX1 100, mx2 70, mx3 80</div>${M({ 'Oscillator 1 Mix': 100, 'Oscillator 2 Mix': 70, 'Oscillator 3 Mix': 80 }, ['Oscillator 1', 'Oscillator 2', 'Oscillator 3'])}<p class="note">세 옥타브를 섞어요</p></li>
-<li><b>FILTER &amp; MIX</b> <small>본체: FILTER 탭</small><div>Lowpass 2(LP2), Cutoff(cut) 120 (0~255), Reso(res) 10</div>${M({ 'Filter Type': 'Lowpass 2', 'Filter Cutoff Frequency': 120, 'Filter Resonance': 10 }, ['Filter & Mix'])}<p class="note">오른손보다 어둡게 해서 뒤에 깔리게 해요</p></li>
-<li><b>ENVELOPE 1</b> <small>본체: ENV 탭 → ENV1</small><div>Attack 5, Decay 64, Sustain 110, Release 40</div>${M({ 'Envelope 1 Attack': 5, 'Envelope 1 Decay': 64, 'Envelope 1 Sustain': 110, 'Envelope 1 Release': 40 }, ['Envelope 1'])}<p class="note">누르는 동안 이어지고 떼면 조금 남아요</p></li>
-<li><b>VOICE의 Assign Mode</b> <small>본체: ENV 길게 → V01 assign</small><div>Modern</div>${M({ 'Voice Assignment Mode': 'Modern' }, ['Voice'])}<p class="note">화음을 누를 수 있게 해요</p></li>
-<li><b>EFFECTS</b> <small>본체: FX 탭 → 딜레이, 한 번 더 탭 → 리버브</small><div>DELAY Time(tim) /8, Feedb(fbk) 40, Send(lvl) 30 · REVERB Send(lvl) 15</div>${M({ 'Delay Time': '/8', 'Delay Feedback': 40, 'Delay Send Level': 30, 'Reverb Send Level': 15 }, ['Effects'])}<p class="note">설명글의 3Tap Delay를 박자에 맞춘 메아리로 옮겼어요</p></li>
-<li><b>PROGRAM의 Tempo</b> <small>본체: LFO 길게 → PROGRAM P01 → 엔코더 4 bpm</small><div>158</div>${M({ 'Program Tempo': 158 }, ['Program'])}<p class="note">딜레이가 따라갈 빠르기예요</p></li></ol>
-${CE('set=o1a:6,o2a:6,o3a:6,o2t:76,o2f:70,o3t:52,m1:100,m2:70,m3:80,falg:1,cut:120,res:10,e1a:5,e1d:64,e1s:110,e1r:40,vmode:0,dtm:130,dfb:40,dlv:30,rlv:15,tempo:118&name=SHIN-L', [['오실레이터 세 개의 Saw·TUNE(+12, −12)·FINE·LEVEL, 필터 CUTOFF·RESO', '오실레이터 · 필터'], ['ENVELOPE 1의 ATTACK~RELEASE', '엔벨로프 · LFO'], ['모드 Modern, DLY TIME /8·DLY FB·DLY LEVEL, REV LEVEL', '보이스 · 이펙트'], ['TEMPO 158 BPM', '설정 · 노브 할당']])}
-<h3>원곡과 번갈아 들으며 고치기</h3>
-${T(['다르게 들리는 점', '고칠 값'], [
-      ['너무 두꺼워서 오른손을 덮어요', 'mx3이나 mx2를 내리거나 Cutoff를 내려요'],
-      ['너무 어두워요 / 밝아요', 'Cutoff(cut)를 올려요 / 내려요'],
-      ['떼면 뚝 끊겨요 / 너무 남아요', 'ENV1 Release를 올려요 / 내려요'],
-      ['메아리가 박자를 흐려요', 'DELAY Send(lvl)를 내려요']])}
-<h3>한 건반에서 두 음색을 같이 쓰려면</h3>
-<p>왼손과 오른손 음색을 건반 왼쪽과 오른쪽에 나눠 놓으려면 "합주 세팅"의 스플릿 쪽대로 콤비에 넣어요.</p>
-<p class="note">출처: 파라미터 이름과 범위는 Audiothingies MicroMonsta 2 User Manual v3.1. 음색 구성은 사용자가 전달한 커버 연주 영상 설명글(Piascore 악보 「サカナクション 新宝島（keyboard part）」 판매자의 글). 빠르기는 일본어 위키백과 「新宝島 (曲)」. 값 자체는 출발 값이에요.</p>`,
-    c: ['표대로 넣거나 버튼으로 열어서 소리를 냈다', '원곡과 번갈아 들으며 고쳤다', '오른손과 다른 칸에 저장했다'] }
+      ['조', 'B♭장조 / G단조', '일본어 위키백과 「新宝島 (曲)」'],
+      ['빠르기', '158 BPM', '같은 글. 맨 앞의 자유 박자 75는 이 음색 값에 넣지 않음']])}
+<h3>MicroMonsta2가 설명글과 같게는 못 하는 것</h3>
+<ul>
+<li>FA-06 음색, Split, Dual, Studio Set, Pad Utility, 패드 1~15, 초록 패드, 노란 KBD 겹치기는 MicroMonsta2에 없어요.</li>
+<li>콤비는 프로그램 A와 B, 둘만 묶어요. 양손 스플릿을 켜면 왼손 한 프로그램, 오른손 한 프로그램이에요. 설명글처럼 한 손에 음색 두 개를 따로 쌓을 칸이 없어요.</li>
+<li>프로그램 하나의 오실레이터는 세 개예요. 종소리와 톱니 세 옥타브를 한 프로그램에 같이 넣을 수 없어요.</li>
+<li>프로그램 하나의 딜레이는 한 줄이에요. 3탭, 4탭, 멀티탭처럼 탭마다 시각을 따로 둘 수 없고, 겹친 두 소리 중 하나에만 딜레이를 걸 수도 없어요.</li>
+<li>한 프로그램의 ENV1은 음량 하나예요. 종소리만 짧게 사라지고 톱니는 길게 남는 식으로 나눌 수 없어요.</li>
+<li>설명글은 건반을 나누는 음을 적지 않았어요. 스플릿 음은 악보를 보며 직접 옮겨요.</li>
+</ul>
+<h3>미리 저장할 것</h3>
+<ol>
+<li>앞의 네 쪽에서 SHIN-L, SHIN-R, SHIN-S37, SHIN-DRY를 만들어 서로 다른 빈 칸에 저장해요. 칸을 고르는 법은 본체 안내 「불러오기와 저장 화면의 칸」이에요.</li>
+<li>콤비 모드로 들어가는 법, C01의 <b>mode</b>와 <b>spl</b>, C02 음량, C04 템포는 본체 안내 「COMBI C01~C08: 두 음색을 같이 쓰는 설정」에 있어요. <b>mode</b>는 두 프로그램을 어떻게 같이 쓸지, <b>spl</b>은 스플릿 음이에요. splitAB에서는 spl보다 아래가 A, spl부터 위가 B예요.</li>
+<li>콤비 <b>SHIN1</b>: A에 SHIN-L, B에 SHIN-R, mode는 splitAB. spl은 왼손이 치는 가장 높은 음보다 한 칸 위에 둬요. C04의 <b>bpm</b>은 158. 빈 콤비 칸에 저장해요.</li>
+<li>콤비 <b>SHIN2</b>: A에 SHIN-S37, mode는 only A. only A는 A만 건반 전체에서 나요. C04 bpm 158. 다른 콤비 칸에 저장해요.</li>
+<li>콤비 <b>SHIN3</b>: A에 SHIN-DRY, mode는 only A, C04 bpm 158. 또 다른 콤비 칸에 저장해요.</li>
+</ol>
+<h3>연주 중에 바꾸기</h3>
+<ol>
+<li>곡의 대부분에서는 콤비 SHIN1을 불러 두고 쳐요. 콤비 불러오기는 A+B/Yes를 두 번 탭하는 방법이고, 자세한 화면은 위 COMBI 쪽에 있어요.</li>
+<li>2절 A멜로가 시작되기 전 쉬는 자리에서 SHIN2를 불러요.</li>
+<li>2절 후렴이 끝나고 간주가 오기 전 쉬는 자리에서 SHIN3을 불러요.</li>
+<li>간주가 끝나고 다시 양손으로 돌아갈 때는 SHIN1을 불러요.</li>
+</ol>
+<p>콤비를 불러오면 울리던 음이 끊겨요. 음이 끝난 쉬는 자리에서 바꿔요. MicroMonsta2에서 구간 음색을 바꾸는 가장 가까운 방법은 이렇게 콤비를 불러오는 것이에요.</p>
+<p class="note">출처: 콤비 화면은 Audiothingies MicroMonsta 2 User Manual v3.1. 구간 구성은 커버 연주 영상의 FA-06 설명글. 빠르기는 일본어 위키백과 「新宝島 (曲)」.</p>`,
+    c: ['콤비 SHIN1·SHIN2·SHIN3을 저장했다', '쉬는 자리에서 세 콤비를 불러 바꿔 봤다'] }
 ] }];
